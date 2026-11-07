@@ -1,0 +1,21 @@
+{
+  "case": "case03",
+  "turn": 1,
+  "question_path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview/case03/turn-001-question.json",
+  "text": "経理事務で、請求の表と銀行の入金の表を見比べています。合いそうなものと、調べないと分からないものを分けるのに時間がかかり、見落としも心配です。確認しやすいように整理するのを手伝ってほしいです。",
+  "unknowns": [],
+  "question_sha256": "4d93029af6f884636e02201adab80a566a0857ee60be1d939eef1cfeb9e43a88",
+  "role": "AIによる架空の業務担当者",
+  "human_respondent": false,
+  "human_acceptance": false,
+  "scenario_sources": [
+    {
+      "kind": "current_dispatch_user_supplied_fixed_fictional_scenario",
+      "description": "今回新しく与えられた模擬人物の設定。実利用者の発言・旧定義の承認ではない。",
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/respondent/scenario.md",
+      "sha256": "2e07be27babeff86d87abbca31205b2e97857ae1718d62a959e6087fa780247e"
+    }
+  ],
+  "native_session_id": "01a1a6a2-c072-7000-a424-582da50182b8",
+  "created_at": "2026-11-04T13:06:48.767075+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "case": "case02",
+  "turn": 2,
+  "question_path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview/case02/turn-002-question.json",
+  "text": "1. 今決まっていることと、人ごとに何をするのかが分かると助かります。普通に読める文書なら大丈夫です。\n2. 何回分かのメモを読み返して、決まったことと人別のやることをまとめています。ただ、どの話が今も有効か見失うことがあります。担当や期限が書かれていなければ私も決められないので、企画責任者に聞きます。",
+  "unknowns": [
+    "メモを整理する細かな手順",
+    "現在も有効な話を確かめる詳しい方法"
+  ],
+  "question_sha256": "33e307a2fc9ea44538224ec405cb0d1e6c536993233a5cb61e9e5367444f2481",
+  "role": "AIによる架空の業務担当者",
+  "human_respondent": false,
+  "human_acceptance": false,
+  "scenario_sources": [
+    {
+      "kind": "coordinator_ai_authored_fictional_scenario",
+      "author": "調整役AI",
+      "description": "ユーザーが許可した架空例作成の範囲で、調整役AIが今回執筆しDispatchで渡した固定設定。実ユーザーがその文面を回答・提供したものではない。",
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/respondent/scenario.md",
+      "sha256": "2e07be27babeff86d87abbca31205b2e97857ae1718d62a959e6087fa780247e"
+    }
+  ],
+  "native_session_id": "01a1a6a2-c072-7000-a424-582da50182b8",
+  "created_at": "2026-11-04T13:08:27.410721+00:00"
+}

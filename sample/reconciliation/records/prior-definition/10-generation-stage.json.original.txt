@@ -1,0 +1,52 @@
+{
+  "case": "reconciliation",
+  "version": "v003",
+  "generated_at": "2026-11-04T14:13:47.481115+00:00",
+  "task_id": "task_5cafdf823cf1",
+  "dispatch_id": "ctx_bcd98f4d5e9c",
+  "source_sha256": {
+    "answers.json": "31232a6eac40952a856e4e9e24ff38abea0b1dae7ffe629005b0d7435fe0e544",
+    "handoff.json": "c8c75cd8a92832651ce3ec8a19a781d818e918e1e8600fd2763fd973a82fc203",
+    "dialogue.json": "48ec034b7a3006642df8aa74070d7d0fb1c6c5c7dadafd63b697ec90884329f6",
+    "interview.md": "85c81061947dfeabff3d91d1a2c002b949b4d0403c231d0eed757da7ae0d2e16",
+    "frozen-hashes.json": "c2c0b2c4d6d6cc25c446ec9333dd5224319ecbe170ced0e5b5f72b0e628fe3aa"
+  },
+  "governing_sha256": {
+    "AGENTS.md": "9b23b80691cb210d8f4e6980872d558eb33b05d6ff500df33dc51435f59b061b",
+    ".claude/skills/ai-employee-generate/SKILL.md": "3d543cdbed4a80ba8c622bef41a8c0d7efcb1f7587c03fa3ef24ffc11cafcae6",
+    "formats/employee-format-spec.md": "8e7b4bed4e84a4dd5fce33a7680620f46f498013143ebaafbed2175cfe829b34",
+    "docs/interview-qa.md": "b73dfbaefb115cc23c9d24cc36d0791675b702a7e483cc732ebfcc1215516162",
+    "formats/employee-agents.template.md": "6345a807dbc10827287b4213c377573f0c8e7eccd1f8bd972bd9e6f9d1ba86ca",
+    "formats/employee-skill.template.md": "8d647d16487f096fba914cbef14ac455ede456b13945d6eba1baf2c652c5af1d"
+  },
+  "definition_sha256": {
+    "AGENTS.md": "1ac18ad28d809b1b19ea887f1bc7847655a085e6a44b20010efeec6dbd3361e7",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "e265769129751295b89bc38e726ffb53548a6c9838203b4a00eceaf83a5cbc4c",
+    ".claude/skills/work-001/references/input-observation.md": "228ecd08f7599b528a3d686250389dccfe777cee45854960f97ade863272fb2d"
+  },
+  "draft_sha256": {
+    "answers-view.json": "dfdc3c1d956d6906c57210a326159f045944cc902713c08e55aa0af9104005bd",
+    "conversion-map.json": "e12434c309db24d1b6c1ebf83f542a4c4ad4ca74bc3a33da234c84839bbcfab2",
+    "definition.draft.md": "15f25cadbe73dc1c5134a2ff422ad78fb353c42df1a2edc4946df8b2697262ad",
+    "dialogue-view.json": "e8b9568e77bfb9c96cd32bdfd333b194d761dcdbdc26ae3bdddcf738abdea0ff",
+    "employee-agents.draft.md": "1ac18ad28d809b1b19ea887f1bc7847655a085e6a44b20010efeec6dbd3361e7",
+    "employee-agents.draft.md.diff": "e3b1f69e34fdda72485745d9851617bafb99abbb0323dd4c687b771122b41809",
+    "employee-claude.draft.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "employee-claude.draft.md.diff": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frozen-answers.json": "31232a6eac40952a856e4e9e24ff38abea0b1dae7ffe629005b0d7435fe0e544",
+    "frozen-dialogue.json": "48ec034b7a3006642df8aa74070d7d0fb1c6c5c7dadafd63b697ec90884329f6",
+    "frozen-frozen-hashes.json": "c2c0b2c4d6d6cc25c446ec9333dd5224319ecbe170ced0e5b5f72b0e628fe3aa",
+    "frozen-handoff.json": "c8c75cd8a92832651ce3ec8a19a781d818e918e1e8600fd2763fd973a82fc203",
+    "frozen-interview.md": "85c81061947dfeabff3d91d1a2c002b949b4d0403c231d0eed757da7ae0d2e16",
+    "input-observation.draft.md": "228ecd08f7599b528a3d686250389dccfe777cee45854960f97ade863272fb2d",
+    "input-observation.draft.md.diff": "f1176da95e44c019a5804281809d7d54b4dd90448f542a3089377dd2dd77ce46",
+    "output-map.json": "475353c8d10bbc4c869ae3db2412cabac0003586482479690a6639d52e815778",
+    "three-way-comparison.json": "4004e9852665d5eb507ce633bbf0b54e2642de611557dd83855cd0ebd02461a5",
+    "work-001.draft.md": "e265769129751295b89bc38e726ffb53548a6c9838203b4a00eceaf83a5cbc4c",
+    "work-001.draft.md.diff": "f984c4e08b0ed39468e450730fe985004011246862f5508fc462a524d594fa75"
+  },
+  "meaning_source": "final canonical ledger + disclosed inputs + governing specification; prior definition comparison only",
+  "human_acceptance": false,
+  "business_execution_performed": false
+}

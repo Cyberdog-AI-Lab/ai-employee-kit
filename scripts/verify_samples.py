@@ -3,7 +3,8 @@
 
 Python 3.10+ and PyYAML. Includes all bundle files/relative links, native layout,
 local Markdown file destinations, current configuration and saved input/output hashes.
-Historical evidence remains at an immutable Git commit; it is not fetched here.
+Historical evidence remains at an immutable Git commit; current native runs use
+hash-bound local dialogue, answer, generation, execution and verification records.
 Does not independently recompute business outcomes, fetch remote links, verify all
 Markdown anchor syntax, discover skills in Codex, or claim human acceptance.
 """
@@ -30,6 +31,8 @@ def load_module(name, path):
 
 copy = load_module('sample_copy', HERE / 'prepare_sample_workspace.py')
 layout = load_module('employee_layout', HERE / 'verify_employee_workspace.py')
+sequential = load_module('sequential_trace', HERE / 'verify_trace_v003.py')
+regenerated = load_module('regenerated_trace', HERE / 'verify_regeneration_v004.py')
 
 
 def read(path):
@@ -47,6 +50,145 @@ def local(root, base, name):
     if not target.is_relative_to(root.resolve()) or not target.exists():
         raise ValueError('Missing or outside employee: ' + name)
     return target
+
+
+def check_nested_outputs(root, run, check):
+    """Explicit current-schema nested outputs; every saved file is registered."""
+    base=root/'outputs'/run['id']; names=list(run['output_sha256'])
+    check('output_location',bool(names) and all(isinstance(n,str) and not Path(n).is_absolute()
+          and '\\' not in n and '..' not in Path(n).parts and str(Path(n))==n
+          and (root/n).resolve().is_relative_to(base.resolve()) and (root/n).resolve()!=base.resolve()
+          for n in names))
+    registered={local(root,root,n) for n in names}
+    actual={p.resolve() for p in base.rglob('*') if p.is_file()}
+    check('output_coverage',registered==actual and not any(p.is_symlink() for p in base.rglob('*'))
+          and {p.name for p in registered}>={'report.html','report.json'})
+    report=run.get('report_path')
+    check('v003_explicit_report',report in names and Path(report).name=='report.json')
+    return local(root,root,report)
+
+
+def check_current_trace(root, case, data, report, snap, check):
+    """Check saved evidence bindings; this never substitutes for native execution."""
+    run = data['latest_run']
+    trace = data['traceability']['files']
+    required = {'records/definition.md', 'records/dialogue.json', 'records/answers.json',
+                'records/handoff.json', 'records/generation.json',
+                'records/execution.json', 'records/verification.json'}
+    check('current_evidence_coverage', required <= set(trace)
+          and set(trace) == {p for p in snap['files'] if p.startswith('records/')})
+    for name, digest in trace.items():
+        check('evidence_hash.' + name, name.startswith('records/')
+              and sha(local(root, root, name)) == digest)
+    schema = data['traceability'].get('schema')
+    if 'regeneration' in data['traceability']:
+        if schema != sequential.SCHEMA:
+            raise ValueError('Regeneration requires the exact sequential interview schema')
+        regenerated.check_trace(root,case,data,snap,check,local,sequential)
+        return
+    if schema == sequential.SCHEMA:
+        generation = sequential.check_interview(root, case, data, snap, check, local)
+        execution = read(root / 'records/execution.json')
+        verification = read(root / 'records/verification.json')
+        sequential.check_record_bindings(root, execution, verification, check, local)
+    elif schema is None:
+        generation = read(root / 'records/generation.json')
+        dialogue = read(root / 'records/dialogue.json')
+        answers = read(root / 'records/answers.json')
+        handoff = read(root / 'records/handoff.json')
+        execution = read(root / 'records/execution.json')
+        verification = read(root / 'records/verification.json')
+        bindings = data['traceability']['handoff_bindings']
+        expected_bindings = {'records/dialogue.json', 'records/answers.json', 'interview.md'}
+        check('frozen_interview_binding', generation['dialogue_sha256'] == sha(root / 'records/dialogue.json')
+              and generation['answers_sha256'] == sha(root / 'records/answers.json')
+              and generation['handoff_sha256'] == sha(root / 'records/handoff.json')
+              and set(bindings) == expected_bindings
+              and all(handoff['files'].get(source_name) == sha(local(root, root, name))
+                      for name, source_name in bindings.items()))
+        utterances = dialogue['utterances']
+        utterance_ids = {u['id'] for u in utterances}
+        check('dialogue_identity_and_simulation', len(utterance_ids) == len(utterances) > 0
+              and [u['sequence'] for u in utterances] == list(range(1, len(utterances) + 1))
+              and all(u['text'].strip() for u in utterances)
+              and dialogue['provenance']['human_respondent'] is False
+              and dialogue['provenance']['human_acceptance'] is False)
+        expected = {f'{prefix}-{n:03}' for prefix, count in (('EMP', 13), ('SKL', 13), ('FIX', 9), ('GEN', 7)) for n in range(1, count + 1)}
+        rows = answers['rows']
+        check('answer_42_id_coverage', len(rows) == len(expected) and {r['id'] for r in rows} == expected)
+        check('no_simulated_answer_promoted', generation['normal_confirmed_count'] == 0
+              and generation['human_acceptance'] is False
+              and answers['test_permission']['human_acceptance'] is False
+              and answers['test_permission']['normal_production_confirmation'] is False
+              and all(r.get('state') != 'confirmed' for r in rows))
+        def valid_utterance_references(refs):
+            # Source references also include documents and governing rules. Only the
+            # sample dialogue namespaces name utterances; another case is not a source
+            # in this employee's dialogue, even if its ID appears in that other case.
+            prefixes = tuple(name + '-' for name in CASES)
+            return all(not ref.startswith(prefixes)
+                       or (ref.startswith(case + '-') and ref in utterance_ids)
+                       for ref in refs)
+
+        check('answer_original_utterance_references', all(
+              valid_utterance_references(r['source_refs']) for r in rows))
+        skill = '.claude/skills/' + answers['skill']['slug'] + '/SKILL.md'
+        agents_text = (root / 'AGENTS.md').read_text()
+        skill_text = (root / skill).read_text()
+        check('answer_to_generated_body', all(r['value'] in (agents_text if r['id'].startswith('EMP') else skill_text)
+              for r in rows if r['id'].startswith(('EMP', 'SKL')) and r.get('value')))
+        parameters = answers['parameters']
+        skill_key = answers['skill'].get('skill_key')
+        parents = [r for r in rows if r['id'] == 'SKL-004'
+                   and r.get('scope') == 'skill:' + str(skill_key)]
+        check('parameter_original_utterance_references', all(
+              valid_utterance_references(p['source_refs']) for p in parameters))
+        check('parameter_children_traced', isinstance(skill_key, str) and bool(skill_key)
+              and len(parents) == 1 and isinstance(parents[0]['value'], str)
+              and bool(parameters) and all(
+              p.get('skill_key') == skill_key and p['parent'] == 'SKL-004'
+              and isinstance(p['key'], str) and bool(p['key'])
+              and re.search(r'(?<!\w)' + re.escape(p['key']) + r'(?!\w)', parents[0]['value'])
+              and p.get('output') == parents[0].get('output') == skill + '#skl-004'
+              and p['state'] != 'confirmed'
+              and p['runtime_value'] is None and p['source_refs']
+              and p['key'] in skill_text and p['missing']
+              for p in parameters)
+              and len({(p['skill_key'], p['parent'], p['key']) for p in parameters}) == len(parameters))
+    else:
+        raise ValueError('Unsupported traceability schema: ' + str(schema))
+    expected_generated = {'AGENTS.md', 'CLAUDE.md'} | {p for p in snap['files'] if p.startswith('.claude/skills/')}
+    check('generation_definition_coverage', set(generation['definition_sha256']) == expected_generated)
+    check('generation_to_execution_definition', bool(generation['definition_sha256']) and all(
+          run['executed_definition_sha256'].get(name) == digest == sha(local(root, root, name))
+          for name, digest in generation['definition_sha256'].items()))
+    check('new_execution_provenance', execution['run_id'] == run['id']
+          and execution['business_executed'] is True and execution['human_acceptance'] is False
+          and execution['model'] == 'gpt-6-astra' and execution['effort'] == 'xhigh'
+          and all(isinstance(execution[k], str) and execution[k] for k in ('session_id', 'task_id', 'dispatch_id'))
+          and execution['parameters'] == run['parameters']
+          and execution['definition_sha256'] == run['executed_definition_sha256']
+          and execution['output_sha256'] == run['output_sha256'])
+    check('execution_input_preservation', generation['input_sha256'] == data['input_sha256']
+          == execution['input_before'] == execution['input_after'])
+    check('native_observations_are_separate', isinstance(execution['native_observation'], dict)
+          and {'agents', 'skill_discovery', 'skill_selection', 'manual_read', 'evidence'} <= set(execution['native_observation'])
+          and bool(execution['native_observation']['evidence']))
+    independent = run['independent_verification']
+    checks = verification['checks']
+    check('current_independent_result_binding', independent['path'] == 'records/verification.json'
+          and independent['sha256'] == sha(root / independent['path'])
+          and verification['run_id'] == run['id'] and verification['all_passed'] is True
+          and len(checks) == independent['checks'] > 0 and all(c['passed'] is True for c in checks)
+          and verification['input_sha256'] == data['input_sha256']
+          and verification['output_sha256'] == run['output_sha256']
+          and verification['definition_sha256'] == (generation['definition_sha256']
+              if schema == sequential.SCHEMA else run['executed_definition_sha256']))
+    if schema == sequential.SCHEMA:
+        check('v003_all_executed_artifact_hashes', all(
+              sha(local(root, root, name)) == digest for name, digest in run['executed_definition_sha256'].items()))
+    check('current_run_has_no_fictitious_published_evidence', not any(
+          key in run for key in ('records_url', 'manifest_url')) and 'url' not in independent)
 
 
 def check_case(root, case):
@@ -100,12 +242,19 @@ def check_case(root, case):
                     errors.append({'file': relative, 'link': ref, 'error': str(exc)})
         check('employee_local_markdown_links', not errors, {'checked': checked_links, 'errors': errors})
         run = data['latest_run']
+        current_run = run.get('evidence_kind') == 'local-native'
         run_dir = root / 'outputs' / run['id']
         check('latest_run_directly_inside_employee', run_dir.is_dir() and run_dir.parent == root / 'outputs')
         output_paths = [local(root, root, name) for name in run['output_sha256']]
         check('only_latest_output', set((root / 'outputs').iterdir()) == {run_dir})
-        check('output_location', all(p.parent == run_dir for p in output_paths))
-        check('output_coverage', set(output_paths) == set(run_dir.iterdir()) and {p.name for p in output_paths} >= {'report.html', 'report.json'})
+        if 'regeneration' in data.get('traceability',{}):
+            report_path=regenerated.check_outputs(root,run,check,local)
+        elif data.get('traceability',{}).get('schema')==sequential.SCHEMA and run.get('output_layout')=='registered-subtree-v1':
+            report_path=check_nested_outputs(root,run,check)
+        else:
+            check('output_location', all(p.parent == run_dir for p in output_paths))
+            check('output_coverage', set(output_paths) == set(run_dir.iterdir()) and {p.name for p in output_paths} >= {'report.html', 'report.json'})
+            report_path=run_dir/'report.json'
         expected_configs = {'AGENTS.md', 'CLAUDE.md', 'interview.md', 'records/definition.md'}
         expected_configs.update(p for p in snap['files'] if p.startswith('.claude/skills/'))
         check('current_configuration_coverage', set(data['current_definition_sha256']) == expected_configs)
@@ -115,25 +264,31 @@ def check_case(root, case):
         check('run_inputs_match', data['input_sha256'] == input_hashes)
         for name, digest in run['output_sha256'].items():
             check('run_output.' + Path(name).name, sha(local(root, root, name)) == digest)
-        report = read(run_dir / 'report.json')
+        report = read(report_path)
+        if 'regeneration' in data.get('traceability',{}):
+            report = regenerated.result_view(root)
         check('report_identity_and_acceptance', report['run_id'] == run['id'] and report['human_acceptance'] is False)
         check('run_parameters', report['parameters'] == run['parameters'])
         check('cleanup_does_not_claim_rerun', data['cleanup']['business_rerun'] is False)
         commit = run['source_commit']
         check('immutable_history_commit', isinstance(commit, str) and re.fullmatch(r'[0-9a-f]{40}', commit) is not None)
-        repository = 'https://github.com/Cyberdog-AI-Lab/ai-employee-kit'
-        base = f'{repository}/blob/{commit}/sample/{case}/records'
-        check('historical_record_locations', run['records_url'] == f'{repository}/tree/{commit}/sample/{case}/records'
-              and run['manifest_url'] == f"{base}/runs/{run['id']}/run-manifest.json"
-              and run['independent_verification']['url'] == f"{base}/verification/{run['id']}/independent.json")
-        # These are a compact summary of the saved run, not newly executed checks.
-        historical = run['independent_verification']
-        check('historical_summary_shape', historical['passed_at_source_commit'] is True
-              and type(historical['checks']) is int and historical['checks'] > 0
-              and isinstance(historical['sha256'], str) and re.fullmatch(r'[0-9a-f]{64}', historical['sha256']) is not None)
+        if current_run:
+            check_current_trace(root, case, data, report, snap, check)
+        else:
+            repository = 'https://github.com/Cyberdog-AI-Lab/ai-employee-kit'
+            base = f'{repository}/blob/{commit}/sample/{case}/records'
+            check('historical_record_locations', run['records_url'] == f'{repository}/tree/{commit}/sample/{case}/records'
+                  and run['manifest_url'] == f"{base}/runs/{run['id']}/run-manifest.json"
+                  and run['independent_verification']['url'] == f"{base}/verification/{run['id']}/independent.json")
+            historical = run['independent_verification']
+            check('historical_summary_shape', historical['passed_at_source_commit'] is True
+                  and type(historical['checks']) is int and historical['checks'] > 0
+                  and isinstance(historical['sha256'], str) and re.fullmatch(r'[0-9a-f]{64}', historical['sha256']) is not None)
         executed = run['executed_definition_sha256']
         check('executed_configuration_hash_format', all(isinstance(x, str) and re.fullmatch(r'[0-9a-f]{64}', x) is not None for x in executed.values()))
-        if case == 'sales':
+        if current_run:
+            recorded = report['definition_sha256']
+        elif case == 'sales':
             recorded = {row['file']:row['sha256'] for row in report['definition_hashes']}
         elif case == 'minutes':
             recorded = report['definition']['hashes']
@@ -144,7 +299,10 @@ def check_case(root, case):
         principal = {'AGENTS.md'} | {p for p in expected_configs if p.endswith('/SKILL.md')}
         check('executed_configuration_coverage', set(executed) == set(recorded))
         check('report_executed_definition_binding', principal <= set(recorded) and executed == recorded)
-        if case == 'sales':
+        if current_run:
+            reported_inputs = report['input_sha256']
+            input_rows = reported_inputs
+        elif case == 'sales':
             input_rows = report['input_files']
             reported_inputs = {row['file']:row['sha256'] for row in input_rows}
         elif case == 'minutes':
@@ -154,7 +312,8 @@ def check_case(root, case):
             input_rows = report['inputs']
             reported_inputs = {name:row['sha256'] for name,row in input_rows.items()}
         check('report_input_binding', len(input_rows) == len(reported_inputs) and reported_inputs == input_hashes)
-        check('minimal_records', set(p for p in snap['files'] if p.startswith('records/')) == {'records/definition.md'})
+        if not current_run:
+            check('minimal_records', set(p for p in snap['files'] if p.startswith('records/')) == {'records/definition.md'})
     except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
         check('validation_completed', False, str(exc))
     return {'case': case, 'all_passed': all(x['passed'] for x in checks), 'checks': checks}

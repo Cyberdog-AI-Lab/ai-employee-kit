@@ -1,0 +1,148 @@
+[
+  {
+    "id": "EMP-002",
+    "from": "source-provenance.json#/supplement/entry_updates/EMP-002/summary",
+    "source_refs": [
+      "case01:answer:014"
+    ],
+    "transform": "Current A14 scope is the deployed procedure; earlier summaries retained in the original ledger as history, not concurrent calculation instructions.",
+    "state": "proposed"
+  },
+  {
+    "id": "EMP-006",
+    "from": "source-provenance.json#/supplement/entry_updates/EMP-006/summary",
+    "source_refs": [
+      "case01:answer:014"
+    ],
+    "transform": "Current A14 scope is the deployed procedure; earlier summaries retained in the original ledger as history, not concurrent calculation instructions.",
+    "state": "proposed"
+  },
+  {
+    "id": "EMP-008",
+    "from": "source-provenance.json#/supplement/entry_updates/EMP-008/summary",
+    "source_refs": [
+      "case01:answer:014"
+    ],
+    "transform": "Current A14 scope is the deployed procedure; earlier summaries retained in the original ledger as history, not concurrent calculation instructions.",
+    "state": "proposed"
+  },
+  {
+    "id": "SKL-006",
+    "from": "source-provenance.json#/supplement/entry_updates/SKL-006/summary",
+    "source_refs": [
+      "case01:answer:014"
+    ],
+    "transform": "Current A14 scope is the deployed procedure; earlier summaries retained in the original ledger as history, not concurrent calculation instructions.",
+    "state": "proposed"
+  },
+  {
+    "id": "SKL-007",
+    "from": "source-provenance.json#/supplement/entry_updates/SKL-007/summary",
+    "source_refs": [
+      "case01:answer:014"
+    ],
+    "transform": "Current A14 scope is the deployed procedure; earlier summaries retained in the original ledger as history, not concurrent calculation instructions.",
+    "state": "proposed"
+  },
+  {
+    "id": "SKL-009",
+    "from": "source-provenance.json#/supplement/entry_updates/SKL-009/summary",
+    "source_refs": [
+      "case01:answer:014"
+    ],
+    "transform": "Current A14 scope is the deployed procedure; earlier summaries retained in the original ledger as history, not concurrent calculation instructions.",
+    "state": "proposed"
+  },
+  {
+    "id": "SKL-010",
+    "from": "source-provenance.json#/supplement/entry_updates/SKL-010/summary",
+    "source_refs": [
+      "case01:answer:014"
+    ],
+    "transform": "Current A14 scope is the deployed procedure; earlier summaries retained in the original ledger as history, not concurrent calculation instructions.",
+    "state": "proposed"
+  },
+  {
+    "id": "EMP-001",
+    "from": [
+      "answers.json#/entries/0",
+      "dialogue.json#/turns/13/answer_text"
+    ],
+    "source_refs": [
+      "case01:answer:001",
+      "case01:answer:002",
+      "case01:answer:014"
+    ],
+    "transform": "AI proposed rendering of the existing purpose/quality rule within A14 current confirmation-table scope; no new respondent speech or approval.",
+    "state": "proposed"
+  },
+  {
+    "id": "EMP-007",
+    "from": [
+      "answers.json#/entries/6",
+      "dialogue.json#/turns/13/answer_text"
+    ],
+    "source_refs": [
+      "case01:answer:007",
+      "case01:answer:012",
+      "case01:answer:014"
+    ],
+    "transform": "AI proposed rendering of the existing purpose/quality rule within A14 current confirmation-table scope; no new respondent speech or approval.",
+    "state": "proposed"
+  },
+  {
+    "id": "EMP-010",
+    "from": [
+      "answers.json#/entries/9",
+      "dialogue.json#/turns/13/answer_text"
+    ],
+    "source_refs": [
+      "case01:answer:011",
+      "case01:answer:014"
+    ],
+    "transform": "AI proposed rendering of the existing purpose/quality rule within A14 current confirmation-table scope; no new respondent speech or approval.",
+    "state": "proposed"
+  },
+  {
+    "id": "SKL-002",
+    "from": [
+      "answers.json#/entries/14",
+      "dialogue.json#/turns/13/answer_text"
+    ],
+    "source_refs": [
+      "case01:answer:001",
+      "case01:answer:002",
+      "case01:answer:004",
+      "case01:answer:011",
+      "case01:answer:014"
+    ],
+    "transform": "AI proposed rendering of the existing purpose/quality rule within A14 current confirmation-table scope; no new respondent speech or approval.",
+    "state": "proposed"
+  },
+  {
+    "id": "SKL-003",
+    "from": [
+      "answers.json#/entries/15",
+      "dialogue.json#/turns/13/answer_text"
+    ],
+    "source_refs": [
+      "case01:answer:001",
+      "case01:answer:014"
+    ],
+    "transform": "AI proposed rendering of the existing purpose/quality rule within A14 current confirmation-table scope; no new respondent speech or approval.",
+    "state": "proposed"
+  },
+  {
+    "id": "SKL-008",
+    "from": [
+      "answers.json#/entries/20",
+      "dialogue.json#/turns/13/answer_text"
+    ],
+    "source_refs": [
+      "case01:answer:007",
+      "case01:answer:014"
+    ],
+    "transform": "AI proposed rendering of the existing purpose/quality rule within A14 current confirmation-table scope; no new respondent speech or approval.",
+    "state": "proposed"
+  }
+]

@@ -1,0 +1,3024 @@
+{
+  "scope": "業務自己検査・原入力との整合。独立検算ではない。",
+  "run_id": "20261105T065606Z-069a2296",
+  "checks_passed": 500,
+  "checks_failed": 0,
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "SC-0001",
+      "name": "customer_idが一意",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0002",
+      "name": "invoice_idが一意",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0003",
+      "name": "bank_idが一意",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0004",
+      "name": "C01 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0005",
+      "name": "C02 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0006",
+      "name": "C03 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0007",
+      "name": "C04 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0008",
+      "name": "C05 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0009",
+      "name": "C06 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0010",
+      "name": "C07 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0011",
+      "name": "C08 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0012",
+      "name": "C09 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0013",
+      "name": "C10 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0014",
+      "name": "C11 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0015",
+      "name": "C12 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0016",
+      "name": "C13 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0017",
+      "name": "C14 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0018",
+      "name": "C15 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0019",
+      "name": "C16 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0020",
+      "name": "C17 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0021",
+      "name": "C18 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0022",
+      "name": "C19 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0023",
+      "name": "C20 手数料情報",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0024",
+      "name": "正規化名義が複数顧客を指さない",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0025",
+      "name": "INV-0001 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0026",
+      "name": "INV-0002 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0027",
+      "name": "INV-0003 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0028",
+      "name": "INV-0004 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0029",
+      "name": "INV-0005 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0030",
+      "name": "INV-0006 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0031",
+      "name": "INV-0007 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0032",
+      "name": "INV-0008 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0033",
+      "name": "INV-0009 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0034",
+      "name": "INV-0010 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0035",
+      "name": "INV-0011 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0036",
+      "name": "INV-0012 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0037",
+      "name": "INV-0013 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0038",
+      "name": "INV-0014 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0039",
+      "name": "INV-0015 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0040",
+      "name": "INV-0016 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0041",
+      "name": "INV-0017 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0042",
+      "name": "INV-0018 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0043",
+      "name": "INV-0019 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0044",
+      "name": "INV-0020 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0045",
+      "name": "INV-0021 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0046",
+      "name": "INV-0022 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0047",
+      "name": "INV-0023 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0048",
+      "name": "INV-0024 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0049",
+      "name": "INV-0025 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0050",
+      "name": "INV-0026 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0051",
+      "name": "INV-0027 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0052",
+      "name": "INV-0028 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0053",
+      "name": "INV-0029 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0054",
+      "name": "INV-0030 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0055",
+      "name": "INV-0031 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0056",
+      "name": "INV-0032 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0057",
+      "name": "INV-0033 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0058",
+      "name": "INV-0034 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0059",
+      "name": "INV-0035 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0060",
+      "name": "INV-0036 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0061",
+      "name": "INV-0037 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0062",
+      "name": "INV-0038 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0063",
+      "name": "INV-0039 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0064",
+      "name": "INV-0040 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0065",
+      "name": "INV-0041 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0066",
+      "name": "INV-0042 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0067",
+      "name": "INV-0043 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0068",
+      "name": "INV-0044 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0069",
+      "name": "INV-0045 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0070",
+      "name": "INV-0046 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0071",
+      "name": "INV-0047 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0072",
+      "name": "INV-0048 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0073",
+      "name": "INV-0049 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0074",
+      "name": "INV-0050 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0075",
+      "name": "INV-0051 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0076",
+      "name": "INV-0052 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0077",
+      "name": "INV-0053 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0078",
+      "name": "INV-0054 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0079",
+      "name": "INV-0055 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0080",
+      "name": "INV-0056 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0081",
+      "name": "INV-0057 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0082",
+      "name": "INV-0058 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0083",
+      "name": "INV-0059 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0084",
+      "name": "INV-0060 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0085",
+      "name": "INV-0061 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0086",
+      "name": "INV-0062 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0087",
+      "name": "INV-0063 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0088",
+      "name": "INV-0064 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0089",
+      "name": "INV-0065 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0090",
+      "name": "INV-0066 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0091",
+      "name": "INV-0067 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0092",
+      "name": "INV-0068 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0093",
+      "name": "INV-0069 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0094",
+      "name": "INV-0070 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0095",
+      "name": "INV-0071 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0096",
+      "name": "INV-0072 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0097",
+      "name": "INV-0073 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0098",
+      "name": "INV-0074 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0099",
+      "name": "INV-0075 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0100",
+      "name": "INV-0076 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0101",
+      "name": "INV-0077 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0102",
+      "name": "INV-0078 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0103",
+      "name": "INV-0079 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0104",
+      "name": "INV-0080 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0105",
+      "name": "INV-0081 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0106",
+      "name": "INV-0082 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0107",
+      "name": "INV-0083 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0108",
+      "name": "INV-0084 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0109",
+      "name": "INV-0085 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0110",
+      "name": "INV-0086 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0111",
+      "name": "INV-0087 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0112",
+      "name": "INV-0088 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0113",
+      "name": "INV-0089 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0114",
+      "name": "INV-0090 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0115",
+      "name": "INV-0091 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0116",
+      "name": "INV-0092 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0117",
+      "name": "INV-0093 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0118",
+      "name": "INV-0094 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0119",
+      "name": "INV-0095 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0120",
+      "name": "INV-0096 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0121",
+      "name": "INV-0097 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0122",
+      "name": "INV-0098 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0123",
+      "name": "INV-0099 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0124",
+      "name": "INV-0100 必須項目/金額/通貨/顧客/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0125",
+      "name": "BNK-0001 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0126",
+      "name": "BNK-0002 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0127",
+      "name": "BNK-0003 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0128",
+      "name": "BNK-0004 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0129",
+      "name": "BNK-0005 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0130",
+      "name": "BNK-0006 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0131",
+      "name": "BNK-0007 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0132",
+      "name": "BNK-0008 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0133",
+      "name": "BNK-0009 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0134",
+      "name": "BNK-0010 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0135",
+      "name": "BNK-0011 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0136",
+      "name": "BNK-0012 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0137",
+      "name": "BNK-0013 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0138",
+      "name": "BNK-0014 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0139",
+      "name": "BNK-0015 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0140",
+      "name": "BNK-0016 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0141",
+      "name": "BNK-0017 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0142",
+      "name": "BNK-0018 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0143",
+      "name": "BNK-0019 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0144",
+      "name": "BNK-0020 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0145",
+      "name": "BNK-0021 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0146",
+      "name": "BNK-0022 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0147",
+      "name": "BNK-0023 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0148",
+      "name": "BNK-0024 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0149",
+      "name": "BNK-0025 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0150",
+      "name": "BNK-0026 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0151",
+      "name": "BNK-0027 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0152",
+      "name": "BNK-0028 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0153",
+      "name": "BNK-0029 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0154",
+      "name": "BNK-0030 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0155",
+      "name": "BNK-0031 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0156",
+      "name": "BNK-0032 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0157",
+      "name": "BNK-0033 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0158",
+      "name": "BNK-0034 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0159",
+      "name": "BNK-0035 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0160",
+      "name": "BNK-0036 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0161",
+      "name": "BNK-0037 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0162",
+      "name": "BNK-0038 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0163",
+      "name": "BNK-0039 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0164",
+      "name": "BNK-0040 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0165",
+      "name": "BNK-0041 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0166",
+      "name": "BNK-0042 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0167",
+      "name": "BNK-0043 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0168",
+      "name": "BNK-0044 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0169",
+      "name": "BNK-0045 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0170",
+      "name": "BNK-0046 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0171",
+      "name": "BNK-0047 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0172",
+      "name": "BNK-0048 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0173",
+      "name": "BNK-0049 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0174",
+      "name": "BNK-0050 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0175",
+      "name": "BNK-0051 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0176",
+      "name": "BNK-0052 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0177",
+      "name": "BNK-0053 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0178",
+      "name": "BNK-0054 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0179",
+      "name": "BNK-0055 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0180",
+      "name": "BNK-0056 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0181",
+      "name": "BNK-0057 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0182",
+      "name": "BNK-0058 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0183",
+      "name": "BNK-0059 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0184",
+      "name": "BNK-0060 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0185",
+      "name": "BNK-0061 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0186",
+      "name": "BNK-0062 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0187",
+      "name": "BNK-0063 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0188",
+      "name": "BNK-0064 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0189",
+      "name": "BNK-0065 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0190",
+      "name": "BNK-0066 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0191",
+      "name": "BNK-0067 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0192",
+      "name": "BNK-0068 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0193",
+      "name": "BNK-0069 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0194",
+      "name": "BNK-0070 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0195",
+      "name": "BNK-0071 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0196",
+      "name": "BNK-0072 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0197",
+      "name": "BNK-0073 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0198",
+      "name": "BNK-0074 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0199",
+      "name": "BNK-0075 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0200",
+      "name": "BNK-0076 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0201",
+      "name": "BNK-0077 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0202",
+      "name": "BNK-0078 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0203",
+      "name": "BNK-0079 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0204",
+      "name": "BNK-0080 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0205",
+      "name": "BNK-0081 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0206",
+      "name": "BNK-0082 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0207",
+      "name": "BNK-0083 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0208",
+      "name": "BNK-0084 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0209",
+      "name": "BNK-0085 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0210",
+      "name": "BNK-0086 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0211",
+      "name": "BNK-0087 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0212",
+      "name": "BNK-0088 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0213",
+      "name": "BNK-0089 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0214",
+      "name": "BNK-0090 必須項目/金額/通貨/日付",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0215",
+      "name": "明示請求IDが全て定義済み",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0216",
+      "name": "対象請求 = 割当実入金 + 許容手数料 + 未回収",
+      "passed": true,
+      "detail": {
+        "name": "対象請求 = 割当実入金 + 許容手数料 + 未回収",
+        "left": 7462450,
+        "right": 7462450,
+        "difference": 0
+      }
+    },
+    {
+      "id": "SC-0217",
+      "name": "対象入金 = 割当実入金 + 未割当入金",
+      "passed": true,
+      "detail": {
+        "name": "対象入金 = 割当実入金 + 未割当入金",
+        "left": 6927684,
+        "right": 6927684,
+        "difference": 0
+      }
+    },
+    {
+      "id": "SC-0218",
+      "name": "未回収 = 延滞 + 本日期日 + 期日未到来",
+      "passed": true,
+      "detail": {
+        "name": "未回収 = 延滞 + 本日期日 + 期日未到来",
+        "left": 1244110,
+        "right": 1244110,
+        "difference": 0
+      }
+    },
+    {
+      "id": "SC-0219",
+      "name": "銀行全行 = 対象 + 基準日後",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0220",
+      "name": "同一明細・請求ペアの重複なし",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0221",
+      "name": "INV-0001 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0222",
+      "name": "INV-0002 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0223",
+      "name": "INV-0003 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0224",
+      "name": "INV-0004 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0225",
+      "name": "INV-0005 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0226",
+      "name": "INV-0006 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0227",
+      "name": "INV-0007 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0228",
+      "name": "INV-0008 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0229",
+      "name": "INV-0009 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0230",
+      "name": "INV-0010 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0231",
+      "name": "INV-0011 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0232",
+      "name": "INV-0012 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0233",
+      "name": "INV-0013 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0234",
+      "name": "INV-0014 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0235",
+      "name": "INV-0015 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0236",
+      "name": "INV-0016 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0237",
+      "name": "INV-0017 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0238",
+      "name": "INV-0018 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0239",
+      "name": "INV-0019 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0240",
+      "name": "INV-0020 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0241",
+      "name": "INV-0021 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0242",
+      "name": "INV-0022 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0243",
+      "name": "INV-0023 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0244",
+      "name": "INV-0024 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0245",
+      "name": "INV-0025 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0246",
+      "name": "INV-0026 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0247",
+      "name": "INV-0027 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0248",
+      "name": "INV-0028 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0249",
+      "name": "INV-0029 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0250",
+      "name": "INV-0030 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0251",
+      "name": "INV-0031 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0252",
+      "name": "INV-0032 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0253",
+      "name": "INV-0033 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0254",
+      "name": "INV-0034 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0255",
+      "name": "INV-0035 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0256",
+      "name": "INV-0036 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0257",
+      "name": "INV-0037 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0258",
+      "name": "INV-0038 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0259",
+      "name": "INV-0039 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0260",
+      "name": "INV-0040 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0261",
+      "name": "INV-0041 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0262",
+      "name": "INV-0042 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0263",
+      "name": "INV-0043 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0264",
+      "name": "INV-0044 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0265",
+      "name": "INV-0045 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0266",
+      "name": "INV-0046 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0267",
+      "name": "INV-0047 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0268",
+      "name": "INV-0048 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0269",
+      "name": "INV-0049 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0270",
+      "name": "INV-0050 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0271",
+      "name": "INV-0051 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0272",
+      "name": "INV-0052 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0273",
+      "name": "INV-0053 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0274",
+      "name": "INV-0054 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0275",
+      "name": "INV-0055 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0276",
+      "name": "INV-0056 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0277",
+      "name": "INV-0057 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0278",
+      "name": "INV-0058 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0279",
+      "name": "INV-0059 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0280",
+      "name": "INV-0060 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0281",
+      "name": "INV-0061 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0282",
+      "name": "INV-0062 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0283",
+      "name": "INV-0063 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0284",
+      "name": "INV-0064 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0285",
+      "name": "INV-0065 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0286",
+      "name": "INV-0066 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0287",
+      "name": "INV-0067 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0288",
+      "name": "INV-0068 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0289",
+      "name": "INV-0069 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0290",
+      "name": "INV-0070 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0291",
+      "name": "INV-0071 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0292",
+      "name": "INV-0072 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0293",
+      "name": "INV-0073 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0294",
+      "name": "INV-0074 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0295",
+      "name": "INV-0075 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0296",
+      "name": "INV-0076 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0297",
+      "name": "INV-0077 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0298",
+      "name": "INV-0078 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0299",
+      "name": "INV-0079 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0300",
+      "name": "INV-0080 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0301",
+      "name": "INV-0081 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0302",
+      "name": "INV-0082 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0303",
+      "name": "INV-0083 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0304",
+      "name": "INV-0084 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0305",
+      "name": "INV-0085 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0306",
+      "name": "INV-0086 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0307",
+      "name": "INV-0087 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0308",
+      "name": "INV-0088 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0309",
+      "name": "INV-0089 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0310",
+      "name": "INV-0090 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0311",
+      "name": "INV-0091 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0312",
+      "name": "INV-0092 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0313",
+      "name": "INV-0093 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0314",
+      "name": "INV-0094 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0315",
+      "name": "INV-0095 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0316",
+      "name": "INV-0096 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0317",
+      "name": "INV-0097 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0318",
+      "name": "INV-0098 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0319",
+      "name": "INV-0099 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0320",
+      "name": "INV-0100 請求額上限/残額",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0321",
+      "name": "BNK-0001 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0322",
+      "name": "BNK-0002 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0323",
+      "name": "BNK-0003 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0324",
+      "name": "BNK-0004 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0325",
+      "name": "BNK-0005 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0326",
+      "name": "BNK-0006 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0327",
+      "name": "BNK-0007 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0328",
+      "name": "BNK-0008 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0329",
+      "name": "BNK-0009 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0330",
+      "name": "BNK-0010 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0331",
+      "name": "BNK-0011 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0332",
+      "name": "BNK-0012 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0333",
+      "name": "BNK-0013 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0334",
+      "name": "BNK-0014 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0335",
+      "name": "BNK-0015 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0336",
+      "name": "BNK-0016 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0337",
+      "name": "BNK-0017 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0338",
+      "name": "BNK-0018 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0339",
+      "name": "BNK-0019 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0340",
+      "name": "BNK-0020 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0341",
+      "name": "BNK-0021 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0342",
+      "name": "BNK-0022 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0343",
+      "name": "BNK-0023 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0344",
+      "name": "BNK-0024 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0345",
+      "name": "BNK-0025 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0346",
+      "name": "BNK-0026 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0347",
+      "name": "BNK-0027 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0348",
+      "name": "BNK-0028 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0349",
+      "name": "BNK-0029 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0350",
+      "name": "BNK-0030 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0351",
+      "name": "BNK-0031 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0352",
+      "name": "BNK-0032 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0353",
+      "name": "BNK-0033 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0354",
+      "name": "BNK-0034 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0355",
+      "name": "BNK-0035 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0356",
+      "name": "BNK-0036 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0357",
+      "name": "BNK-0037 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0358",
+      "name": "BNK-0038 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0359",
+      "name": "BNK-0039 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0360",
+      "name": "BNK-0040 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0361",
+      "name": "BNK-0041 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0362",
+      "name": "BNK-0042 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0363",
+      "name": "BNK-0043 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0364",
+      "name": "BNK-0044 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0365",
+      "name": "BNK-0045 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0366",
+      "name": "BNK-0046 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0367",
+      "name": "BNK-0047 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0368",
+      "name": "BNK-0048 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0369",
+      "name": "BNK-0049 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0370",
+      "name": "BNK-0050 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0371",
+      "name": "BNK-0051 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0372",
+      "name": "BNK-0052 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0373",
+      "name": "BNK-0053 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0374",
+      "name": "BNK-0054 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0375",
+      "name": "BNK-0055 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0376",
+      "name": "BNK-0056 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0377",
+      "name": "BNK-0057 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0378",
+      "name": "BNK-0058 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0379",
+      "name": "BNK-0059 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0380",
+      "name": "BNK-0060 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0381",
+      "name": "BNK-0061 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0382",
+      "name": "BNK-0062 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0383",
+      "name": "BNK-0063 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0384",
+      "name": "BNK-0064 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0385",
+      "name": "BNK-0065 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0386",
+      "name": "BNK-0066 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0387",
+      "name": "BNK-0067 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0388",
+      "name": "BNK-0068 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0389",
+      "name": "BNK-0069 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0390",
+      "name": "BNK-0070 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0391",
+      "name": "BNK-0071 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0392",
+      "name": "BNK-0072 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0393",
+      "name": "BNK-0073 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0394",
+      "name": "BNK-0074 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0395",
+      "name": "BNK-0075 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0396",
+      "name": "BNK-0076 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0397",
+      "name": "BNK-0077 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0398",
+      "name": "BNK-0078 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0399",
+      "name": "BNK-0079 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0400",
+      "name": "BNK-0080 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0401",
+      "name": "BNK-0081 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0402",
+      "name": "BNK-0082 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0403",
+      "name": "BNK-0083 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0404",
+      "name": "BNK-0084 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0405",
+      "name": "BNK-0085 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0406",
+      "name": "BNK-0086 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0407",
+      "name": "BNK-0087 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0408",
+      "name": "BNK-0088 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0409",
+      "name": "BNK-0089 明細額上限/合算限定",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0410",
+      "name": "AL-0001 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0411",
+      "name": "AL-0002 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0412",
+      "name": "AL-0003 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0413",
+      "name": "AL-0004 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0414",
+      "name": "AL-0005 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0415",
+      "name": "AL-0006 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0416",
+      "name": "AL-0007 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0417",
+      "name": "AL-0008 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0418",
+      "name": "AL-0009 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0419",
+      "name": "AL-0010 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0420",
+      "name": "AL-0011 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0421",
+      "name": "AL-0012 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0422",
+      "name": "AL-0013 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0423",
+      "name": "AL-0014 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0424",
+      "name": "AL-0015 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0425",
+      "name": "AL-0016 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0426",
+      "name": "AL-0017 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0427",
+      "name": "AL-0018 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0428",
+      "name": "AL-0019 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0429",
+      "name": "AL-0020 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0430",
+      "name": "AL-0021 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0431",
+      "name": "AL-0022 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0432",
+      "name": "AL-0023 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0433",
+      "name": "AL-0024 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0434",
+      "name": "AL-0025 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0435",
+      "name": "AL-0026 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0436",
+      "name": "AL-0027 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0437",
+      "name": "AL-0028 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0438",
+      "name": "AL-0029 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0439",
+      "name": "AL-0030 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0440",
+      "name": "AL-0031 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0441",
+      "name": "AL-0032 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0442",
+      "name": "AL-0033 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0443",
+      "name": "AL-0034 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0444",
+      "name": "AL-0035 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0445",
+      "name": "AL-0036 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0446",
+      "name": "AL-0037 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0447",
+      "name": "AL-0038 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0448",
+      "name": "AL-0039 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0449",
+      "name": "AL-0040 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0450",
+      "name": "AL-0041 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0451",
+      "name": "AL-0042 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0452",
+      "name": "AL-0043 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0453",
+      "name": "AL-0044 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0454",
+      "name": "AL-0045 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0455",
+      "name": "AL-0046 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0456",
+      "name": "AL-0047 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0457",
+      "name": "AL-0048 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0458",
+      "name": "AL-0049 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0459",
+      "name": "AL-0050 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0460",
+      "name": "AL-0051 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0461",
+      "name": "AL-0052 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0462",
+      "name": "AL-0053 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0463",
+      "name": "AL-0054 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0464",
+      "name": "AL-0055 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0465",
+      "name": "AL-0056 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0466",
+      "name": "AL-0057 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0467",
+      "name": "AL-0058 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0468",
+      "name": "AL-0059 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0469",
+      "name": "AL-0060 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0470",
+      "name": "AL-0061 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0471",
+      "name": "AL-0062 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0472",
+      "name": "AL-0063 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0473",
+      "name": "AL-0064 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0474",
+      "name": "AL-0065 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0475",
+      "name": "AL-0066 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0476",
+      "name": "AL-0067 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0477",
+      "name": "AL-0068 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0478",
+      "name": "AL-0069 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0479",
+      "name": "AL-0070 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0480",
+      "name": "AL-0071 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0481",
+      "name": "AL-0072 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0482",
+      "name": "AL-0073 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0483",
+      "name": "AL-0074 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0484",
+      "name": "AL-0075 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0485",
+      "name": "AL-0076 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0486",
+      "name": "AL-0077 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0487",
+      "name": "AL-0078 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0488",
+      "name": "AL-0079 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0489",
+      "name": "AL-0080 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0490",
+      "name": "AL-0081 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0491",
+      "name": "AL-0082 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0492",
+      "name": "AL-0083 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0493",
+      "name": "AL-0084 同顧客/対象/原額保持",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0494",
+      "name": "基準日後を候補・割当へ混入させない",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0495",
+      "name": "README.md 原本hash不変",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0496",
+      "name": "bank-credits.csv 原本hash不変",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0497",
+      "name": "customers.csv 原本hash不変",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0498",
+      "name": "invoices.csv 原本hash不変",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0499",
+      "name": "manifest.json 原本hash不変",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "SC-0500",
+      "name": "matching-rules.md 原本hash不変",
+      "passed": true,
+      "detail": null
+    }
+  ]
+}

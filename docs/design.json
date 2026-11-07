@@ -1,0 +1,249 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-06T00:55:58.630476Z",
+  "title": "Design System: AI社員の仕事案内 v004",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "案内のインク"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "説明の青灰"
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "明るい紙面"
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "白い閲覧面"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "仕切りの灰緑"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "選択の赤茶"
+      },
+      "tint": {
+        "role": "neutral",
+        "displayName": "補助の青緑"
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "焦点の赤茶"
+      },
+      "state-bg": {
+        "role": "neutral",
+        "displayName": "保留の淡黄"
+      },
+      "state-ink": {
+        "role": "neutral",
+        "displayName": "保留の褐色"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "主見出し",
+        "purpose": "主画面のh1。"
+      },
+      "headline": {
+        "displayName": "対になる見出し",
+        "purpose": "仕事説明と成果まとめ。"
+      },
+      "body": {
+        "displayName": "本文",
+        "purpose": "通常の和文説明。"
+      },
+      "action": {
+        "displayName": "主操作",
+        "purpose": "成果へ進むボタン。"
+      },
+      "job-label": {
+        "displayName": "仕事名",
+        "purpose": "仕事の選択。"
+      },
+      "caption": {
+        "displayName": "補足",
+        "purpose": "実演・検収などの説明。"
+      },
+      "source": {
+        "displayName": "原文",
+        "purpose": "等幅での原文ソース表示。"
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "job-choice-color",
+        "value": "background-color .22s cubic-bezier(.16,1,.3,1),color .22s cubic-bezier(.16,1,.3,1)",
+        "purpose": "主画面の仕事選択だけ。@media(prefers-reduced-motion:no-preference)の中で適用。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "dashboard-wide-min",
+        "value": "1600px"
+      },
+      {
+        "name": "dashboard-compact-max",
+        "value": "1100px"
+      },
+      {
+        "name": "dashboard-stack-max",
+        "value": "760px"
+      },
+      {
+        "name": "dashboard-small-max",
+        "value": "420px"
+      },
+      {
+        "name": "sales-compact-max",
+        "value": "950px"
+      },
+      {
+        "name": "sales-stack-max",
+        "value": "640px"
+      },
+      {
+        "name": "minutes-stack-max",
+        "value": "850px"
+      },
+      {
+        "name": "minutes-small-max",
+        "value": "560px"
+      },
+      {
+        "name": "reconciliation-compact-max",
+        "value": "1000px"
+      },
+      {
+        "name": "reconciliation-stack-max",
+        "value": "700px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "主操作",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "成果の内容へ進む主画面の操作。",
+      "html": "<button class=\"ds-primary\">成果の内容を見る <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15m-6-6 6 6-6 6\"/></svg></button>",
+      "css": ".ds-primary{border:0;background:transparent;color:var(--ink,#153e4b);cursor:pointer;font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;display:inline-flex;align-items:center;justify-content:space-between;gap:36px;padding:15px 23px;background:var(--ink,#153e4b);color:var(--white,#fff);border-radius:4px;font-size:1rem;font-weight:550}.ds-primary svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;flex:none}.ds-primary:hover{background:#205769}.ds-primary:focus-visible{outline:3px solid var(--focus,#9b3d1f);outline-offset:5px;}.ds-primary:disabled{cursor:default;opacity:.48}@media(max-width:420px){.ds-primary{width:100%;gap:20px}}"
+    },
+    {
+      "name": "文字リンク型操作",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "会話や原文への補助操作。",
+      "html": "<button class=\"ds-text\">この仕事のヒアリングを読む</button>",
+      "css": ".ds-text{border:0;background:transparent;color:var(--ink,#153e4b);cursor:pointer;font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;padding:6px 0;text-decoration:underline;text-underline-offset:.28em;font-size:.92rem;font-weight:550;white-space:normal}.ds-text:hover{color:var(--accent,#b84624)}.ds-text:focus-visible{outline:3px solid var(--focus,#9b3d1f);outline-offset:5px;}.ds-text:disabled{cursor:default;opacity:.48}"
+    },
+    {
+      "name": "補助操作",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "再読込や文字サイズ切替に使う枠付き操作。",
+      "html": "<button class=\"ds-quiet\" aria-pressed=\"false\">文字を大きく</button>",
+      "css": ".ds-quiet{border:0;background:transparent;color:var(--ink,#153e4b);cursor:pointer;font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;padding:9px 13px;border:1px solid #8aa39e;border-radius:3px;font-size:.82rem}.ds-quiet[aria-pressed=true]{background:var(--ink,#153e4b);color:var(--white,#fff)}.ds-quiet:focus-visible{outline:3px solid var(--focus,#9b3d1f);outline-offset:5px;}.ds-quiet:disabled{cursor:default;opacity:.48}@media(max-width:420px){.ds-quiet{padding:9px 12px}}"
+    },
+    {
+      "name": "仕事選択",
+      "kind": "nav",
+      "refersTo": "job-choice",
+      "description": "仕事名を選ぶ。赤茶の面が現在の仕事。",
+      "html": "<nav class=\"ds-jobs\" aria-label=\"仕事内容を選ぶ\"><button class=\"ds-job\" aria-current=\"true\">売上を整理する</button><button class=\"ds-job\" aria-current=\"false\">会議を引き継ぐ</button><button class=\"ds-job\" aria-current=\"false\">請求と入金を確認する</button></nav>",
+      "css": ".ds-jobs{display:flex;align-items:stretch;gap:0;max-width:100%}.ds-job{border:0;background:transparent;color:var(--ink,#153e4b);cursor:pointer;font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;background:var(--tint,#e7ece7);padding:18px 30px;font-size:1.12rem;font-weight:650;min-height:66px}.ds-job+.ds-job{border-left:1px solid #b8c9c4}.ds-job:hover{background:#dae4dd}.ds-job[aria-current=true]{background:var(--accent,#b84624);color:var(--white,#fff)}.ds-job:focus-visible{outline:3px solid var(--focus,#9b3d1f);outline-offset:5px;}.ds-job[aria-current=true]:focus-visible{outline-color:var(--ink,#153e4b)}@media(prefers-reduced-motion:no-preference){.ds-job{transition:background-color .22s cubic-bezier(.16,1,.3,1),color .22s cubic-bezier(.16,1,.3,1)}}@media(max-width:1100px){.ds-job{padding:16px 24px}}@media(max-width:760px){.ds-jobs{flex-wrap:wrap}.ds-job{padding:14px 18px;font-size:.98rem;min-height:58px}}@media(max-width:420px){.ds-job{padding:14px 15px}.ds-job:last-child{border-left:0}}"
+    },
+    {
+      "name": "ファイル検索",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "見えるラベルと検索欄。",
+      "html": "<label class=\"ds-search-label\" for=\"ds-file-search\">ファイル名で絞り込む</label><input class=\"ds-search\" id=\"ds-file-search\" type=\"search\" placeholder=\"例：会議 / 2026-09\" autocomplete=\"off\">",
+      "css": ".ds-search-label{font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;color:var(--ink,#153e4b);font-size:.82rem;display:block;margin:0 0 8px}.ds-search{font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;border:1px solid #779796;border-radius:3px;padding:10px 12px;min-width:0;background:var(--white,#fff);color:var(--ink,#153e4b);caret-color:var(--accent,#b84624);width:100%;font-size:.85rem;margin-bottom:12px}.ds-search::placeholder{color:#5c727a}.ds-search:focus-visible{outline:3px solid var(--focus,#9b3d1f);outline-offset:5px;}"
+    },
+    {
+      "name": "資料の選択行",
+      "kind": "button",
+      "refersTo": "file-choice",
+      "description": "資料名と説明を二段で表示する現在行。",
+      "html": "<button class=\"ds-file\" aria-current=\"true\"><span class=\"ds-file-label\">interview.md</span><small class=\"ds-file-sub\">質問と回答の記録</small></button>",
+      "css": ".ds-file{border:0;background:transparent;color:var(--ink,#153e4b);cursor:pointer;font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;display:block;text-align:left;width:100%;padding:13px 10px;border:1px solid transparent;font-size:.82rem;line-height:1.6;overflow-wrap:anywhere}.ds-file:hover{background:#f5f8f5}.ds-file[aria-current=true]{border-color:#759793;background:var(--white,#fff)}.ds-file-label{font-weight:600}.ds-file-sub{display:block;font-size:.76rem;color:var(--muted,#4c626a);margin-top:4px}.ds-file:focus-visible{outline:3px solid var(--focus,#9b3d1f);outline-offset:5px;}"
+    },
+    {
+      "name": "保留の状態文",
+      "kind": "chip",
+      "refersTo": "state-note",
+      "description": "色と文で伝える静的な状態。",
+      "html": "<p class=\"ds-state\">金額の集計は保留しています</p>",
+      "css": ".ds-state{font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;display:table;background:#f4e5c4;color:#644b16;padding:7px 12px;font-size:.85rem;margin:20px 0}"
+    },
+    {
+      "name": "成果のまとめ",
+      "kind": "card",
+      "refersTo": "result-panel",
+      "description": "淡い色面と上辺の罫線で読む場所を示す。",
+      "html": "<section class=\"ds-result\"><h2 class=\"ds-result-title\">受け取れる成果</h2><p class=\"ds-result-intro\">資料の揃い方と、確認することの一覧</p><p class=\"ds-acceptance\">人の検収は未実施です。</p></section>",
+      "css": ".ds-result{font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;color:var(--ink,#153e4b);background:var(--tint,#e7ece7);border-top:1px solid var(--accent,#b84624);padding:30px 34px 26px}.ds-result-title{margin:0;font-size:clamp(1.4rem,2.15vw,1.82rem);line-height:1.5;letter-spacing:-.025em;font-weight:710;text-wrap:balance}.ds-result-intro{margin:10px 0 0}.ds-acceptance{font-size:.82rem;color:var(--muted,#4c626a);margin:15px 0 0}@media(max-width:1100px){.ds-result{padding:26px}}@media(max-width:760px){.ds-result{padding:26px 24px}.ds-result-title{font-size:1.55rem}}@media(max-width:420px){.ds-result{padding:24px 21px}}"
+    },
+    {
+      "name": "表示モード",
+      "kind": "nav",
+      "refersTo": "mode-choice-selected",
+      "description": "レポートと原文の表示状態を押下状態で示す。",
+      "html": "<div class=\"ds-modes\"><button class=\"ds-mode\" aria-pressed=\"true\">レポート表示</button><button class=\"ds-mode\" aria-pressed=\"false\">原文を表示</button></div>",
+      "css": ".ds-modes{display:flex;flex-wrap:wrap;gap:3px;background:var(--tint,#e7ece7);padding:3px;border-radius:4px}.ds-mode{border:0;background:transparent;color:var(--ink,#153e4b);cursor:pointer;font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;padding:9px 12px;font-size:.82rem;border-radius:3px}.ds-mode[aria-pressed=true]{background:var(--ink,#153e4b);color:var(--white,#fff)}.ds-mode:focus-visible{outline:3px solid var(--focus,#9b3d1f);outline-offset:5px;}@media(max-width:420px){.ds-mode{padding:8px 9px}}"
+    },
+    {
+      "name": "工程への入口",
+      "kind": "custom",
+      "refersTo": "flow-step",
+      "description": "番号、見出し、補足を上罫線にそろえる。",
+      "html": "<button class=\"ds-flow\"><span class=\"ds-step\">02</span><span class=\"ds-flow-title\">仕事の話をする<span class=\"ds-flow-sub\">いつもの言葉で、困りごとを伝える</span></span></button>",
+      "css": ".ds-flow{border:0;background:transparent;color:var(--ink,#153e4b);cursor:pointer;font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;display:flex;gap:14px;text-align:left;border-top:1px solid var(--ink,#153e4b);padding:19px 0 14px;align-items:baseline}.ds-step{font-size:.85rem;color:var(--muted,#4c626a);font-weight:600}.ds-flow-title{font-size:1.08rem;font-weight:650}.ds-flow-sub{display:block;font-size:.85rem;line-height:1.8;font-weight:400;color:var(--muted,#4c626a);margin-top:9px}.ds-flow:hover .ds-flow-title{text-decoration:underline;text-underline-offset:.2em}.ds-flow:focus-visible{outline:3px solid var(--focus,#9b3d1f);outline-offset:5px;}@media(max-width:1100px){.ds-flow-title{font-size:1rem}}@media(max-width:420px){.ds-flow{gap:10px}.ds-flow-title{font-size:.97rem}.ds-flow-sub{font-size:.82rem}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "迷わない仕事案内",
+    "overview": "「迷わない仕事案内」は、公共図書館の案内表示を手がかりに、仕事を普通の日本語で読み分けられる視覚体系である。ITに不慣れな担当者に向けて、明快な和文ゴシック、濃い案内帯、直線的な整列、十分な余白を使う。libraryとして選択されたcode-ledのOperate画面を、完成したコードから記録した。\n\n紙面色と淡い補助面を土台に、赤茶は選択と小さな強調へ置く。段差は罫線と色面で表し、装飾的な紙質や棚を作らない。架空の実演、保留、確認待ち、人の検収未実施という状態は、色とともに読める文で残す。",
+    "keyCharacteristics": [
+      "深い青緑の案内帯と、赤茶の選択表示。",
+      "和文ゴシックと読みやすい行間。",
+      "平坦な色面、細い罫線、小さな操作部の角丸。",
+      "狭い画面でも状態説明と原文への入口を保つ。"
+    ],
+    "rules": [
+      {
+        "name": "色と文の併記",
+        "body": "保留や確認待ちは色だけで示さず、現在の状態を文として表示する。",
+        "section": "colors"
+      },
+      {
+        "name": "和文見出し",
+        "body": "表示見出しには同梱のNoto Sans JPを使い、意味の切れ目と読み順を保つ。原文表示の等幅書体は別用途として扱う。",
+        "section": "typography"
+      },
+      {
+        "name": "平面の区分",
+        "body": "領域の区別には余白、罫線、背景色を使う。影や疑似的な紙質・棚を視覚言語へ追加しない。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do 同梱の和文書体を見出しへ適用し、長い日本語は意味の単位で折り返す。",
+      "Do 色面と罫線で読む領域を分け、状態の文を残す。",
+      "Do キーボードのフォーカスを輪郭で示し、狭い幅では既存の読み順で縦に並べる。",
+      "Do 主画面の色変化は動きを減らす設定を尊重する。"
+    ],
+    "donts": [
+      "Don't 装飾的な紙質、棚、立体的な影を足す。",
+      "Don't 架空例や人の検収未実施の表示を、見栄えを理由に省略する。",
+      "Don't 主画面の寸法を成果画面へ一律に上書きしたり、未確認の字体・色差を共通トークンとして扱ったりする。"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "at_utc": "2026-11-05T07:11:29.439887+00:00",
+  "input_sha256": {
+    "inputs/README.md": "00f813cc92ac2a5c92cc1f31d4363e24db9fd7fdf23ebd81b9ea9e43c3b94a78",
+    "inputs/bank-credits.csv": "8ab3e44f92e4f3b3449aa5013e6c0ecd58736b59b40ae908d7d5b5e960bb6004",
+    "inputs/customers.csv": "a6fe4916259bfc81947fd8060dd07de1c37482cc84405aa531902aec94e2fef6",
+    "inputs/invoices.csv": "63dca5233515d2132f482188799ee5d7a713b6e1e020e96eca477cbd8ca707af",
+    "inputs/manifest.json": "11d2cebcc03c73b2d4f9401a6656c6dfc5b999003d96bf9026c5a17102624106",
+    "inputs/matching-rules.md": "105ef9b70a54a3fed5d490d8ebfba62ff6d7e7f234366c5bbdfc57779a400987"
+  },
+  "definition_sha256": {
+    "AGENTS.md": "b2dba7e29f90779e61673f45d6aec302bfa6ab8871132bcce9fad0d53f6b0b73",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "57702a1b62241ec4c263db653d5b09c3ed02e1267ea4f31f4d9b88f4eee65e41",
+    ".claude/skills/work-001/references/input-observation.md": "228ecd08f7599b528a3d686250389dccfe777cee45854960f97ade863272fb2d",
+    ".claude/skills/work-001/references/output-design.md": "194c33b4848cbe44a69e9aeaa0fa2151867bd33d34cf21f2f2b9a72b8d39f9f6",
+    "records/definition.md": "df836fba560cbba9d3cbcf1ce249a6eaf35348902b37e99db5c46e2b121825c2"
+  },
+  "regeneration_sha256": "c5481464f37ec87abe6e0120748a4ef4e658945b29504c8abc3c9572f2f39514",
+  "placement_sha256": "121ec5e7ecd0625bc67ae104bfc89ce49dde2e436e79575cd59ac5248b792791",
+  "workspace_check_sha256": "4afecaed92add9f74be143b1a7e87036d15d8e809ed75706daf7dd7df555df47",
+  "placement_matches": true,
+  "input_matches_placement_static_check": true,
+  "aliases": [
+    {
+      "link": ".agents/skills/work-001",
+      "realpath": ".claude/skills/work-001",
+      "content_matches": true
+    },
+    {
+      "link": ".agents/skills/impeccable",
+      "realpath": ".claude/skills/impeccable",
+      "content_matches": true
+    }
+  ],
+  "preserved_interview_sha256": {
+    "records/answers.json": "31232a6eac40952a856e4e9e24ff38abea0b1dae7ffe629005b0d7435fe0e544",
+    "records/dialogue.json": "48ec034b7a3006642df8aa74070d7d0fb1c6c5c7dadafd63b697ec90884329f6",
+    "records/handoff.json": "c8c75cd8a92832651ce3ec8a19a781d818e918e1e8600fd2763fd973a82fc203"
+  },
+  "normal_confirmed_count": 0,
+  "human_acceptance": false
+}

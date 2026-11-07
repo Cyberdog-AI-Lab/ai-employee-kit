@@ -1,0 +1,188 @@
+{
+  "simulation": true,
+  "notice": "別のAIとの模擬ヒアリング。実際の人間との会話ではない。今回は既存記録の参照メタデータ訂正のみ。",
+  "case": "case02",
+  "version": "011-reference-correction01",
+  "frozen_at": "2026-11-04T14:05:37.265633+00:00",
+  "root": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview-corrections/case02-v011",
+  "scope": "訂正版全ファイル（この索引自身を除く）。旧freezeはoriginal版としてそのまま収録。",
+  "human_acceptance": false,
+  "files": [
+    {
+      "path": "answers-v000.json",
+      "sha256": "c95d72cf800cf30763cbbdff16e9447998e3f37985dbe954b844c5c3bd14dc61"
+    },
+    {
+      "path": "answers-v001.json",
+      "sha256": "6d1e7bd36aa9fff2fd5aea6d3304f1d114eac191feeb3f5babba593d655c4784"
+    },
+    {
+      "path": "answers-v002.json",
+      "sha256": "470be39fdc74e4d9e3fe0f9fbf44fdbb9184e6c5bd31d80fae49250b3db351e3"
+    },
+    {
+      "path": "answers-v003.json",
+      "sha256": "d1292855d54c32b4fada9a248e806d489098f3f901a95f3a8f0f7b64555c4189"
+    },
+    {
+      "path": "answers-v004.json",
+      "sha256": "88b5d1482a7e4e368cd04d2ba2b48d3527d15eecce4ebc3d5f938aacabc0389b"
+    },
+    {
+      "path": "answers-v005.json",
+      "sha256": "dc16e5e4c4a4c9bf6cb91bde0f2c35f462055da4360fee8c47c961fc95e6f4a8"
+    },
+    {
+      "path": "answers-v006.json",
+      "sha256": "55ba1243f2b6df0c0341cfea9c1d9088ea87ddf9482ed2ccc5ab556623b44809"
+    },
+    {
+      "path": "answers-v007.json",
+      "sha256": "a730f6ec6911859ea0985ebb872ba387d92b12cbfb49484ee128baebda849377"
+    },
+    {
+      "path": "answers-v008.json",
+      "sha256": "0161011d7821bcc3cc5eab46d55d81841d963210dbf3d591f704b833f2b96332"
+    },
+    {
+      "path": "answers-v009.json",
+      "sha256": "e291f93c57a9b3e46abf80ee7b302827bb0d6ba34cb2394ecebdf0d648a61777"
+    },
+    {
+      "path": "answers-v010.json",
+      "sha256": "3562d9c4eedc6a57ed45004c4c5f1303d9a8da7ac02405d1f5a24e61f7dac204"
+    },
+    {
+      "path": "answers.json",
+      "sha256": "0ae83ff4f4761aa5b46781e52ae4cbec80273bbe657809c70e7d59c51f256928"
+    },
+    {
+      "path": "answers.original-010-final01.json",
+      "sha256": "f2d3286ba209d87c3280c0c1ef984e0fd35d03a7bb09ec764bd366f8a52c4a08"
+    },
+    {
+      "path": "correct_references.py",
+      "sha256": "c86fbc36ae6f63f2aeb9cd699afbb43944cb6c5f9c038c2d39c22aa3e95111c6"
+    },
+    {
+      "path": "dialogue.json",
+      "sha256": "6bbe4141804a952aa692acd931c2a15c53e7344eeb35114e11c6cb7596637a5a"
+    },
+    {
+      "path": "frozen-hashes.original-010-final01.json",
+      "sha256": "9034e48fb4196207af5f0fa004b43f48e3bf0adca568362456bc987e5eed6411"
+    },
+    {
+      "path": "handoff.json",
+      "sha256": "e941634dd07cea181992ce53ee5b24f33cde82afc0f4da0318b4ac2c85a37f7c"
+    },
+    {
+      "path": "handoff.original-010-final01.json",
+      "sha256": "a442fa265c06cf6e303ff70c34783cbb30c7849d3c89753d68428fb4fcb616e0"
+    },
+    {
+      "path": "interview.md",
+      "sha256": "b32a03485b0ccceb1d2c361533e2f86694d2915273ab3d6a8f85e4052242d67e"
+    },
+    {
+      "path": "metadata-changes.json",
+      "sha256": "d6c5083a2cb63a8de879f501c201de1d61787c77a9b3f8ff902c746840fdb8cc"
+    },
+    {
+      "path": "model-evidence.json",
+      "sha256": "f23bcfb82d18aed4e259cc085e2859433347e7fc638740a5b148621948d2a612"
+    },
+    {
+      "path": "relocation-index.json",
+      "sha256": "db45ed419a7c5f7272d3f6d244a74fb2e358843af1a2189ee1fa8ff10b68c014"
+    },
+    {
+      "path": "source-provenance.json",
+      "sha256": "8f6e3e9e82874184e1997e3eb7c235f8fce0962ec6a489e939a3d71a95e23efe"
+    },
+    {
+      "path": "turn-001-answer-original.json",
+      "sha256": "7c08e0883179a2506c9977696fad4cdf1a062994dd14c4ab6e2497da065582a3"
+    },
+    {
+      "path": "turn-001-question.json",
+      "sha256": "9ec9989d4ae0082b0822850fd7fd5459d2b399752a3d351534c084e7c1e1c077"
+    },
+    {
+      "path": "turn-002-answer-original.json",
+      "sha256": "75a3149f062e27596454eb662aa659ed29f313c47fec024b8ab8ff3dca792a2f"
+    },
+    {
+      "path": "turn-002-question.json",
+      "sha256": "33e307a2fc9ea44538224ec405cb0d1e6c536993233a5cb61e9e5367444f2481"
+    },
+    {
+      "path": "turn-003-answer-original.json",
+      "sha256": "65131f6e3e06e39c34e782fa52fabe98e0d6c3981fdeb8a4ae7d361a836c3401"
+    },
+    {
+      "path": "turn-003-question.json",
+      "sha256": "853f177efb2a2c46ccf4bab681fb1981851a2c02abf06365b7d390e8bc7ef5b1"
+    },
+    {
+      "path": "turn-004-answer-original.json",
+      "sha256": "513efc41846486bd38e9c71bc884f21b35533092f72edf0e06697a2fbd46d179"
+    },
+    {
+      "path": "turn-004-question.json",
+      "sha256": "0bd5c88094873220e664027ab4ee027eb913de61bf571a5f785330a880c7e47a"
+    },
+    {
+      "path": "turn-005-answer-original.json",
+      "sha256": "36bbe9fc07d12501cdd97205145244ce905681efd309b86cb3b87339a77b67d9"
+    },
+    {
+      "path": "turn-005-question.json",
+      "sha256": "1920dde64df25826580c560f09ec9c3ad1ce5fd448f931924d1a508b3aaabd70"
+    },
+    {
+      "path": "turn-006-answer-original.json",
+      "sha256": "afa2ad3811a35826d42a4788f38cabd3aae8440079c545093be93ec68ed89b80"
+    },
+    {
+      "path": "turn-006-question.json",
+      "sha256": "95928bec908ea27e8b8ca167e7e31c81083173d4e3363245a99d718d071a1359"
+    },
+    {
+      "path": "turn-007-answer-original.json",
+      "sha256": "098beb455f429941d95de870f1013b879a592321962d4a6fe8bc005e424d2b1b"
+    },
+    {
+      "path": "turn-007-question.json",
+      "sha256": "90624816fc46f7c95a357b099bcdbc85283934ad3614cff9210d1a7b86ac6bca"
+    },
+    {
+      "path": "turn-008-answer-original.json",
+      "sha256": "d24b1d1ceead828c64ea4e86268bbb9477196b7456ab8106905fb37fda8ebb2f"
+    },
+    {
+      "path": "turn-008-question.json",
+      "sha256": "7bedfce8ff0cef77ee0f2a0ead6302b7a66ef45a3f2becf55daf92d7d5b4be73"
+    },
+    {
+      "path": "turn-009-answer-original.json",
+      "sha256": "93db4166ed931f84caab532136e9fc47197d7e2987bb778fdf16ac18bfb29589"
+    },
+    {
+      "path": "turn-009-question.json",
+      "sha256": "57a49c24741de1df24fb0a43d6f7126a149a9d31670bd539af959a013aa26872"
+    },
+    {
+      "path": "turn-010-answer-original.json",
+      "sha256": "915ad65880ca0716a9b54ada881694fbcbb0f7814febedd14ff5a83f5a3d6c77"
+    },
+    {
+      "path": "turn-010-question.json",
+      "sha256": "28e3d11abb1e7b4012430578b6deb40345828dd29f2c621cd678cc0636dfbebe"
+    },
+    {
+      "path": "verification.json",
+      "sha256": "f29e8f659167ca7f4fbbd8554cc2615bf4cb38ba7644d81f40484d3454277182"
+    }
+  ]
+}

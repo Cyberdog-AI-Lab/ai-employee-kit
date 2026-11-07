@@ -1,0 +1,46 @@
+{
+  "case": "case01",
+  "turn": 14,
+  "text": "今回の表の値引きや税込の扱いがまだ確認できていない今、店長会議の準備のために、どんなものをまとめてほしいですか？",
+  "known_sources": {
+    "prior_answer_ids": [
+      "case01:answer:001",
+      "case01:answer:002",
+      "case01:answer:003",
+      "case01:answer:004",
+      "case01:answer:005",
+      "case01:answer:006",
+      "case01:answer:007",
+      "case01:answer:008",
+      "case01:answer:009",
+      "case01:answer:010",
+      "case01:answer:011",
+      "case01:answer:012",
+      "case01:answer:013"
+    ],
+    "documents": [
+      {
+        "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview-corrections/case01-v014/answers.json",
+        "sha256": "845324a160d9211c82b4bf9dea337cdc712e0f1447ca778383dc0a55d63e0a22"
+      },
+      {
+        "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview-corrections/case01-v014/dialogue.json",
+        "sha256": "f07d58d27871701d8c76ede24b4d61e7d26dcd8ddcd80001c6d33be3a57f7a1e"
+      },
+      {
+        "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview-corrections/case01-v014/source-provenance.json",
+        "sha256": "1fb1b0640fd199d4dea25adb43ba445b964679ec1446f6b2924f33d1f4d6c967"
+      }
+    ],
+    "new_input_materials_read": []
+  },
+  "reason": "欄仕様の確認待ちを維持したまま、いま希望する成果が未確認のため。試算・確定計算等の回答を先取りしない。",
+  "prior_ledger_sha256": "845324a160d9211c82b4bf9dea337cdc712e0f1447ca778383dc0a55d63e0a22",
+  "native_session_id": "01a1a6a3-6689-7600-b4b2-ee9bfb013b27",
+  "created_at": "2026-11-04T14:43:08.021641+00:00",
+  "simulation": true,
+  "human_participant": false,
+  "notice": "実際の人間との会話ではない。別sessionの模擬回答者AIへ送る追加質問。生成後の独立レビューで見つかった希望成果の不足を確認する。",
+  "task_id": "task_3e15b640a1d5",
+  "dispatch_id": "ctx_a90163f98139"
+}

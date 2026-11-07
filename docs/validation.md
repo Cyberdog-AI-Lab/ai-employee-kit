@@ -1,45 +1,55 @@
-# 検証範囲
+# 検証範囲と配布物
 
-## 最新サンプルの構成
+現行版は、普通の仕事の言葉で行った別AIセッション間の模擬ヒアリングから社員定義を作り、3つのnative Codex会話で架空資料を処理した例です。生成・社員構造・Skillの読込み・業務実行・検算・人の検収を区別しています。人の検収は全例falseです。
 
-[sampleの3社員](../sample/README.md) は、最新の設定・Skill・依存資料・ヒアリング・入力・成果物を各社員の直下にまとめています。`records/definition.md` は実行に必要な確認方法、`sample.json` は現在の定義hashと最新成果の実行時hash、`bundle-manifest.json` はコピー検査用です。
+[2026年11月5〜6日の生成・実行と画面確認](validation-v004.md)に、各run、原資料からの検算205項目、実ブラウザでの確認範囲と限界を記載しています。2026年11月8日の配布整理では業務を再実行せず、確認済みプレビューの入力・定義・成果を同じbytesでsampleへ移しました。
 
-配布形式は `sample-layout-v003`。業務条件runtime-v001を継承し、保存先と参照資料を整理しました。入力37ファイルと最新成果7ファイルは整理前と同じbytesです。社員の再生成・業務の再実行・人の検収をしたとは扱いません。過去の草稿・実行・検証ログは [保存済みGit版](https://github.com/Cyberdog-AI-Lab/ai-employee-kit/tree/8ed9ba51a3bf66ab8f8a009e6fbc3551b23394c1) に残しています。
+## 再現できる静的・回帰検査
 
-## この整理での確認
-
-配置126件・コピー24件・配布回帰21件が合格し、配布整合134項目も合格しました。配布回帰はPython最適化モードでも21件合格。独立コピー3件で静的構造が通り、新規Codex app-serverのSkill探索で各社員の業務Skillを発見しました（探索エラー0、KIT生成Skillの混在なし）。現行Markdownの内部参照183件・アンカー14件と、Git保存版への参照13件を照合しています。
-
-入力・成果物44ファイルの同一性、保存済み検証JSONのhash・件数、実行当時の定義hashを整理前のGit版と比較しました。今回のチェックでAI業務や画面確認をやり直したとは扱いません。
-
-## 再現できる静的検査
-
-Python 3.10以降と [PyYAML依存](../scripts/requirements-validation.txt) を使います。業務は開始しません。
+Python 3.10以降と既存のPyYAML、JavaScriptの検査にはNode.jsを使います。必要なPython依存はscripts/requirements-validation.txtに記載しています。
 
 ```sh
-python3 -I -B scripts/verify_samples.py
-python3 -I -B scripts/test_employee_workspace.py
-python3 -I -B scripts/test_prepare_sample_workspace.py
-python3 -I -B scripts/test_samples.py
-python3 -I -B scripts/prepare_sample_workspace.py minutes /path/outside-kit/minutes-employee
+python3 -B scripts/verify_samples.py
+python3 -B scripts/test_samples.py
+python3 -B scripts/test_current_trace.py
+python3 -B scripts/test_trace_v003.py
+python3 -B scripts/test_regeneration_v004.py
+python3 -B scripts/test_employee_workspace.py
+python3 -B scripts/test_prepare_sample_workspace.py
+python3 -B -m unittest discover -s dashboard -p test_dashboard.py
+node dashboard/test_markdown_view.cjs
+node dashboard/test_source_pages.cjs
 ```
 
-配置検査は126件、コピー回帰は24件です。配布検査は全ファイル・相対リンクとhash、現行Markdownのファイル参照、現在の定義・全Skill参照資料・入力・最新出力の対応を検査します。配布回帰は欠落・改変・範囲外参照・旧階層・誤った検収状態・実行当時の定義との不一致を検出します。Git履歴のURLは固定コミットと対象runの形を検査し、ネット取得はしません。
-
-コピー先に必要な参照資料が揃うことと、AIによる再実行の結果は別です。実行する場合は各社員READMEのパラメータを明示した新しい依頼を使い、実環境・Skill発見・結果を確認します。AIの再実行で文章やHTMLのbytesが一致するとは限りません。
-
-## 同梱成果の実行時点の検証
-
-以下は整理前の実行実績です。現在の保存形式で再実行した件数ではありません。元の定義・run-manifest・独立照合・画面確認は [当時のsample](https://github.com/Cyberdog-AI-Lab/ai-employee-kit/tree/8ed9ba51a3bf66ab8f8a009e6fbc3551b23394c1/sample)、共通試験とClaude Codeのレビューは [当時の検証資料](https://github.com/Cyberdog-AI-Lab/ai-employee-kit/tree/8ed9ba51a3bf66ab8f8a009e6fbc3551b23394c1/docs/validation) にあります。各sample.jsonから社員別の固定記録へ直接辿れます。
-
-| 社員 | 対象 | 当時の独立照合 |
+| 検査 | 今回の合格数 | 意味 |
 | --- | --- | --- |
-| sales | 21入力、売上5,770行・返品72行 | 35,984件合格 |
-| minutes | 10入力、8会議・140発言 | 927件合格 |
-| reconciliation | 6入力、請求100件・入金90件 | 4,540件合格 |
+| verify_samples | 717 | 配布ファイル、原対話・台帳、定義、現在run、入力・成果hashの対応 |
+| test_samples | 25 | 現行社員の配布構造・参照・出所の拒否動作 |
+| test_current_trace | 30 | 従来の追跡契約を小さな人工fixtureで検査 |
+| test_trace_v003 | 63 | 逐次ヒアリング・表示変換・子要素参照・旧形式の互換性 |
+| test_regeneration_v004 | 72 | 再生成・新run・表示修正の対応、原文やhash改変の拒否 |
+| test_employee_workspace | 126 | 社員構造・リンク境界の人工fixture |
+| test_prepare_sample_workspace | 24 | コピー補助の人工fixture |
+| dashboard HTTP | 32 | 許可されたファイルの表示と配信境界 |
+| Markdown | 17 | 原文・構造の表示と安全なリンク処理 |
+| 原文ページング・検索 | 11 | 分割・検索位置・Unicode・空状態 |
 
-3件はKIT外の独立コピーで別々のCodex会話から実行しました。入力・根拠・全件処理・数値・形式間の対応を、社員の処理コードを使わず照合しました。CodexがユーザーのMacのOrcaブラウザで初期表示とグラフを確認しました。いずれもAIによる確認で、人の検収ではありません。
+人工fixtureの合格を業務実行や人の承認に数えていません。旧v002配布の回帰32件と旧v003配布559項目は、配布外に保全した版でも確認しました。従来の検査分岐は残し、現行のデフォルト検査は旧プレビューを必要としません。
 
-## 未検証の範囲
+## 配布に含めるもの
 
-全て模擬回答と架空入力の試験です。本人confirmed、実業務の採用、実業務データの精度、全環境・全画面操作・印刷・モバイルの動作は確認していません。Claude Codeによる社員業務と、Codex DesktopのSkill選択UIも未検証です。指示ファイルはOSのアクセス制御を保証しません。
+- キットの正本、仕様、Q&A、テンプレート、interview/generate Skill。
+- 3社員の現行AGENTS・Skill、架空入力、ヒアリング、最新runの実際の成果。
+- 原対話・各往復の出所、回答台帳、表示変換、生成・実行・検算の小さな確認記録。
+- 再生成と表示修正の前後を既存の厳密な検査で照合するための、hashで固定した非実行の原物。records/prior-definitionとrecords/prior-uiはこの検査の依存資料で、最新成果には表示しません。
+- ダッシュボード、そのローカル資材・ライセンス、デザイン記録、検査スクリプト。
+
+作業用previews、private、草稿、バックアップ、画面キャプチャ、全nativeログ、プロフィール、キャッシュ、準備・配布状態の中間manifestはGitに含めません。外部Impeccable本体はプロジェクト内に別途インストールし、Git管理外とします。
+
+## 記録の時点と限界
+
+source_commitは実在するキット基準46a32645334997330a395cf1ea5be827892037bfです。生成・実行記録内の「未コミット」等は、その記録を作成した時点を表します。後から架空の公開URLやcommitへ書き換えません。生成時の「業務未実行」と、後続の実行・表示修正は別記録です。
+
+自動Skill発見の独立証明と人の検収は未実施です。売上の金額集計保留、会議の担当・期限不明、請求照合の要確認を維持しています。日本語フォントの同梱で成果HTML/CSSが約13MBとなるものがあり、初回表示の重さが残ります。
+
+生成済み定義・原対話・成果・外部ライセンスのbytesは実行証拠と照合するため保持します。これらにはMarkdownの改行用末尾空白や末尾の空行等が含まれ、git diff --checkの診断が残る場合があります。配布整理で原物を整形し直したり、hashを更新して検査を通したりしていません。

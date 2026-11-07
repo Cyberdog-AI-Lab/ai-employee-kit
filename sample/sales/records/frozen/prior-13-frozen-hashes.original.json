@@ -1,0 +1,232 @@
+{
+  "simulation": true,
+  "notice": "別のAIとの模擬ヒアリング。実際の人間との会話ではない。今回は既存記録の参照メタデータ訂正のみ。",
+  "case": "case01",
+  "version": "014-reference-correction01",
+  "frozen_at": "2026-11-04T14:05:37.265633+00:00",
+  "root": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview-corrections/case01-v014",
+  "scope": "訂正版全ファイル（この索引自身を除く）。旧freezeはoriginal版としてそのまま収録。",
+  "human_acceptance": false,
+  "files": [
+    {
+      "path": "answers-before-supplement-v011.json",
+      "sha256": "00d7655d259770ea7e2869d674647fee2fce4d7e53c62be18e5883627ace90a5"
+    },
+    {
+      "path": "answers-v000.json",
+      "sha256": "cdd13b08a38ada35cc614105828205821790cbf1ffac22dc7f8e0f73d39c5c21"
+    },
+    {
+      "path": "answers-v001.json",
+      "sha256": "58b794d827fc4ec9cdf79b7b58d9b25e0f3df8a82a151e050cc04313ee41b4c0"
+    },
+    {
+      "path": "answers-v002.json",
+      "sha256": "7383f4584fe701696588734fb9eca95d1467b28ddd279ba5786292128ca327d9"
+    },
+    {
+      "path": "answers-v003.json",
+      "sha256": "771a36737938170f6d2b765da2b83cd4d940eeb8c9a4e3c37d85149dbff90004"
+    },
+    {
+      "path": "answers-v004.json",
+      "sha256": "20c9f90777aa9da316cb34c32294676c4188010eaffe413891523906174e50b0"
+    },
+    {
+      "path": "answers-v005.json",
+      "sha256": "d33b5f3124c6723c7b1c5ff5ca8e0ef778be1138359f5719cc99026cc2df0d59"
+    },
+    {
+      "path": "answers-v006.json",
+      "sha256": "54eae6de29f708db6907868f220eed3b92997bc96c2dc2d74dcc79dd4f41fb74"
+    },
+    {
+      "path": "answers-v007.json",
+      "sha256": "af93bf3396ebdae30a41920ac0b329b71ed051d3f04b4d0efc5a5874e139da53"
+    },
+    {
+      "path": "answers-v008.json",
+      "sha256": "c6a9227a6db730d66382f635d22805f8ddc25155531c0ad065520bf562a47b65"
+    },
+    {
+      "path": "answers-v009.json",
+      "sha256": "49642492a33cf9179457e7d8337a9a894a6522aa17719aa0875b6f9dea2316d7"
+    },
+    {
+      "path": "answers-v010.json",
+      "sha256": "dd8e1fa39bffb05afecadf22dd6fa36c6b23690daadef7ef32fe46f9be3b2329"
+    },
+    {
+      "path": "answers-v011.json",
+      "sha256": "478cbb7c756cbab236a5383001c14acbc04ee1ffd99bd41b0b9479c7973daf27"
+    },
+    {
+      "path": "answers-v012.json",
+      "sha256": "dee965b3dda2f4f7325b05b541c0d1134595d29285574a23f53467134e89a2a0"
+    },
+    {
+      "path": "answers-v013.json",
+      "sha256": "8ac4c3b886e24771fa01b9b4fcf5834403211420618812174a491651e2505fa1"
+    },
+    {
+      "path": "answers.json",
+      "sha256": "845324a160d9211c82b4bf9dea337cdc712e0f1447ca778383dc0a55d63e0a22"
+    },
+    {
+      "path": "answers.original-013-final01.json",
+      "sha256": "62ba56ef3f959f9c42c00bd16f63e3a96a46dfd26f41b5bd22dd946e2b5ab8c3"
+    },
+    {
+      "path": "dialogue.json",
+      "sha256": "f07d58d27871701d8c76ede24b4d61e7d26dcd8ddcd80001c6d33be3a57f7a1e"
+    },
+    {
+      "path": "frozen-hashes.original-013-final01.json",
+      "sha256": "0cba4443276a0e0541d0ef57fedf2789029a315d34d6f792ea8cb93fe2a63756"
+    },
+    {
+      "path": "handoff-before-supplement-v011.json",
+      "sha256": "c8e4acaab298c3981634c4f26e9658e2a47bf68f84b2d7ebe6e728d5fcfc4e16"
+    },
+    {
+      "path": "handoff.json",
+      "sha256": "89592dd7b49f27fbace92f36227529a1ecd9d04b87316e546b509aee563213e2"
+    },
+    {
+      "path": "handoff.original-013-final01.json",
+      "sha256": "4a7010e893622bb23b335859ac14f34a59a6a0908b54a21c92e179bcbb14f934"
+    },
+    {
+      "path": "interview-before-supplement-v011.md",
+      "sha256": "88b5ad76feba80ec98a00088e6dae16cab86cdfd522ea505913481556ca6183b"
+    },
+    {
+      "path": "interview.md",
+      "sha256": "082cf6a5be30d0f9bf64b38f1061bcdaec033f608508c6d2203f63e45be2f076"
+    },
+    {
+      "path": "metadata-changes.json",
+      "sha256": "96e6b8f0c4eb2393b3bc5ce47dc6813e933740b0e4cb81215e8ac27b9902ae23"
+    },
+    {
+      "path": "relocation-index.json",
+      "sha256": "c2891dadee69efa62f56426bf5ae3dd150b865b448c55b2e2a611650bdf0d674"
+    },
+    {
+      "path": "source-provenance.json",
+      "sha256": "1fb1b0640fd199d4dea25adb43ba445b964679ec1446f6b2924f33d1f4d6c967"
+    },
+    {
+      "path": "turn-001-answer-original.json",
+      "sha256": "3d0e92fdb4927be96c678e67764223e1d1d52925c5f60bc547a7365a67a093f2"
+    },
+    {
+      "path": "turn-001-question.json",
+      "sha256": "74d4a36f0ddb206768a5852da995d003a4b930cfc73e23017185255b2557ba57"
+    },
+    {
+      "path": "turn-001-transport-01.json",
+      "sha256": "bf8e3cf930255fb554b7e4b0740383abdec39440a74863d5a0f83d4526326520"
+    },
+    {
+      "path": "turn-002-answer-original.json",
+      "sha256": "10af853c971ffc87ba6b21bdc0e3e6402a43ccd0a51dd64929ce626cdf3ee35f"
+    },
+    {
+      "path": "turn-002-question.json",
+      "sha256": "0a5e03cee8058637f487ef051c237d040fe8cb9830553a99750fd5e784a577c6"
+    },
+    {
+      "path": "turn-003-answer-original.json",
+      "sha256": "36a9d90f55f331495e453ab2ad69f14614c55246b438f7bc7e3687dbf73414a1"
+    },
+    {
+      "path": "turn-003-question.json",
+      "sha256": "e461e7692b8ff38e6dfdd3ba3775891ee36a686e3ae84072126f5532e2edf571"
+    },
+    {
+      "path": "turn-004-answer-original.json",
+      "sha256": "277e8936f878cfd2fab8c048b6c3f96b15b74decaa79f23e1a6952cf0839abc0"
+    },
+    {
+      "path": "turn-004-question.json",
+      "sha256": "f2e10de00272885a2a02ee799c1eb67de3ed95800978fcc4dd6482a46c09039c"
+    },
+    {
+      "path": "turn-005-answer-original.json",
+      "sha256": "a67a95b1316757a5722c24505ef65e2ae68442efccc5c52403533152a9550d7e"
+    },
+    {
+      "path": "turn-005-question.json",
+      "sha256": "c6dd8b64d4994ead4e4932848008256150b53f25c2a1ba9d9b83d754902780f0"
+    },
+    {
+      "path": "turn-006-answer-original.json",
+      "sha256": "798796e0867861944498890f048a580fe70c5f241482da7026350fa11450bcdc"
+    },
+    {
+      "path": "turn-006-question.json",
+      "sha256": "861b648bd92e0e7a12e1c204931fbd1f62feec43d0758cf7650dd46d63ec01c9"
+    },
+    {
+      "path": "turn-007-answer-original.json",
+      "sha256": "b711b340729fae9927a37745ca08fce4842bfe621a8158b6d14a3fa6cc2a30ef"
+    },
+    {
+      "path": "turn-007-question.json",
+      "sha256": "fcf1f894cc992e625fc3519627410d24578857a0af964480c105b319d5acdf7d"
+    },
+    {
+      "path": "turn-008-answer-original.json",
+      "sha256": "44cd1163a1150d44ba22139055127338d5e67561bc41cdf820f9ba9de94857a9"
+    },
+    {
+      "path": "turn-008-question.json",
+      "sha256": "5f8915a5585f7d06586f67d42647e5ef759ed45186565276df6b61d75c31d1ef"
+    },
+    {
+      "path": "turn-009-answer-original.json",
+      "sha256": "fd0891bab3f8645069ddb06f5ce230656a8d4ee37d20979a3803f861bd504461"
+    },
+    {
+      "path": "turn-009-question.json",
+      "sha256": "c8439dea049ee2cc04216731af5030969ff9f1eff02e0bc20153dca274e663fa"
+    },
+    {
+      "path": "turn-010-answer-original.json",
+      "sha256": "accf8a31bc64e9385eeb33307792f94ac687fb659ef56938d2d61581bc76a96b"
+    },
+    {
+      "path": "turn-010-question.json",
+      "sha256": "28498138e6fc79851d5997fa56e1b475f54bda5199cc238d51740ce394aaaf70"
+    },
+    {
+      "path": "turn-011-answer-original.json",
+      "sha256": "d425f10f07cce6f9bfbca3f76afd7e175007cd2699555e934c5a2dd61dfc3809"
+    },
+    {
+      "path": "turn-011-question.json",
+      "sha256": "d64faaee83392abc412d0e976276b411a4d71b8a9b0b6c7573804d3fc098d6e6"
+    },
+    {
+      "path": "turn-012-answer-original.json",
+      "sha256": "bcd29eae3dfd69886da3f90f99deff2abbc3f35e5eb8a02d921bacad2067cafe"
+    },
+    {
+      "path": "turn-012-question.json",
+      "sha256": "5116f174840ba35fbdd467450106542844eda6ba6c41fcf4b9c1e982a21475e6"
+    },
+    {
+      "path": "turn-013-answer-original.json",
+      "sha256": "4a4f503d731e890296b400fc0fa9ed9e517779d08a19da7395f5c19d932099df"
+    },
+    {
+      "path": "turn-013-question.json",
+      "sha256": "c410bd7dece5caff49bad56c9ea5ad1a3ea487af9516df90dd86bcca23aee43a"
+    },
+    {
+      "path": "verification.json",
+      "sha256": "26e5269572cc0c44b7f83952f54c97420ef4df56a7118a4b687848bad6e2e5b2"
+    }
+  ]
+}

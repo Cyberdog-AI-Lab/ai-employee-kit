@@ -1,0 +1,70 @@
+{
+  "phase": "before",
+  "at": "2026-11-05T06:57:14.139650+00:00",
+  "run_id": "minutes-20261105T065542Z-8b77cf48",
+  "input_sha256": {
+    "inputs/README.md": "dcaccefe3c0f0871ae2dcf35cb659b17e215e2bd63f33696de6ff8e6236f3959",
+    "inputs/manifest.json": "5b446c63bbbc851b1df522276445c6d4aa8d2d966af2dfa094d237e5c8d86999",
+    "inputs/meetings/2026-09-01-meeting-01.md": "d919171fe4397a3477899e4c37950250ee57a6fac968344ec99ae3d4f239266a",
+    "inputs/meetings/2026-09-08-meeting-02.md": "009f2be84cdb0981a1eef52befba689c1089e7220457eff7bb0b9c7261c27d7c",
+    "inputs/meetings/2026-09-15-meeting-03.md": "dedb42a882ea7bb5eada9e276966b4478b839db54132d5bea1309a961c3654f0",
+    "inputs/meetings/2026-09-22-meeting-04.md": "13aede444dae4995414622a230c74e7c7693ffcd93b51d3a3c25eea897fcd119",
+    "inputs/meetings/2026-09-29-meeting-05.md": "bc431f476be2f4a79ebd1ae5b0a1cb63f0909dd72f1600e240efc2d84f4af675",
+    "inputs/meetings/2026-10-03-meeting-06.md": "0f49a2a7ed544c26ff2bd4ff7b08a2456d6dfe35ce4c9affbbb36294476b9713",
+    "inputs/meetings/2026-10-08-meeting-07.md": "e29783d701589b56a3535254e8e355c2b1965533f1bdc7c086566965a6d93aeb",
+    "inputs/meetings/2026-10-12-meeting-08.md": "507d3b7cb5d2e1d619b3ae10722a2ebedcf31c416e208f50460a421e29c73bd5"
+  },
+  "definition_sha256": {
+    ".claude/skills/work-001/SKILL.md": "003570edd97c3d070f2d952454a0d7877e39f012a3dbe781d26d367c864b4ada",
+    ".claude/skills/work-001/references/input-observation.md": "95f63a99820e33de70897bc8acb0f7d7558d65a90f70bbe7c161d06f9a67dc5a",
+    ".claude/skills/work-001/references/output-design.md": "194c33b4848cbe44a69e9aeaa0fa2151867bd33d34cf21f2f2b9a72b8d39f9f6",
+    "AGENTS.md": "458a0eba702f473c15280f0b7f5ba00962ab7b773836056efe92decc1cc051ad",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "records/definition.md": "c5f10713109767437ed1c738e56b6913f9231d99a7f0b3da066baed4b8c15a1c"
+  },
+  "generation_stage_sha256": "0ee23deda6770498b7c5b0b2df464ff04c4a21d6d39e26e73eac261265c2c73e",
+  "placement_sha256": "224406e6f6f0cb97c710f4021b871d43f27f6c2759f60672ba1afb77f423a7bf",
+  "preserved_records_sha256": {
+    "records/answers.json": "5f9ae7f7220a70135e7d9e1dc7c4261da98ac0a2e40320b500016695a8c6b4b4",
+    "records/dialogue.json": "3dbda0b66c3a621397083024f4e4775097360c39668de63c30a4bdb6427ffb78",
+    "records/frozen/answers.original.json": "0ae83ff4f4761aa5b46781e52ae4cbec80273bbe657809c70e7d59c51f256928",
+    "records/frozen/answers.presentation.json": "5f9ae7f7220a70135e7d9e1dc7c4261da98ac0a2e40320b500016695a8c6b4b4",
+    "records/frozen/dialogue.original.json": "6bbe4141804a952aa692acd931c2a15c53e7344eeb35114e11c6cb7596637a5a",
+    "records/frozen/dialogue.presentation.json": "3dbda0b66c3a621397083024f4e4775097360c39668de63c30a4bdb6427ffb78",
+    "records/frozen/frozen-hashes.original.json": "7497a22798b88372af15703814b124f0821ee8172953243d8ed5bc2b80e47a48",
+    "records/frozen/handoff.original.json": "e941634dd07cea181992ce53ee5b24f33cde82afc0f4da0318b4ac2c85a37f7c",
+    "records/frozen/interview.original.txt": "b32a03485b0ccceb1d2c361533e2f86694d2915273ab3d6a8f85e4052242d67e",
+    "records/frozen/interview.presentation.txt": "2a55d0273b19cc83ecfb7a8dc1213245ce7df339f9c15da9e986bdf6f23ff4df",
+    "records/frozen/metadata-changes.original.json": "d6c5083a2cb63a8de879f501c201de1d61787c77a9b3f8ff902c746840fdb8cc",
+    "records/frozen/source-provenance.original.json": "8f6e3e9e82874184e1997e3eb7c235f8fce0962ec6a489e939a3d71a95e23efe",
+    "records/handoff.json": "cef7ffbbc4ff09b3ffe582a9b2788c0bb2507ffd07fd317a4ecfd492ef4ed3ca"
+  },
+  "skill_path_observations": [
+    {
+      "path": ".agents/skills/work-001",
+      "is_symlink": true,
+      "resolved": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/minutes/.claude/skills/work-001",
+      "same_skill_sha256": "003570edd97c3d070f2d952454a0d7877e39f012a3dbe781d26d367c864b4ada"
+    },
+    {
+      "path": ".agents/skills/impeccable",
+      "is_symlink": true,
+      "resolved": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/minutes/.claude/skills/impeccable",
+      "same_skill_sha256": "a2ba4387401c11dc28fd58d4962df1a8dd39d5c3b1fdca45549171c6c26d6e4e"
+    }
+  ],
+  "checks": {
+    "definition_6_files": true,
+    "definitions_match_placement": true,
+    "definitions_match_generation": true,
+    "inputs_match_generation": true,
+    "generation_stage_matches_placement": true,
+    "confirmed_remains_zero": true,
+    "human_acceptance_remains_false": true,
+    "work-001_discovery_target_within_workspace": true,
+    "work-001_discovery_content_matches": true,
+    "impeccable_discovery_target_within_workspace": true,
+    "impeccable_discovery_content_matches": true
+  },
+  "all_passed": true
+}

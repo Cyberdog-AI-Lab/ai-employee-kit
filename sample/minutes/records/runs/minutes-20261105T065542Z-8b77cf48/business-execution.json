@@ -1,0 +1,53 @@
+{
+  "script": "scripts/process_minutes_20261105_8b77cf48.py",
+  "script_sha256": "7e5a207a80557727a4e582cf3822c09eaa798d70b75ed75e30d8e2a24294a357",
+  "script_version": "v1",
+  "old_script_used": false,
+  "old_output_used": false,
+  "change_reason": "今回生成定義に従い原入力から新規処理。旧版を読込・変更・流用していない。",
+  "input_sha256": {
+    "inputs/README.md": "dcaccefe3c0f0871ae2dcf35cb659b17e215e2bd63f33696de6ff8e6236f3959",
+    "inputs/manifest.json": "5b446c63bbbc851b1df522276445c6d4aa8d2d966af2dfa094d237e5c8d86999",
+    "inputs/meetings/2026-09-01-meeting-01.md": "d919171fe4397a3477899e4c37950250ee57a6fac968344ec99ae3d4f239266a",
+    "inputs/meetings/2026-09-08-meeting-02.md": "009f2be84cdb0981a1eef52befba689c1089e7220457eff7bb0b9c7261c27d7c",
+    "inputs/meetings/2026-09-15-meeting-03.md": "dedb42a882ea7bb5eada9e276966b4478b839db54132d5bea1309a961c3654f0",
+    "inputs/meetings/2026-09-22-meeting-04.md": "13aede444dae4995414622a230c74e7c7693ffcd93b51d3a3c25eea897fcd119",
+    "inputs/meetings/2026-09-29-meeting-05.md": "bc431f476be2f4a79ebd1ae5b0a1cb63f0909dd72f1600e240efc2d84f4af675",
+    "inputs/meetings/2026-10-03-meeting-06.md": "0f49a2a7ed544c26ff2bd4ff7b08a2456d6dfe35ce4c9affbbb36294476b9713",
+    "inputs/meetings/2026-10-08-meeting-07.md": "e29783d701589b56a3535254e8e355c2b1965533f1bdc7c086566965a6d93aeb",
+    "inputs/meetings/2026-10-12-meeting-08.md": "507d3b7cb5d2e1d619b3ae10722a2ebedcf31c416e208f50460a421e29c73bd5"
+  },
+  "source_read_at_execution": true,
+  "parameters": {
+    "project_id": "KOMOREBI-EVENT-2026",
+    "meeting_cutoff": "2026-10-12",
+    "as_of": "2026-10-15"
+  },
+  "result": "outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.json",
+  "metrics": {
+    "meetings": 8,
+    "statements": 140,
+    "actions": 24,
+    "open_actions": 16,
+    "completed_actions": 6,
+    "cancelled_actions": 2,
+    "decisions": 12,
+    "decision_changes": 6,
+    "proposals": 3,
+    "withdrawn_proposals": 1,
+    "open_proposals": 2,
+    "confirmation_items": 9,
+    "overdue": 0,
+    "due_today": 0,
+    "future_due": 13,
+    "due_conflicts": 2,
+    "unknown_open_due": 1,
+    "unknown_open_owner": 1,
+    "owner_conflicts": 1
+  },
+  "self_check_total": 241,
+  "self_check_passed": 241,
+  "self_check_failed": 0,
+  "human_acceptance": false,
+  "normal_confirmed_count": 0
+}

@@ -1,6 +1,23 @@
 # AI社員作成キット
 
-**[KITで作った3人のAI社員と、実際に作成したレポート](sample/README.md)**
+<a id="external-skills"></a>
+
+## 最初に：外部連携Skillの導入（推奨）
+
+HTMLダッシュボードやレポートのデザインには、[Impeccable](https://github.com/pbakaus/impeccable) を推奨します。情報の優先順位、読みやすさ、配色、画面幅への対応、アクセシビリティを整える外部Skillです。`ai-employee-generate` はHTML成果物を扱う社員の定義を作る際に参照し、業務Skillへデザインと表示確認の手順を引き継ぎます。
+
+**導入先はこのプロジェクト内です。** Impeccable本体・接続リンク・作業キャッシュは `.gitignore` で除外し、リポジトリには同梱しません。cloneした環境ごとに、上流の[手動コピー方式](https://github.com/pbakaus/impeccable#installation)で導入してください。
+
+1. 上流リポジトリのZIPをダウンロードして展開し、`.claude/skills/impeccable/` を、このキットの同じ場所へコピーする。既存の導入がある場合は版と差分を確認してから更新する。
+2. 上流rootの `LICENSE` と `NOTICE.md` も、コピー先の `.claude/skills/impeccable/` に保持する。
+3. キットrootで `ln -s ../../.claude/skills/impeccable .agents/skills/impeccable` を実行し、Codexから同じ正本を参照する。既存の同名パスへは上書きしない。リンク不可環境では[コピー方式](docs/compatibility.md#リンクが使えない場合)を使う。
+4. 次の会話で利用できることを確認する。Codexでは `$impeccable`、Claude Codeでは `/impeccable` で明示的に呼べる。
+
+手動コピーは自動hookを導入しません。付属ランチャーは初回にエンジンを取得する場合があります。エンジンもプロジェクト内に置く場合は、上流の `scripts/VERSION` と `scripts/engine-checksums.txt` に一致する配布バイナリをSkill内の `scripts/bin/<os>-<arch>/impeccable` へ置きます。Git除外は `git check-ignore .claude/skills/impeccable/SKILL.md .agents/skills/impeccable` で確認できます。
+
+Impeccableは[Apache License 2.0](https://github.com/pbakaus/impeccable/blob/main/LICENSE)で、商用・社内利用が可能です。Git管理の有無とは別に、再配布時はライセンス・該当する帰属表示を保持し、変更したファイルには変更を明示します。生成先の仕事用フォルダWは別環境なので、Wでの利用にはその場所への導入が必要です。キットへの導入だけで、既存社員や成果物が更新されたことにはなりません。
+
+**[3人のAI社員：ヒアリングから、実際に作成した成果まで](sample/README.md)**
 
 仕事を聞き取り、AIに任せる範囲・手順・確認方法をファイルに残すキットです。新人へ業務を引き継ぐように、目的、資料、迷ったときの対応、終わり方を一緒に整理します。売上集計専用ではなく、議事録整理や商品紹介など、異なる仕事を対象にできます。
 
@@ -45,15 +62,17 @@ work/
 
 ## KITで作成したAI社員を試す
 
-[sample/](sample/README.md) の [sales/](sample/sales/README.md)、[minutes/](sample/minutes/README.md)、[reconciliation/](sample/reconciliation/README.md) が、それぞれ1人分の完成した社員フォルダです。各フォルダに正式なAGENTS.md、Codexが発見する業務スキル、ヒアリング記録、架空入力、最新のHTML/JSON成果物、短い定義記録を揃えています。過去の草稿や実行・検証ログはGit履歴から参照できます。
+[sample/](sample/README.md) の [sales/](sample/sales/README.md)、[minutes/](sample/minutes/README.md)、[reconciliation/](sample/reconciliation/README.md) が、それぞれ1人分の配布用社員フォルダです。各フォルダに正式なAGENTS.md、Codexが探索できる業務スキル、ヒアリング記録、架空入力、最新のHTML/JSON成果物、短い定義記録を揃えています。売上は追加回答を含む14往復、会議と請求照合は各10往復の模擬ヒアリングを保持し、社員定義を再生成して2026年11月5日に架空業務を実行しました。
+
+通常の仕事案内から、原対話・台帳・生成・実行結果まで辿れます。出所と生成・表示修正の前後を検査するための記録は同梱し、作業用プレビュー、草稿、全nativeログ、バックアップは配布対象に含めません。売上金額の集計保留など、未確定事項は成果にも残しています。
 
 社員フォルダ全体をKIT外へコピーし、そのフォルダを開いた新しいCodex会話で使います。各READMEからレポートを見られ、試験用の依頼例も確認できます。コピーは `scripts/prepare_sample_workspace.py`、配布物の整合確認は `scripts/verify_samples.py` を使用します。
 
 全例はAIが模擬回答した架空資料の試験です。生成・認識・業務実行・独立照合・人の検収を分けた記録と、未検証事項は[検証記録](docs/validation.md)に示しています。以前の説明用サンプルはGit履歴で参照できます。
 
-## セミナー用ダッシュボード
+## 仕事を知るダッシュボード
 
-`python3 dashboard/serve.py` を実行し、**http://127.0.0.1:8765** を開くと、3社員の仕事内容・ヒアリング・AGENTS・Skill・入力・最新成果を切り替えて確認できます。ネット接続や追加パッケージは不要です。起動・投影・更新方法は [ダッシュボードの使い方](dashboard/README.md) を参照してください。
+`python3 -B dashboard/serve.py` を実行し、**http://127.0.0.1:8765** を開くと、3社員に任せる仕事・受け取れる成果・人が確認することを切り替えて読めます。資料、ヒアリング、担当・手順、成果への入口を用意しています。ネット接続や追加パッケージは不要です。起動方法は[ダッシュボードの使い方](dashboard/README.md)、見た目の方針は[デザインの記録](DESIGN.md)を参照してください。
 
 ## 正本と構成
 

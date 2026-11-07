@@ -1,0 +1,34 @@
+{
+  "case": "case01",
+  "turn": 6,
+  "question_path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview/case01/turn-006-question.json",
+  "text": "1. まず4店舗分の表が揃っているか、集計したい期間のものかを確かめます。店や商品の一覧と見比べて、空欄や気になる数字がないか見ます。店ごとの売上と全体を表にまとめ、確認したいことを添えて店長会議の資料として渡します。\n2. 重複らしい行も勝手には消しません。数量の空欄や一覧にない商品は、その行を残して店に確認します。分かる分の集計は進めますが、確認待ちの分があることを表に書き、全部揃った確定の合計にはしません。",
+  "unknowns": [
+    "個々の重複が二重記録かどうか",
+    "数量空欄の正しい値",
+    "一覧にない商品の正しい対応"
+  ],
+  "question_sha256": "861b648bd92e0e7a12e1c204931fbd1f62feec43d0758cf7650dd46d63ec01c9",
+  "role": "AIによる架空の業務担当者",
+  "human_respondent": false,
+  "human_acceptance": false,
+  "scenario_sources": [
+    {
+      "kind": "coordinator_ai_authored_fictional_scenario",
+      "author": "調整役AI",
+      "description": "ユーザーが許可した架空例作成の範囲で、調整役AIが今回執筆しDispatchで渡した固定設定。実ユーザーがその文面を回答・提供したものではない。",
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/respondent/scenario.md",
+      "sha256": "2e07be27babeff86d87abbca31205b2e97857ae1718d62a959e6087fa780247e"
+    },
+    {
+      "kind": "respondent_ai_authored_fictional_workflow_supplement",
+      "author": "回答者役AI",
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/respondent/provenance-supplement-002.json",
+      "case": "case01",
+      "authority_message_id": "msg_112f8ca285fa",
+      "description": "調整役から伝達されたユーザーの明確化に基づき、今回質問された普段の作業の具体像を追加した模擬設定。実会社の事実・本人の回答・人の承認ではない。"
+    }
+  ],
+  "native_session_id": "01a1a6a2-c072-7000-a424-582da50182b8",
+  "created_at": "2026-11-04T13:17:18.766749+00:00"
+}

@@ -1,8 +1,13 @@
 'use strict';
 
 const $ = (id) => document.getElementById(id);
-const groups = {overview:'仕事の全体像',inputs:'入力資料',definition:'担当・手順',outputs:'最新の成果物',interview:'ヒアリング',reference:'版・関連資料'};
+const groups = {overview:'仕事の全体像',inputs:'渡した資料',definition:'AIが整理した担当・手順',outputs:'保存した成果',interview:'仕事を聞く会話',reference:'版・確認の記録'};
 const labels = {'AGENTS.md':'社員の役割と境界','CLAUDE.md':'Claude Codeへの入口','SKILL.md':'具体的な仕事の手順','interview.md':'質問と回答の記録','sample.json':'版と成果物の対応','bundle-manifest.json':'配布ファイルの一覧','definition.md':'定義と確認方法'};
+const jobGuide = {
+  sales: {nav:'売上を整理する', title:'売上資料をまとめたい。', purpose:'店舗から届いた資料を整理して、足りないものや確認が必要な点を見つけます。', responsibilities:[['渡すもの','店舗ごとの売上資料とメモ'],['頼めること','資料の揃い方・原行の整理'],['人が確認すること','集計する金額や返品の扱い']], result:'資料の揃い方と、確認することの一覧', lines:[['資料の確認','何が揃い、何を確認すべきか'],['出所の確認','原資料の該当行まで辿れる']], state:'金額の集計は保留しています'},
+  minutes: {nav:'会議を引き継ぐ', title:'会議の次に、何をするか。', purpose:'会議メモから決まったこと、担当と期限、まだ確認が必要なことを整理します。', responsibilities:[['渡すもの','全8回の会議メモと関連資料'],['頼めること','決定事項・宿題・未決の整理'],['人が確認すること','担当や期限の食い違い']], result:'次の仕事が分かる引継ぎ資料', lines:[['仕事の整理','未了・完了・取消を区別'],['出所の確認','判断の元になった発言を確認']], state:'未定や食い違いは確認待ちで残しています'},
+  reconciliation: {nav:'請求と入金を確認する', title:'請求と入金を照らし合わせる。', purpose:'請求・入金の資料を照合し、対応する候補と判断を保留するものを整理します。', responsibilities:[['渡すもの','請求・入金・取引先・照合条件の資料'],['頼めること','照合候補・残額・保留の整理'],['人が確認すること','曖昧な照合や経理上の最終判断']], result:'根拠を辿れる請求・入金の確認資料', lines:[['対応の確認','請求と入金の候補を一覧に'],['保留の確認','判断できない理由と確認先を残す']], state:'経理の最終判断・帳簿への反映は行いません'}
+};
 let employees = [], current = null, view = 'overview', chosen = null, content = '', lines = [], pages = [], lineOffsets = [], page = 0, hit = null, searchQuery = '';
 let requestVersion = 0, controller = null, catalogController = null, catalogError = '';
 
@@ -40,7 +45,7 @@ async function loadCatalog() {
   } catch (error) {
     if (error.name !== 'AbortError') {
       $('fatal').textContent = location.protocol === 'file:'
-        ? 'ローカルサーバーを起動してください。リポジトリで python3 dashboard/serve.py を実行し、http://127.0.0.1:8765 を開きます。'
+        ? 'ローカルサーバーが必要です。この候補のdashboard/README.mdに従い、起動時に表示されたURLを開いてください。'
         : `一覧を読み込めません。サーバーの起動を確認し「再読込」を押してください。${error.message}`;
       $('fatal').hidden = false; catalogError = $('fatal').textContent;
     }
@@ -49,13 +54,11 @@ async function loadCatalog() {
 
 function renderNavigation() {
   const navigation = $('employees'); navigation.replaceChildren();
-  employees.forEach((person, index) => {
+  employees.forEach((person) => {
     const button = node('button', undefined, 'employee-button');
     button.setAttribute('aria-current', String(person.id === current.id));
     button.dataset.employee = person.id;
-    button.append(node('span', String(index+1).padStart(2,'0'), 'number'));
-    const label = node('span', person.title, 'label');
-    label.append(node('span', person.id, 'case-label')); button.append(label);
+    button.append(node('span', jobGuide[person.id]?.nav || person.title, 'label'));
     button.addEventListener('click', () => go('overview', '', person.id)); navigation.append(button);
   });
   document.querySelectorAll('[data-view]').forEach((button) => button.setAttribute('aria-current', String(button.dataset.view === view)));
@@ -78,18 +81,18 @@ function render() {
   $('fatal').hidden = !current.error;
   if (current.error) { $('fatal').textContent = `${current.id}を読み込めません。${current.error}`; return; }
   showNotice(catalogError || (current.problems.length ? `確認が必要なファイルがあります：${current.problems.join(' / ')}` : ''));
-  $('location').textContent = `AI社員ラボ / ${current.id} / ${groups[view]}`;
-  $('eyebrow').textContent = `${String(employees.indexOf(current)+1).padStart(2,'0')} / ${current.id.toUpperCase()} · 架空サンプル`;
-  $('title').textContent = current.title;
-  $('purpose').textContent = current.purpose;
-  $('acceptance').textContent = current.human_acceptance ? '検収状態は記録を確認' : '人の確認前';
+  $('location').textContent = groups[view];
+  $('acceptance').textContent = current.human_acceptance ? '検収状態は確認記録を参照してください。' : '人の検収は未実施です。';
   $('overview').hidden = view !== 'overview'; $('explorer').hidden = view === 'overview';
+  $('document-heading').hidden = view === 'overview';
+  $('views').hidden = view === 'overview';
+  $('document-title').textContent = `${jobGuide[current.id]?.nav || current.title} — ${groups[view]}`;
   if (view === 'overview') renderOverview();
   else {
     $('group-title').textContent = groups[view];
     const files = current.files.filter((f) => f.group === view);
     const parameters = new URLSearchParams(query), requested = parameters.get('file');
-    chosen = files.find((f) => f.path === requested) || (view === 'outputs' ? files.find((f) => f.preview_url) : null) || files[0] || null;
+    chosen = files.find((f) => f.path === requested) || (view === 'outputs' ? files.find((f) => f.path === current.primary_output && f.preview_url) || files.find((f) => f.name === 'report.html' && f.preview_url) || files.find((f) => f.preview_url) : null) || files[0] || null;
     $('viewer-actions').hidden = !chosen;
     renderFiles();
     if (chosen) selectFile(chosen,parameters.get('mode'),parameters.get('anchor'));
@@ -98,11 +101,20 @@ function render() {
 }
 
 function renderOverview() {
+  const guide=jobGuide[current.id];
+  $('title').textContent=guide?.title || current.title;
+  $('purpose').textContent=guide?.purpose || current.purpose;
+  const fillPairs=(id,rows)=>{const target=$(id);target.replaceChildren();rows.forEach(([term,meaning])=>{const pair=node('div');pair.append(node('dt',term),node('dd',meaning));target.append(pair);});};
+  fillPairs('responsibilities',guide?.responsibilities || []);
+  fillPairs('result-lines',guide?.lines || []);
+  $('result-intro').textContent=guide?.result || '保存された今回の成果を確認できます。';
+  $('result-state').textContent=guide?.state || '未確定事項は確認記録を参照してください。';
   $('flow').replaceChildren();
   const specs = [
     ['inputs','資料を渡す',`${current.files.filter(f=>f.group==='inputs').length}ファイルの入力原本`],
-    ['definition','仕事を任せる','役割をAGENTS、手順をSkillに'],
-    ['outputs','人が確かめる',`${current.files.filter(f=>f.group==='outputs').length}ファイルの最新成果`]
+    ['interview','仕事の話をする','いつもの言葉で、困りごとを伝える'],
+    ['definition','AIが手順にする','役割・進め方・止まる条件を整理'],
+    ['outputs','結果を確かめる',`${current.files.filter(f=>f.group==='outputs').length}ファイルの保存済み成果`]
   ];
   specs.forEach(([group,title,detail],i)=>{
     const button=node('button',undefined,'flow-card'); button.dataset.step=group;
@@ -111,13 +123,19 @@ function renderOverview() {
     button.addEventListener('click',()=>go(group));$('flow').append(button);
   });
   $('questions').replaceChildren();
-  current.questions.slice(0,4).forEach((q,i)=>{
+  current.questions.slice(0,1).forEach((q)=>{
     const article=node('article',undefined,'question');
-    const heading=node('h4');heading.append(node('span',`Q${i+1}`),document.createTextNode(q.question));
-    article.append(heading,node('p',q.answer));$('questions').append(article);
+    const question=node('section',undefined,'utterance');question.append(node('h3','AIの聞き手'),node('p',q.question));
+    const answer=node('section',undefined,'utterance');answer.append(node('h3','架空の担当者役'),node('p',q.answer));
+    article.append(question,answer);$('questions').append(article);
   });
   $('parameters').replaceChildren();
-  Object.entries(current.parameters).forEach(([key,value])=>$('parameters').append(node('dt',key),node('dd',String(value))));
+  const parameterLabels={target_month:'対象月',comparison_period:'比較期間',input_dir:'渡した資料の場所',start_date:'集計の初日',end_date:'集計の最終日',as_of:'いつ現在か',meeting_cutoff:'対象にする会議の最終日',input_materials:'渡した資料',project_id:'対象の企画',dataset_id:'対象の資料'};
+  Object.entries(current.parameters).filter(([key])=>Object.hasOwn(parameterLabels,key)).forEach(([key,value])=>{
+    const text=value && typeof value==='object' ? value.original || value.requested || value.label || '詳しくは版・確認の記録を参照' : String(value);
+    $('parameters').append(node('dt',parameterLabels[key]),node('dd',text));
+  });
+  $('business-request').textContent=current.request || 'この成果を作った期間と対象は、下の条件で確認できます。';
   $('run-id').textContent=`実行ID：${current.run_id}`;
   $('report-open').disabled=!current.files.some(f=>f.preview_url);
 }
@@ -198,9 +216,11 @@ async function showSource(markdown=false,anchor=''){
     content=text;
     if(markdown){
       const context={employee:current.id,path:chosen.path,files:current.files,connections:current.connections};
-      const article=$('markdown-wrap');article.replaceChildren(MarkdownView.render(content,context,document,markdownit));
+      const article=$('markdown-wrap');
+      const conversation=current.sequential_interview && chosen.path==='interview.md';
+      article.replaceChildren(conversation ? MarkdownView.renderConversation(current.questions,document) : MarkdownView.render(content,context,document,markdownit));
       article.hidden=false;article.scrollTop=0;
-      status('Markdownを整形表示しています。全文ソースで原文を確認できます。');
+      status(conversation ? '保存した対話の本文を、話者と順序を保って表示しています。全文ソースで記録原本を確認できます。' : 'Markdownを整形表示しています。全文ソースで原文を確認できます。');
       if(anchor){
         const target=[...article.querySelectorAll('[data-md-anchor]')].find(el=>el.dataset.mdAnchor===anchor);
         if(target){article.scrollTop=target.getBoundingClientRect().top-article.getBoundingClientRect().top+article.scrollTop-18;}

@@ -4,3 +4,9 @@ __pycache__/
 .venv/
 /local-workspaces/
 /private/
+/previews/
+
+# Project-local external skill (installed separately; not vendored)
+/.claude/skills/impeccable/
+/.agents/skills/impeccable
+/.impeccable/

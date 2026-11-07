@@ -1,5 +1,6 @@
 """Local HTTP regressions: real files, refresh, missing inputs, and read boundaries."""
 import http.client
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -46,9 +47,99 @@ class DashboardTests(unittest.TestCase):
         conn.close()
         return result
 
+    def test_v004_registered_assets_and_arbitrary_result_names(self):
+        root=self.root/'sample/sales';p=root/'sample.json';before=p.read_bytes()
+        names={'styles.css':'body {color: black}', 'filter.js':'window.test=true', 'result.json':'{}', 'unlisted.js':'bad()'}
+        try:
+            for name,value in names.items():(root/'outputs/run-001'/name).write_text(value)
+            d=json.loads(before);d['traceability']={'schema':'sequential-interview-v003','regeneration':{'schema':'impeccable-regeneration-v004'}}
+            d['latest_run'].update(output_layout='native-delivery-v004',report_path='outputs/run-001/result.json',primary_output='outputs/run-001/report.html')
+            for name in ['styles.css','filter.js','result.json']:d['latest_run']['output_sha256']['outputs/run-001/'+name]='hash'
+            p.write_text(json.dumps(d))
+            for name,mime in [('styles.css','text/css'),('filter.js','text/javascript')]:
+                status,headers,body=self.request('/preview/sales/outputs/run-001/'+name)
+                self.assertEqual(status,200);self.assertIn(mime,headers['Content-Type']);self.assertEqual(body,names[name].encode())
+            self.assertEqual(self.request('/preview/sales/outputs/run-001/unlisted.js')[0],400)
+            _,headers,_=self.request('/preview/sales/outputs/run-001/report.html')
+            policy=headers['Content-Security-Policy'];self.assertIn('sandbox allow-scripts;',policy);self.assertNotIn('allow-same-origin',policy);self.assertIn("connect-src 'none'",policy)
+            self.assertEqual(self.request('/api/catalog')[0],200)
+        finally:
+            p.write_bytes(before)
+            for name in names:(root/'outputs/run-001'/name).unlink()
+
     def test_summary_preserves_literal_parameter_placeholders(self):
         self.assertEqual(serve.plain('`outputs/<新しいrun-id>/`'), 'outputs/<新しいrun-id>/')
         self.assertEqual(serve.plain('<a id="section"></a>本文'), '本文')
+
+    def test_registered_record_link_is_inert_and_unlisted_record_is_denied(self):
+        root=self.root/'sample/sales';manifest=root/'sample.json';before=manifest.read_bytes()
+        record=root/'records/hash-proof.json';unlisted=root/'records/unlisted-private.json'
+        try:
+            record.write_text('<script>window.untrusted=true</script>');unlisted.write_text('{}')
+            d=json.loads(before);d['traceability']={'schema':'sequential-interview-v003','files':{'records/hash-proof.json':'hash'}}
+            manifest.write_text(json.dumps(d))
+            status,headers,body=self.request('/preview/sales/records/hash-proof.json')
+            self.assertEqual(status,200);self.assertIn('text/plain',headers['Content-Type'])
+            self.assertEqual(headers['X-Content-Type-Options'],'nosniff');self.assertEqual(body,record.read_bytes())
+            self.assertEqual(self.request('/preview/sales/records/unlisted-private.json')[0],400)
+        finally:
+            manifest.write_bytes(before);record.unlink();unlisted.unlink()
+
+    def test_natural_dialogue_keeps_unknown_answer_and_request(self):
+        root = self.root / 'sample/sales'
+        p = root / 'interview.md'; before = p.read_bytes()
+        manifest = root / 'sample.json'; saved = manifest.read_bytes()
+        try:
+            p.write_text('# 模擬対話\n## 01 いつもの仕事\n\n**AI（sales-Q01）：** 何に困っていますか？\n\n**担当者役（sales-A01）：** 数の違いは分かりません。確認するものを見せてください。\n')
+            data = json.loads(saved); data['latest_run']['business_request'] = '9月までの売上を見せてください。'
+            manifest.write_text(json.dumps(data))
+            person = serve.catalog(self.root)['employees'][0]
+            self.assertEqual(person['questions'], [{'question':'何に困っていますか？','answer':'数の違いは分かりません。確認するものを見せてください。'}])
+            self.assertEqual(person['request'], '9月までの売上を見せてください。')
+            self.assertFalse(person['human_acceptance'])
+        finally:
+            p.write_bytes(before); manifest.write_bytes(saved)
+
+    def test_sequential_dialogue_uses_exact_bound_text_and_rejects_changed_view(self):
+        root = self.root / 'sample/sales'
+        manifest = root/'sample.json'; before = manifest.read_bytes()
+        view_path = root/'records/display-v003.json'
+        contract_path = root/'records/trace-v003.json'
+        try:
+            view = {'schema':'sequential-interview-v003','kind':'mechanical-display-projection',
+                    'human_acceptance':False, 'utterances':[
+                        {'id':'case01:question:001','sequence':1,'turn':1,'role':'interviewer_ai','text':'どんなお仕事ですか？\n一つずつ伺います。'},
+                        {'id':'case01:answer:001','sequence':2,'turn':1,'role':'respondent_ai','text':'店舗の売上を見ています。\nまだ決めていません。'}]}
+            view_path.write_text(json.dumps(view,ensure_ascii=False))
+            digest = hashlib.sha256(view_path.read_bytes()).hexdigest()
+            contract_path.write_text(json.dumps({'display':{'path':'records/display-v003.json','sha256':digest}}))
+            data = json.loads(before)
+            data['traceability'] = {'schema':'sequential-interview-v003','contract':'records/trace-v003.json',
+                'files':{'records/trace-v003.json':hashlib.sha256(contract_path.read_bytes()).hexdigest(), 'records/display-v003.json':digest}}
+            manifest.write_text(json.dumps(data))
+            person = serve.catalog(self.root)['employees'][0]
+            self.assertTrue(person['sequential_interview'])
+            self.assertEqual(person['questions'][0]['question'],view['utterances'][0]['text'])
+            self.assertEqual(person['questions'][0]['answer'],view['utterances'][1]['text'])
+            self.assertEqual(self.request('/source/sales/records/display-v003.json')[2],view_path.read_bytes())
+            view_path.write_text('{}')
+            self.assertIn('error',serve.catalog(self.root)['employees'][0])
+        finally:
+            manifest.write_bytes(before); view_path.unlink(); contract_path.unlink()
+
+    def test_current_evidence_must_be_explicit_and_inside_records(self):
+        root = self.root / 'sample/sales'; manifest = root / 'sample.json'; before = manifest.read_bytes()
+        evidence = root / 'records/dialogue.json'; evidence.write_text('{"fictional":true}')
+        try:
+            self.assertEqual(self.request('/source/sales/records/dialogue.json')[0], 400)
+            data = json.loads(before); data['traceability'] = {'files': {'records/dialogue.json':'hash'}}
+            manifest.write_text(json.dumps(data))
+            self.assertEqual(self.request('/source/sales/records/dialogue.json')[2], evidence.read_bytes())
+            for invalid in ('inputs/a.csv', 'records/../../private.json', '/private.json'):
+                data['traceability']['files'] = {invalid:'hash'}; manifest.write_text(json.dumps(data))
+                self.assertIn('error', serve.catalog(self.root)['employees'][0])
+        finally:
+            manifest.write_bytes(before); evidence.unlink()
 
     def test_three_employees_and_real_files(self):
         code, _, body = self.request('/api/catalog')
@@ -79,6 +170,25 @@ class DashboardTests(unittest.TestCase):
     def test_preview_does_not_execute_input_html(self):
         self.assertEqual(self.request('/preview/sales/inputs/quoted.md')[0],400)
 
+    def test_current_report_relative_text_links_are_plain_and_registered(self):
+        root=self.root/'sample/sales';manifest=root/'sample.json';before=manifest.read_bytes()
+        unsafe=root/'inputs/not-a-report.html';unsafe.write_text('<script>bad()</script>')
+        try:
+            self.assertEqual(self.request('/preview/sales/inputs/a.csv')[0],400)
+            data=json.loads(before);data['traceability']={'schema':'sequential-interview-v003','files':{}}
+            data['input_sha256']={'inputs/a.csv':'hash','inputs/quoted.md':'hash','inputs/not-a-report.html':'hash'}
+            manifest.write_text(json.dumps(data))
+            for name in ['inputs/a.csv','inputs/quoted.md','outputs/run-001/report.json']:
+                status,headers,body=self.request('/preview/sales/'+name)
+                self.assertEqual(status,200);self.assertEqual(body,(root/name).read_bytes())
+                self.assertEqual(headers['Content-Type'],'text/plain; charset=utf-8')
+                self.assertEqual(headers['X-Content-Type-Options'],'nosniff')
+            for name in ['inputs/not-a-report.html','records/definition.md','outputs/other/report.json','inputs/../README.md','../minutes/inputs/a.csv']:
+                self.assertEqual(self.request('/preview/sales/'+name)[0],400)
+            data['input_sha256'].pop('inputs/a.csv');manifest.write_text(json.dumps(data))
+            self.assertEqual(self.request('/preview/sales/inputs/a.csv')[0],400)
+        finally:manifest.write_bytes(before);unsafe.unlink()
+
     def test_raw_html_is_plain_text_and_not_sniffed(self):
         _,headers,body=self.request('/source/sales/inputs/quoted.md')
         self.assertEqual(headers['X-Content-Type-Options'],'nosniff')
@@ -103,6 +213,47 @@ class DashboardTests(unittest.TestCase):
             self.assertEqual([f['path'] for f in output],['outputs/run-002/report.html'])
             self.assertEqual(self.request('/source/sales/outputs/run-001/report.html')[0],400)
         finally:p.write_bytes(before);(later/'report.html').unlink();later.rmdir()
+
+    def test_run_id_allows_timezone_plus_but_rejects_path_syntax(self):
+        root=self.root/'sample/sales';p=root/'sample.json';before=p.read_bytes()
+        try:
+            data=json.loads(before)
+            run='asof-2026-10-15_created-20261104T232105+0900_16c06131'
+            data['latest_run']={'id':run,'output_sha256':{'outputs/'+run+'/report.html':'hash'}}
+            p.write_text(json.dumps(data))
+            self.assertEqual(serve.manifest(self.root,'sales')[1]['latest_run']['id'],run)
+            for run in ('../run','run/child','run\\child','..','run%2Fchild','run?x','run#x','run:1','run 1'):
+                data['latest_run']['id']=run;p.write_text(json.dumps(data))
+                with self.subTest(run=run),self.assertRaises(ValueError):serve.manifest(self.root,'sales')
+        finally:p.write_bytes(before)
+
+    def test_nested_outputs_require_explicit_schema_and_registration(self):
+        root=self.root/'sample/sales';manifest=root/'sample.json';before=manifest.read_bytes()
+        final=root/'outputs/run-001/final';final.mkdir()
+        (final/'report.html').write_text('<p>実物</p>');(final/'report.json').write_text('{}')
+        (final/'unregistered.html').write_text('not registered')
+        try:
+            data=json.loads(before)
+            data['latest_run'].update(output_layout='registered-subtree-v1',report_path='outputs/run-001/final/report.json',
+                output_sha256={f'outputs/run-001/final/report.{ext}':'hash' for ext in ['html','json']})
+            manifest.write_text(json.dumps(data))
+            with self.assertRaises(ValueError):serve.manifest(self.root,'sales')
+            data['traceability']={'schema':'sequential-interview-v003','files':{}};manifest.write_text(json.dumps(data))
+            self.assertEqual(self.request('/preview/sales/outputs/run-001/final/report.html')[2],(final/'report.html').read_bytes())
+            self.assertEqual(self.request('/source/sales/outputs/run-001/final/report.json')[0],200)
+            data['latest_run']['primary_output']='outputs/run-001/final/report.html';manifest.write_text(json.dumps(data))
+            self.assertEqual(serve.manifest(self.root,'sales')[1]['latest_run']['primary_output'],data['latest_run']['primary_output'])
+            bad_primary=json.loads(json.dumps(data));bad_primary['latest_run']['primary_output']='outputs/run-001/final/unregistered.html';manifest.write_text(json.dumps(bad_primary))
+            with self.assertRaises(ValueError):serve.manifest(self.root,'sales')
+            manifest.write_text(json.dumps(data))
+            self.assertEqual(self.request('/preview/sales/outputs/run-001/final/unregistered.html')[0],400)
+            for bad in ['outputs/run-002/report.html','outputs/run-001/../run-002/report.html','outputs/run-001/final/../../run-002/report.html','outputs/run-001//final/report.html','outputs/run-001/./final/report.html']:
+                broken=json.loads(json.dumps(data));broken['latest_run']['output_sha256'][bad]='hash';manifest.write_text(json.dumps(broken))
+                with self.subTest(path=bad),self.assertRaises(ValueError):serve.manifest(self.root,'sales')
+        finally:
+            manifest.write_bytes(before)
+            for p in final.iterdir():p.unlink()
+            final.rmdir()
 
     def test_missing_output_has_visible_catalog_problem(self):
         p=self.root/'sample/sales/outputs/run-001/report.json';before=p.read_bytes();p.unlink()

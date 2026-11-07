@@ -1,0 +1,221 @@
+{
+  "case": "case01",
+  "turn": 9,
+  "text": "1. 今後、集計のまとめ方を変えたいときは、誰と相談して決め、決まったやり方を誰が残しますか？\n2. 資料や期間の指定が足りないとき、または途中で進めなくなったときは、何を残して知らせ、何が揃ったら再開するのがよいですか？",
+  "known_sources": [
+    {
+      "type": "prior_answer",
+      "id": "case01:answer:001",
+      "sha256": "3d0e92fdb4927be96c678e67764223e1d1d52925c5f60bc547a7365a67a093f2"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case01:answer:002",
+      "sha256": "10af853c971ffc87ba6b21bdc0e3e6402a43ccd0a51dd64929ce626cdf3ee35f"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case01:answer:003",
+      "sha256": "36a9d90f55f331495e453ab2ad69f14614c55246b438f7bc7e3687dbf73414a1"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case01:answer:004",
+      "sha256": "277e8936f878cfd2fab8c048b6c3f96b15b74decaa79f23e1a6952cf0839abc0"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case01:answer:005",
+      "sha256": "a67a95b1316757a5722c24505ef65e2ae68442efccc5c52403533152a9550d7e"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case01:answer:006",
+      "sha256": "798796e0867861944498890f048a580fe70c5f241482da7026350fa11450bcdc"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case01:answer:007",
+      "sha256": "b711b340729fae9927a37745ca08fce4842bfe621a8158b6d14a3fa6cc2a30ef"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case01:answer:008",
+      "sha256": "44cd1163a1150d44ba22139055127338d5e67561bc41cdf820f9ba9de94857a9"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/README.md",
+      "sha256": "013ebc1cb37518a002756d76e5a30db5692bc5f9413fd69ed51d6d10bdb3d92d",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/manifest.json",
+      "sha256": "4d65398864fb36542ed014dc72e44a942c2fb5087c13938e755eb75f1be41362",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/master/price_history.csv",
+      "sha256": "694b47eb902183ba5076351880da8922b22a68fddd2b1222ee90ca149917712e",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/master/product_aliases.csv",
+      "sha256": "3c93d8cc33609f5be366c2a8f1794d84f840ed3b460c24650ff8723d3e413d20",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/master/products.csv",
+      "sha256": "c1076b6ecb98a607853cd9ab756df97945e81d47ed5c61b23deef6808d1eed4c",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/master/store_aliases.csv",
+      "sha256": "091fdb7ce26cfaff40188b3065f43eaf565b9c3b7ab8e6404738aa9a0b4dd9d2",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/master/stores.csv",
+      "sha256": "ff8ca3e8f909a95e05dadc0e3755a963e9c4e9d3b13ad925ab27553c925ec918",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/notes/2026-09-store-notes.md",
+      "sha256": "7adabaefc22cbbf500970596a733d2851ff71873e60f4a105bfae0c10717cbe3",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/returns/returns.csv",
+      "sha256": "0f392a87554dd6365ee681b17d1297f167f1b9c037a25157400f2081c2028c44",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/sales/2026-07-S01.csv",
+      "sha256": "93df17aac77d6482738672d6ba6ed7be639d04c76155240848165cde268b2ee0",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/sales/2026-07-S02.csv",
+      "sha256": "2af0f9656c45074bf445c0cc1bc21761a2fa8cf46bab60bf97a728caa2f49e77",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/sales/2026-07-S03.csv",
+      "sha256": "4b65e7624b95535d5964ba4298e53f041d180dcea6a8ba97e9a31906ea46be22",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/sales/2026-07-S04.csv",
+      "sha256": "9ab86f2c9387e86c5aa5c742c75689e02a9115bc9d31969553e9ad9c7c7c5413",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/sales/2026-08-S01.csv",
+      "sha256": "8c9b5b7c9b80232885ae376933582a95f0235dfb98278a41334ca763377318ea",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/sales/2026-08-S02.csv",
+      "sha256": "9a872ca390e4bf861f292e7a0a807db2a50a1c11a62ba53a29257a20a3ed4ad5",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/sales/2026-08-S03.csv",
+      "sha256": "813aaa2152fb9d647643eb2f63646029cd27d405e43c4684345c657a6deb72e1",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/sales/2026-08-S04.csv",
+      "sha256": "78920fb48a48acd8e59a98fd202b0404dbfac30b7fc4a6bfbc934f4dfd6f4e34",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/sales/2026-09-S01.csv",
+      "sha256": "e8611926e700c21b3f8b1f84829e539742fcd4ae88529fad8b2d979d52399fed",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/sales/2026-09-S02.csv",
+      "sha256": "ce7c837eca5908a688bc8c10d26921ed45d1a2036e41dd5a9ca3d26622d8cb8a",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/sales/2026-09-S03.csv",
+      "sha256": "2308d030f27b557f5d41d9e93c222fe7a43d869fa29e608746f64e30c7ac086a",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case01:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/sales/inputs/sales/2026-09-S04.csv",
+      "sha256": "f79e7836855e05281e63b154431988657833f60503dd99e69fd2e3347ff56265",
+      "read_at": "2026-11-04T13:12:40.038448+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case01:answer:003"
+    }
+  ],
+  "reason": "成果保存の境界が分かったため、恒久的なやり方の変更役と、開始前・途中停止からの引継ぎを確認する。",
+  "ledger_before_sha256": "c6a9227a6db730d66382f635d22805f8ddc25155531c0ad065520bf562a47b65",
+  "native_session_id": "01a1a6a3-6689-7600-b4b2-ee9bfb013b27",
+  "created_at": "2026-11-04T13:25:00.314129+00:00",
+  "simulation": true,
+  "notice": "別のAIとの模擬ヒアリング。実際の人間との会話ではない。"
+}

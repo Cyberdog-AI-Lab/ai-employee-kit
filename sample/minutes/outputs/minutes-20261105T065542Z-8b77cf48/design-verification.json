@@ -1,0 +1,2939 @@
+{
+  "kind": "HTML/CSS/リンク/原文/配色の静的自己検査",
+  "run_id": "minutes-20261105T065542Z-8b77cf48",
+  "total": 546,
+  "passed": 546,
+  "failed": 0,
+  "all_static_checks_passed": true,
+  "checks": [
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ID重複なし",
+      "passed": true,
+      "detail": 64
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:日本語と主見出し",
+      "passed": true,
+      "detail": {
+        "lang": "ja",
+        "h1": 1
+      }
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:検索入力ラベル",
+      "passed": true,
+      "detail": [
+        "action-search",
+        "owner-filter"
+      ]
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:外部通信依存なし",
+      "passed": true,
+      "detail": 112
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:CSP外部接続禁止",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:0",
+      "passed": true,
+      "detail": "styles.css"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:1",
+      "passed": true,
+      "detail": "filter.js"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:2",
+      "passed": true,
+      "detail": "#main"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:2",
+      "passed": true,
+      "detail": "#main"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:3",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:4",
+      "passed": true,
+      "detail": "#actions"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:4",
+      "passed": true,
+      "detail": "#actions"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:5",
+      "passed": true,
+      "detail": "#questions"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:5",
+      "passed": true,
+      "detail": "#questions"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:6",
+      "passed": true,
+      "detail": "#actions"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:6",
+      "passed": true,
+      "detail": "#actions"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:7",
+      "passed": true,
+      "detail": "#questions"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:7",
+      "passed": true,
+      "detail": "#questions"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:8",
+      "passed": true,
+      "detail": "#decisions"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:8",
+      "passed": true,
+      "detail": "#decisions"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:9",
+      "passed": true,
+      "detail": "#closed"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:9",
+      "passed": true,
+      "detail": "#closed"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:10",
+      "passed": true,
+      "detail": "#history"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:10",
+      "passed": true,
+      "detail": "#history"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:11",
+      "passed": true,
+      "detail": "evidence.html"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:12",
+      "passed": true,
+      "detail": "actions.csv"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:13",
+      "passed": true,
+      "detail": "evidence.html#m02-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:13",
+      "passed": true,
+      "detail": "evidence.html#m02-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:14",
+      "passed": true,
+      "detail": "evidence.html#m08-028"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:14",
+      "passed": true,
+      "detail": "evidence.html#m08-028"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:15",
+      "passed": true,
+      "detail": "evidence.html#m04-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:15",
+      "passed": true,
+      "detail": "evidence.html#m04-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:16",
+      "passed": true,
+      "detail": "evidence.html#m06-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:16",
+      "passed": true,
+      "detail": "evidence.html#m06-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:17",
+      "passed": true,
+      "detail": "evidence.html#m02-004"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:17",
+      "passed": true,
+      "detail": "evidence.html#m02-004"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:18",
+      "passed": true,
+      "detail": "evidence.html#m08-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:18",
+      "passed": true,
+      "detail": "evidence.html#m08-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:19",
+      "passed": true,
+      "detail": "evidence.html#m03-018"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:19",
+      "passed": true,
+      "detail": "evidence.html#m03-018"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:20",
+      "passed": true,
+      "detail": "evidence.html#m06-026"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:20",
+      "passed": true,
+      "detail": "evidence.html#m06-026"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:21",
+      "passed": true,
+      "detail": "evidence.html#m04-004"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:21",
+      "passed": true,
+      "detail": "evidence.html#m04-004"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:22",
+      "passed": true,
+      "detail": "evidence.html#m07-025"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:22",
+      "passed": true,
+      "detail": "evidence.html#m07-025"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:23",
+      "passed": true,
+      "detail": "evidence.html#m01-018"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:23",
+      "passed": true,
+      "detail": "evidence.html#m01-018"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:24",
+      "passed": true,
+      "detail": "evidence.html#m01-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:24",
+      "passed": true,
+      "detail": "evidence.html#m01-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:25",
+      "passed": true,
+      "detail": "evidence.html#m06-025"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:25",
+      "passed": true,
+      "detail": "evidence.html#m06-025"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:26",
+      "passed": true,
+      "detail": "evidence.html#m04-018"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:26",
+      "passed": true,
+      "detail": "evidence.html#m04-018"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:27",
+      "passed": true,
+      "detail": "evidence.html#m06-006"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:27",
+      "passed": true,
+      "detail": "evidence.html#m06-006"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:28",
+      "passed": true,
+      "detail": "evidence.html#m01-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:28",
+      "passed": true,
+      "detail": "evidence.html#m01-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:29",
+      "passed": true,
+      "detail": "evidence.html#m07-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:29",
+      "passed": true,
+      "detail": "evidence.html#m07-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:30",
+      "passed": true,
+      "detail": "evidence.html#m02-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:30",
+      "passed": true,
+      "detail": "evidence.html#m02-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:31",
+      "passed": true,
+      "detail": "evidence.html#m04-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:31",
+      "passed": true,
+      "detail": "evidence.html#m04-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:32",
+      "passed": true,
+      "detail": "evidence.html#m08-030"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:32",
+      "passed": true,
+      "detail": "evidence.html#m08-030"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:33",
+      "passed": true,
+      "detail": "evidence.html#m06-003"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:33",
+      "passed": true,
+      "detail": "evidence.html#m06-003"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:34",
+      "passed": true,
+      "detail": "evidence.html#m01-009"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:34",
+      "passed": true,
+      "detail": "evidence.html#m01-009"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:35",
+      "passed": true,
+      "detail": "evidence.html#m06-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:35",
+      "passed": true,
+      "detail": "evidence.html#m06-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:36",
+      "passed": true,
+      "detail": "evidence.html#m07-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:36",
+      "passed": true,
+      "detail": "evidence.html#m07-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:37",
+      "passed": true,
+      "detail": "evidence.html#m02-013"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:37",
+      "passed": true,
+      "detail": "evidence.html#m02-013"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:38",
+      "passed": true,
+      "detail": "evidence.html#m08-032"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:38",
+      "passed": true,
+      "detail": "evidence.html#m08-032"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:39",
+      "passed": true,
+      "detail": "evidence.html#m03-013"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:39",
+      "passed": true,
+      "detail": "evidence.html#m03-013"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:40",
+      "passed": true,
+      "detail": "evidence.html#m03-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:40",
+      "passed": true,
+      "detail": "evidence.html#m03-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:41",
+      "passed": true,
+      "detail": "evidence.html#m07-006"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:41",
+      "passed": true,
+      "detail": "evidence.html#m07-006"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:42",
+      "passed": true,
+      "detail": "evidence.html#m04-009"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:42",
+      "passed": true,
+      "detail": "evidence.html#m04-009"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:43",
+      "passed": true,
+      "detail": "evidence.html#m08-029"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:43",
+      "passed": true,
+      "detail": "evidence.html#m08-029"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:44",
+      "passed": true,
+      "detail": "evidence.html#m02-004"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:44",
+      "passed": true,
+      "detail": "evidence.html#m02-004"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:45",
+      "passed": true,
+      "detail": "evidence.html#m08-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:45",
+      "passed": true,
+      "detail": "evidence.html#m08-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:46",
+      "passed": true,
+      "detail": "evidence.html#m04-009"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:46",
+      "passed": true,
+      "detail": "evidence.html#m04-009"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:47",
+      "passed": true,
+      "detail": "evidence.html#m08-029"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:47",
+      "passed": true,
+      "detail": "evidence.html#m08-029"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:48",
+      "passed": true,
+      "detail": "evidence.html#m02-013"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:48",
+      "passed": true,
+      "detail": "evidence.html#m02-013"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:49",
+      "passed": true,
+      "detail": "evidence.html#m08-032"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:49",
+      "passed": true,
+      "detail": "evidence.html#m08-032"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:50",
+      "passed": true,
+      "detail": "evidence.html#m01-007"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:50",
+      "passed": true,
+      "detail": "evidence.html#m01-007"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:51",
+      "passed": true,
+      "detail": "evidence.html#m05-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:51",
+      "passed": true,
+      "detail": "evidence.html#m05-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:52",
+      "passed": true,
+      "detail": "evidence.html#m08-002"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:52",
+      "passed": true,
+      "detail": "evidence.html#m08-002"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:53",
+      "passed": true,
+      "detail": "evidence.html#m08-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:53",
+      "passed": true,
+      "detail": "evidence.html#m08-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:54",
+      "passed": true,
+      "detail": "evidence.html#m03-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:54",
+      "passed": true,
+      "detail": "evidence.html#m03-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:55",
+      "passed": true,
+      "detail": "evidence.html#m04-018"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:55",
+      "passed": true,
+      "detail": "evidence.html#m04-018"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:56",
+      "passed": true,
+      "detail": "evidence.html#m08-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:56",
+      "passed": true,
+      "detail": "evidence.html#m08-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:57",
+      "passed": true,
+      "detail": "evidence.html#m08-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:57",
+      "passed": true,
+      "detail": "evidence.html#m08-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:58",
+      "passed": true,
+      "detail": "evidence.html#m08-031"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:58",
+      "passed": true,
+      "detail": "evidence.html#m08-031"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:59",
+      "passed": true,
+      "detail": "evidence.html#m05-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:59",
+      "passed": true,
+      "detail": "evidence.html#m05-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:60",
+      "passed": true,
+      "detail": "evidence.html#m01-015"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:60",
+      "passed": true,
+      "detail": "evidence.html#m01-015"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:61",
+      "passed": true,
+      "detail": "evidence.html#m06-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:61",
+      "passed": true,
+      "detail": "evidence.html#m06-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:62",
+      "passed": true,
+      "detail": "evidence.html#m05-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:62",
+      "passed": true,
+      "detail": "evidence.html#m05-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:63",
+      "passed": true,
+      "detail": "evidence.html#m02-015"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:63",
+      "passed": true,
+      "detail": "evidence.html#m02-015"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:64",
+      "passed": true,
+      "detail": "evidence.html#m02-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:64",
+      "passed": true,
+      "detail": "evidence.html#m02-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:65",
+      "passed": true,
+      "detail": "evidence.html#m07-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:65",
+      "passed": true,
+      "detail": "evidence.html#m07-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:66",
+      "passed": true,
+      "detail": "evidence.html#m03-015"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:66",
+      "passed": true,
+      "detail": "evidence.html#m03-015"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:67",
+      "passed": true,
+      "detail": "evidence.html#m06-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:67",
+      "passed": true,
+      "detail": "evidence.html#m06-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:68",
+      "passed": true,
+      "detail": "evidence.html#m04-007"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:68",
+      "passed": true,
+      "detail": "evidence.html#m04-007"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:69",
+      "passed": true,
+      "detail": "evidence.html#m07-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:69",
+      "passed": true,
+      "detail": "evidence.html#m07-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:70",
+      "passed": true,
+      "detail": "evidence.html#m04-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:70",
+      "passed": true,
+      "detail": "evidence.html#m04-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:71",
+      "passed": true,
+      "detail": "#Q04"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:71",
+      "passed": true,
+      "detail": "#Q04"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:72",
+      "passed": true,
+      "detail": "evidence.html#m08-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:72",
+      "passed": true,
+      "detail": "evidence.html#m08-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:73",
+      "passed": true,
+      "detail": "evidence.html#m05-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:73",
+      "passed": true,
+      "detail": "evidence.html#m05-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:74",
+      "passed": true,
+      "detail": "evidence.html#m08-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:74",
+      "passed": true,
+      "detail": "evidence.html#m08-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:75",
+      "passed": true,
+      "detail": "evidence.html#m08-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:75",
+      "passed": true,
+      "detail": "evidence.html#m08-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:76",
+      "passed": true,
+      "detail": "evidence.html#m05-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:76",
+      "passed": true,
+      "detail": "evidence.html#m05-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:77",
+      "passed": true,
+      "detail": "evidence.html#m06-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:77",
+      "passed": true,
+      "detail": "evidence.html#m06-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:78",
+      "passed": true,
+      "detail": "evidence.html#m07-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:78",
+      "passed": true,
+      "detail": "evidence.html#m07-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:79",
+      "passed": true,
+      "detail": "evidence.html#m08-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:79",
+      "passed": true,
+      "detail": "evidence.html#m08-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:80",
+      "passed": true,
+      "detail": "evidence.html#m08-025"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:80",
+      "passed": true,
+      "detail": "evidence.html#m08-025"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:81",
+      "passed": true,
+      "detail": "evidence.html#m05-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:81",
+      "passed": true,
+      "detail": "evidence.html#m05-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:82",
+      "passed": true,
+      "detail": "evidence.html#m06-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:82",
+      "passed": true,
+      "detail": "evidence.html#m06-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:83",
+      "passed": true,
+      "detail": "evidence.html#m08-026"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:83",
+      "passed": true,
+      "detail": "evidence.html#m08-026"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:84",
+      "passed": true,
+      "detail": "evidence.html#m05-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:84",
+      "passed": true,
+      "detail": "evidence.html#m05-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:85",
+      "passed": true,
+      "detail": "evidence.html#m05-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:85",
+      "passed": true,
+      "detail": "evidence.html#m05-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:86",
+      "passed": true,
+      "detail": "evidence.html#m05-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:86",
+      "passed": true,
+      "detail": "evidence.html#m05-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:87",
+      "passed": true,
+      "detail": "evidence.html#m05-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:87",
+      "passed": true,
+      "detail": "evidence.html#m05-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:88",
+      "passed": true,
+      "detail": "evidence.html#m06-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:88",
+      "passed": true,
+      "detail": "evidence.html#m06-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:89",
+      "passed": true,
+      "detail": "evidence.html#m06-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:89",
+      "passed": true,
+      "detail": "evidence.html#m06-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:90",
+      "passed": true,
+      "detail": "evidence.html#m06-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:90",
+      "passed": true,
+      "detail": "evidence.html#m06-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:91",
+      "passed": true,
+      "detail": "evidence.html#m06-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:91",
+      "passed": true,
+      "detail": "evidence.html#m06-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:92",
+      "passed": true,
+      "detail": "evidence.html#m06-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:92",
+      "passed": true,
+      "detail": "evidence.html#m06-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:93",
+      "passed": true,
+      "detail": "evidence.html#m06-025"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:93",
+      "passed": true,
+      "detail": "evidence.html#m06-025"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:94",
+      "passed": true,
+      "detail": "evidence.html#m06-026"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:94",
+      "passed": true,
+      "detail": "evidence.html#m06-026"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:95",
+      "passed": true,
+      "detail": "evidence.html#m06-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:95",
+      "passed": true,
+      "detail": "evidence.html#m06-027"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:96",
+      "passed": true,
+      "detail": "evidence.html#m07-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:96",
+      "passed": true,
+      "detail": "evidence.html#m07-020"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:97",
+      "passed": true,
+      "detail": "evidence.html#m07-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:97",
+      "passed": true,
+      "detail": "evidence.html#m07-021"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:98",
+      "passed": true,
+      "detail": "evidence.html#m07-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:98",
+      "passed": true,
+      "detail": "evidence.html#m07-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:99",
+      "passed": true,
+      "detail": "evidence.html#m07-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:99",
+      "passed": true,
+      "detail": "evidence.html#m07-023"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:100",
+      "passed": true,
+      "detail": "evidence.html#m07-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:100",
+      "passed": true,
+      "detail": "evidence.html#m07-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:101",
+      "passed": true,
+      "detail": "evidence.html#m07-025"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:101",
+      "passed": true,
+      "detail": "evidence.html#m07-025"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:102",
+      "passed": true,
+      "detail": "evidence.html#m08-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:102",
+      "passed": true,
+      "detail": "evidence.html#m08-022"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:103",
+      "passed": true,
+      "detail": "evidence.html#m08-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:103",
+      "passed": true,
+      "detail": "evidence.html#m08-024"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:104",
+      "passed": true,
+      "detail": "evidence.html#m08-025"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:104",
+      "passed": true,
+      "detail": "evidence.html#m08-025"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:105",
+      "passed": true,
+      "detail": "evidence.html#m08-026"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:105",
+      "passed": true,
+      "detail": "evidence.html#m08-026"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:106",
+      "passed": true,
+      "detail": "evidence.html"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:107",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.md"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:108",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.json"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:109",
+      "passed": true,
+      "detail": "self-check.json"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:ローカルリンク:111",
+      "passed": true,
+      "detail": "#main"
+    },
+    {
+      "name": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html:アンカー:111",
+      "passed": true,
+      "detail": "#main"
+    },
+    {
+      "name": "evidence.html:ID重複なし",
+      "passed": true,
+      "detail": 152
+    },
+    {
+      "name": "evidence.html:日本語と主見出し",
+      "passed": true,
+      "detail": {
+        "lang": "ja",
+        "h1": 1
+      }
+    },
+    {
+      "name": "evidence.html:検索入力ラベル",
+      "passed": true,
+      "detail": [
+        "evidence-search",
+        "meeting-filter"
+      ]
+    },
+    {
+      "name": "evidence.html:外部通信依存なし",
+      "passed": true,
+      "detail": 89
+    },
+    {
+      "name": "evidence.html:CSP外部接続禁止",
+      "passed": true,
+      "detail": true
+    },
+    {
+      "name": "evidence.html:ローカルリンク:0",
+      "passed": true,
+      "detail": "styles.css"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:1",
+      "passed": true,
+      "detail": "filter.js"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:2",
+      "passed": true,
+      "detail": "#main"
+    },
+    {
+      "name": "evidence.html:アンカー:2",
+      "passed": true,
+      "detail": "#main"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:3",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:4",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:5",
+      "passed": true,
+      "detail": "#meeting-1"
+    },
+    {
+      "name": "evidence.html:アンカー:5",
+      "passed": true,
+      "detail": "#meeting-1"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:6",
+      "passed": true,
+      "detail": "#meeting-2"
+    },
+    {
+      "name": "evidence.html:アンカー:6",
+      "passed": true,
+      "detail": "#meeting-2"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:7",
+      "passed": true,
+      "detail": "#meeting-3"
+    },
+    {
+      "name": "evidence.html:アンカー:7",
+      "passed": true,
+      "detail": "#meeting-3"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:8",
+      "passed": true,
+      "detail": "#meeting-4"
+    },
+    {
+      "name": "evidence.html:アンカー:8",
+      "passed": true,
+      "detail": "#meeting-4"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:9",
+      "passed": true,
+      "detail": "#meeting-5"
+    },
+    {
+      "name": "evidence.html:アンカー:9",
+      "passed": true,
+      "detail": "#meeting-5"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:10",
+      "passed": true,
+      "detail": "#meeting-6"
+    },
+    {
+      "name": "evidence.html:アンカー:10",
+      "passed": true,
+      "detail": "#meeting-6"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:11",
+      "passed": true,
+      "detail": "#meeting-7"
+    },
+    {
+      "name": "evidence.html:アンカー:11",
+      "passed": true,
+      "detail": "#meeting-7"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:12",
+      "passed": true,
+      "detail": "#meeting-8"
+    },
+    {
+      "name": "evidence.html:アンカー:12",
+      "passed": true,
+      "detail": "#meeting-8"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:13",
+      "passed": true,
+      "detail": "../../inputs/meetings/2026-09-01-meeting-01.md"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:14",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A01"
+    },
+    {
+      "name": "evidence.html:アンカー:14",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A01"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:15",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D01"
+    },
+    {
+      "name": "evidence.html:アンカー:15",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D01"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:16",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A02"
+    },
+    {
+      "name": "evidence.html:アンカー:16",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A02"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:17",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A03"
+    },
+    {
+      "name": "evidence.html:アンカー:17",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A03"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:18",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D02"
+    },
+    {
+      "name": "evidence.html:アンカー:18",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D02"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:19",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A04"
+    },
+    {
+      "name": "evidence.html:アンカー:19",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A04"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:20",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A05"
+    },
+    {
+      "name": "evidence.html:アンカー:20",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A05"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:21",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D03"
+    },
+    {
+      "name": "evidence.html:アンカー:21",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D03"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:22",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A06"
+    },
+    {
+      "name": "evidence.html:アンカー:22",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A06"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:23",
+      "passed": true,
+      "detail": "../../inputs/meetings/2026-09-08-meeting-02.md"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:24",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A07"
+    },
+    {
+      "name": "evidence.html:アンカー:24",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A07"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:25",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D04"
+    },
+    {
+      "name": "evidence.html:アンカー:25",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D04"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:26",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A08"
+    },
+    {
+      "name": "evidence.html:アンカー:26",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A08"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:27",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A09"
+    },
+    {
+      "name": "evidence.html:アンカー:27",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A09"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:28",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D05"
+    },
+    {
+      "name": "evidence.html:アンカー:28",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D05"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:29",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A10"
+    },
+    {
+      "name": "evidence.html:アンカー:29",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A10"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:30",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A11"
+    },
+    {
+      "name": "evidence.html:アンカー:30",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A11"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:31",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D06"
+    },
+    {
+      "name": "evidence.html:アンカー:31",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D06"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:32",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A12"
+    },
+    {
+      "name": "evidence.html:アンカー:32",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A12"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:33",
+      "passed": true,
+      "detail": "../../inputs/meetings/2026-09-15-meeting-03.md"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:34",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A13"
+    },
+    {
+      "name": "evidence.html:アンカー:34",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A13"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:35",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D07"
+    },
+    {
+      "name": "evidence.html:アンカー:35",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D07"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:36",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A14"
+    },
+    {
+      "name": "evidence.html:アンカー:36",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A14"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:37",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A15"
+    },
+    {
+      "name": "evidence.html:アンカー:37",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A15"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:38",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D08"
+    },
+    {
+      "name": "evidence.html:アンカー:38",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D08"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:39",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A16"
+    },
+    {
+      "name": "evidence.html:アンカー:39",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A16"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:40",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A17"
+    },
+    {
+      "name": "evidence.html:アンカー:40",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A17"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:41",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D09"
+    },
+    {
+      "name": "evidence.html:アンカー:41",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D09"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:42",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A18"
+    },
+    {
+      "name": "evidence.html:アンカー:42",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A18"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:43",
+      "passed": true,
+      "detail": "../../inputs/meetings/2026-09-22-meeting-04.md"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:44",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A19"
+    },
+    {
+      "name": "evidence.html:アンカー:44",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A19"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:45",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D10"
+    },
+    {
+      "name": "evidence.html:アンカー:45",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D10"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:46",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A20"
+    },
+    {
+      "name": "evidence.html:アンカー:46",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A20"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:47",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A21"
+    },
+    {
+      "name": "evidence.html:アンカー:47",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A21"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:48",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D11"
+    },
+    {
+      "name": "evidence.html:アンカー:48",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D11"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:49",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A22"
+    },
+    {
+      "name": "evidence.html:アンカー:49",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A22"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:50",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A23"
+    },
+    {
+      "name": "evidence.html:アンカー:50",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A23"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:51",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D12"
+    },
+    {
+      "name": "evidence.html:アンカー:51",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D12"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:52",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A24"
+    },
+    {
+      "name": "evidence.html:アンカー:52",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A24"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:53",
+      "passed": true,
+      "detail": "../../inputs/meetings/2026-09-29-meeting-05.md"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:54",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D01"
+    },
+    {
+      "name": "evidence.html:アンカー:54",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D01"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:55",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D04"
+    },
+    {
+      "name": "evidence.html:アンカー:55",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D04"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:56",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#P02"
+    },
+    {
+      "name": "evidence.html:アンカー:56",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#P02"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:57",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A01"
+    },
+    {
+      "name": "evidence.html:アンカー:57",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A01"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:58",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A14"
+    },
+    {
+      "name": "evidence.html:アンカー:58",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A14"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:59",
+      "passed": true,
+      "detail": "../../inputs/meetings/2026-10-03-meeting-06.md"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:60",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D03"
+    },
+    {
+      "name": "evidence.html:アンカー:60",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D03"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:61",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D09"
+    },
+    {
+      "name": "evidence.html:アンカー:61",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D09"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:62",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A03"
+    },
+    {
+      "name": "evidence.html:アンカー:62",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A03"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:63",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A18"
+    },
+    {
+      "name": "evidence.html:アンカー:63",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A18"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:64",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A02"
+    },
+    {
+      "name": "evidence.html:アンカー:64",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A02"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:65",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A05"
+    },
+    {
+      "name": "evidence.html:アンカー:65",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A05"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:66",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A16"
+    },
+    {
+      "name": "evidence.html:アンカー:66",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A16"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:67",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A23"
+    },
+    {
+      "name": "evidence.html:アンカー:67",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A23"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:68",
+      "passed": true,
+      "detail": "../../inputs/meetings/2026-10-08-meeting-07.md"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:69",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D07"
+    },
+    {
+      "name": "evidence.html:アンカー:69",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D07"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:70",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D11"
+    },
+    {
+      "name": "evidence.html:アンカー:70",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D11"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:71",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A08"
+    },
+    {
+      "name": "evidence.html:アンカー:71",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A08"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:72",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A02"
+    },
+    {
+      "name": "evidence.html:アンカー:72",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A02"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:73",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A06"
+    },
+    {
+      "name": "evidence.html:アンカー:73",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A06"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:74",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A19"
+    },
+    {
+      "name": "evidence.html:アンカー:74",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A19"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:75",
+      "passed": true,
+      "detail": "../../inputs/meetings/2026-10-12-meeting-08.md"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:76",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D01"
+    },
+    {
+      "name": "evidence.html:アンカー:76",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#D01"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:77",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#P01"
+    },
+    {
+      "name": "evidence.html:アンカー:77",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#P01"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:78",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#P02"
+    },
+    {
+      "name": "evidence.html:アンカー:78",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#P02"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:79",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#P03"
+    },
+    {
+      "name": "evidence.html:アンカー:79",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#P03"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:80",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A10"
+    },
+    {
+      "name": "evidence.html:アンカー:80",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A10"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:81",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A13"
+    },
+    {
+      "name": "evidence.html:アンカー:81",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A13"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:82",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A21"
+    },
+    {
+      "name": "evidence.html:アンカー:82",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A21"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:83",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A07"
+    },
+    {
+      "name": "evidence.html:アンカー:83",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A07"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:84",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A11"
+    },
+    {
+      "name": "evidence.html:アンカー:84",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A11"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:85",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A20"
+    },
+    {
+      "name": "evidence.html:アンカー:85",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A20"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:86",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A24"
+    },
+    {
+      "name": "evidence.html:アンカー:86",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A24"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:87",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A09"
+    },
+    {
+      "name": "evidence.html:アンカー:87",
+      "passed": true,
+      "detail": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html#A09"
+    },
+    {
+      "name": "evidence.html:ローカルリンク:88",
+      "passed": true,
+      "detail": "#main"
+    },
+    {
+      "name": "evidence.html:アンカー:88",
+      "passed": true,
+      "detail": "#main"
+    },
+    {
+      "name": "画面に全IDがある:actions",
+      "passed": true,
+      "detail": 24
+    },
+    {
+      "name": "画面に全IDがある:decisions",
+      "passed": true,
+      "detail": 12
+    },
+    {
+      "name": "画面に全IDがある:proposals",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "画面に全IDがある:confirmations",
+      "passed": true,
+      "detail": 9
+    },
+    {
+      "name": "原文140件を全表示",
+      "passed": true,
+      "detail": 140
+    },
+    {
+      "name": "HTML原文一致:M01-001",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:6"
+    },
+    {
+      "name": "HTML原文一致:M01-002",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:8"
+    },
+    {
+      "name": "HTML原文一致:M01-003",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:10"
+    },
+    {
+      "name": "HTML原文一致:M01-004",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:12"
+    },
+    {
+      "name": "HTML原文一致:M01-005",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:14"
+    },
+    {
+      "name": "HTML原文一致:M01-006",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:16"
+    },
+    {
+      "name": "HTML原文一致:M01-007",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:18"
+    },
+    {
+      "name": "HTML原文一致:M01-008",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:20"
+    },
+    {
+      "name": "HTML原文一致:M01-009",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:22"
+    },
+    {
+      "name": "HTML原文一致:M01-010",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:24"
+    },
+    {
+      "name": "HTML原文一致:M01-011",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:26"
+    },
+    {
+      "name": "HTML原文一致:M01-012",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:28"
+    },
+    {
+      "name": "HTML原文一致:M01-013",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:30"
+    },
+    {
+      "name": "HTML原文一致:M01-015",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:32"
+    },
+    {
+      "name": "HTML原文一致:M01-018",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:34"
+    },
+    {
+      "name": "HTML原文一致:M01-022",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:36"
+    },
+    {
+      "name": "HTML原文一致:M01-024",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:38"
+    },
+    {
+      "name": "HTML原文一致:M01-027",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-01-meeting-01.md:40"
+    },
+    {
+      "name": "HTML原文一致:M02-001",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:6"
+    },
+    {
+      "name": "HTML原文一致:M02-002",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:8"
+    },
+    {
+      "name": "HTML原文一致:M02-003",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:10"
+    },
+    {
+      "name": "HTML原文一致:M02-004",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:12"
+    },
+    {
+      "name": "HTML原文一致:M02-005",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:14"
+    },
+    {
+      "name": "HTML原文一致:M02-006",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:16"
+    },
+    {
+      "name": "HTML原文一致:M02-007",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:18"
+    },
+    {
+      "name": "HTML原文一致:M02-008",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:20"
+    },
+    {
+      "name": "HTML原文一致:M02-009",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:22"
+    },
+    {
+      "name": "HTML原文一致:M02-010",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:24"
+    },
+    {
+      "name": "HTML原文一致:M02-011",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:26"
+    },
+    {
+      "name": "HTML原文一致:M02-012",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:28"
+    },
+    {
+      "name": "HTML原文一致:M02-013",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:30"
+    },
+    {
+      "name": "HTML原文一致:M02-015",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:32"
+    },
+    {
+      "name": "HTML原文一致:M02-018",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:34"
+    },
+    {
+      "name": "HTML原文一致:M02-022",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:36"
+    },
+    {
+      "name": "HTML原文一致:M02-024",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:38"
+    },
+    {
+      "name": "HTML原文一致:M02-027",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-08-meeting-02.md:40"
+    },
+    {
+      "name": "HTML原文一致:M03-001",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:6"
+    },
+    {
+      "name": "HTML原文一致:M03-002",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:8"
+    },
+    {
+      "name": "HTML原文一致:M03-003",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:10"
+    },
+    {
+      "name": "HTML原文一致:M03-004",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:12"
+    },
+    {
+      "name": "HTML原文一致:M03-005",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:14"
+    },
+    {
+      "name": "HTML原文一致:M03-006",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:16"
+    },
+    {
+      "name": "HTML原文一致:M03-007",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:18"
+    },
+    {
+      "name": "HTML原文一致:M03-008",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:20"
+    },
+    {
+      "name": "HTML原文一致:M03-009",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:22"
+    },
+    {
+      "name": "HTML原文一致:M03-010",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:24"
+    },
+    {
+      "name": "HTML原文一致:M03-011",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:26"
+    },
+    {
+      "name": "HTML原文一致:M03-012",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:28"
+    },
+    {
+      "name": "HTML原文一致:M03-013",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:30"
+    },
+    {
+      "name": "HTML原文一致:M03-015",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:32"
+    },
+    {
+      "name": "HTML原文一致:M03-018",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:34"
+    },
+    {
+      "name": "HTML原文一致:M03-022",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:36"
+    },
+    {
+      "name": "HTML原文一致:M03-024",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:38"
+    },
+    {
+      "name": "HTML原文一致:M03-027",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-15-meeting-03.md:40"
+    },
+    {
+      "name": "HTML原文一致:M04-001",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:6"
+    },
+    {
+      "name": "HTML原文一致:M04-002",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:8"
+    },
+    {
+      "name": "HTML原文一致:M04-003",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:10"
+    },
+    {
+      "name": "HTML原文一致:M04-004",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:12"
+    },
+    {
+      "name": "HTML原文一致:M04-005",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:14"
+    },
+    {
+      "name": "HTML原文一致:M04-006",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:16"
+    },
+    {
+      "name": "HTML原文一致:M04-007",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:18"
+    },
+    {
+      "name": "HTML原文一致:M04-008",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:20"
+    },
+    {
+      "name": "HTML原文一致:M04-009",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:22"
+    },
+    {
+      "name": "HTML原文一致:M04-010",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:24"
+    },
+    {
+      "name": "HTML原文一致:M04-011",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:26"
+    },
+    {
+      "name": "HTML原文一致:M04-012",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:28"
+    },
+    {
+      "name": "HTML原文一致:M04-013",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:30"
+    },
+    {
+      "name": "HTML原文一致:M04-015",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:32"
+    },
+    {
+      "name": "HTML原文一致:M04-018",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:34"
+    },
+    {
+      "name": "HTML原文一致:M04-022",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:36"
+    },
+    {
+      "name": "HTML原文一致:M04-024",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:38"
+    },
+    {
+      "name": "HTML原文一致:M04-027",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-22-meeting-04.md:40"
+    },
+    {
+      "name": "HTML原文一致:M05-001",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:6"
+    },
+    {
+      "name": "HTML原文一致:M05-002",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:8"
+    },
+    {
+      "name": "HTML原文一致:M05-003",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:10"
+    },
+    {
+      "name": "HTML原文一致:M05-004",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:12"
+    },
+    {
+      "name": "HTML原文一致:M05-005",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:14"
+    },
+    {
+      "name": "HTML原文一致:M05-006",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:16"
+    },
+    {
+      "name": "HTML原文一致:M05-007",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:18"
+    },
+    {
+      "name": "HTML原文一致:M05-008",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:20"
+    },
+    {
+      "name": "HTML原文一致:M05-009",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:22"
+    },
+    {
+      "name": "HTML原文一致:M05-020",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:24"
+    },
+    {
+      "name": "HTML原文一致:M05-021",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:26"
+    },
+    {
+      "name": "HTML原文一致:M05-022",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:28"
+    },
+    {
+      "name": "HTML原文一致:M05-023",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:30"
+    },
+    {
+      "name": "HTML原文一致:M05-024",
+      "passed": true,
+      "detail": "inputs/meetings/2026-09-29-meeting-05.md:32"
+    },
+    {
+      "name": "HTML原文一致:M06-001",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:6"
+    },
+    {
+      "name": "HTML原文一致:M06-002",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:8"
+    },
+    {
+      "name": "HTML原文一致:M06-003",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:10"
+    },
+    {
+      "name": "HTML原文一致:M06-004",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:12"
+    },
+    {
+      "name": "HTML原文一致:M06-005",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:14"
+    },
+    {
+      "name": "HTML原文一致:M06-006",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:16"
+    },
+    {
+      "name": "HTML原文一致:M06-007",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:18"
+    },
+    {
+      "name": "HTML原文一致:M06-008",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:20"
+    },
+    {
+      "name": "HTML原文一致:M06-009",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:22"
+    },
+    {
+      "name": "HTML原文一致:M06-020",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:24"
+    },
+    {
+      "name": "HTML原文一致:M06-021",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:26"
+    },
+    {
+      "name": "HTML原文一致:M06-022",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:28"
+    },
+    {
+      "name": "HTML原文一致:M06-023",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:30"
+    },
+    {
+      "name": "HTML原文一致:M06-024",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:32"
+    },
+    {
+      "name": "HTML原文一致:M06-025",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:34"
+    },
+    {
+      "name": "HTML原文一致:M06-026",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:36"
+    },
+    {
+      "name": "HTML原文一致:M06-027",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-03-meeting-06.md:38"
+    },
+    {
+      "name": "HTML原文一致:M07-001",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:6"
+    },
+    {
+      "name": "HTML原文一致:M07-002",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:8"
+    },
+    {
+      "name": "HTML原文一致:M07-003",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:10"
+    },
+    {
+      "name": "HTML原文一致:M07-004",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:12"
+    },
+    {
+      "name": "HTML原文一致:M07-005",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:14"
+    },
+    {
+      "name": "HTML原文一致:M07-006",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:16"
+    },
+    {
+      "name": "HTML原文一致:M07-007",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:18"
+    },
+    {
+      "name": "HTML原文一致:M07-008",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:20"
+    },
+    {
+      "name": "HTML原文一致:M07-009",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:22"
+    },
+    {
+      "name": "HTML原文一致:M07-020",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:24"
+    },
+    {
+      "name": "HTML原文一致:M07-021",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:26"
+    },
+    {
+      "name": "HTML原文一致:M07-022",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:28"
+    },
+    {
+      "name": "HTML原文一致:M07-023",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:30"
+    },
+    {
+      "name": "HTML原文一致:M07-024",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:32"
+    },
+    {
+      "name": "HTML原文一致:M07-025",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-08-meeting-07.md:34"
+    },
+    {
+      "name": "HTML原文一致:M08-001",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:6"
+    },
+    {
+      "name": "HTML原文一致:M08-002",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:8"
+    },
+    {
+      "name": "HTML原文一致:M08-003",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:10"
+    },
+    {
+      "name": "HTML原文一致:M08-004",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:12"
+    },
+    {
+      "name": "HTML原文一致:M08-005",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:14"
+    },
+    {
+      "name": "HTML原文一致:M08-006",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:16"
+    },
+    {
+      "name": "HTML原文一致:M08-007",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:18"
+    },
+    {
+      "name": "HTML原文一致:M08-008",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:20"
+    },
+    {
+      "name": "HTML原文一致:M08-009",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:22"
+    },
+    {
+      "name": "HTML原文一致:M08-020",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:24"
+    },
+    {
+      "name": "HTML原文一致:M08-021",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:26"
+    },
+    {
+      "name": "HTML原文一致:M08-022",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:28"
+    },
+    {
+      "name": "HTML原文一致:M08-023",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:30"
+    },
+    {
+      "name": "HTML原文一致:M08-024",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:32"
+    },
+    {
+      "name": "HTML原文一致:M08-025",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:34"
+    },
+    {
+      "name": "HTML原文一致:M08-026",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:36"
+    },
+    {
+      "name": "HTML原文一致:M08-027",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:38"
+    },
+    {
+      "name": "HTML原文一致:M08-028",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:40"
+    },
+    {
+      "name": "HTML原文一致:M08-029",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:42"
+    },
+    {
+      "name": "HTML原文一致:M08-030",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:44"
+    },
+    {
+      "name": "HTML原文一致:M08-031",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:46"
+    },
+    {
+      "name": "HTML原文一致:M08-032",
+      "passed": true,
+      "detail": "inputs/meetings/2026-10-12-meeting-08.md:49"
+    },
+    {
+      "name": "狭幅と印刷・動きを減らすCSS定義",
+      "passed": true,
+      "detail": "定義の存在確認。実表示は未検証。"
+    },
+    {
+      "name": "フォーカスと空結果状態を定義",
+      "passed": true,
+      "detail": "キーボード実操作は未検証。"
+    },
+    {
+      "name": "検索に外部通信APIを使わない",
+      "passed": true,
+      "detail": "同梱DOMを絞込むだけ。"
+    },
+    {
+      "name": "担当候補A09も検索可能",
+      "passed": true,
+      "detail": "正式担当の断定とは区別する表示。"
+    },
+    {
+      "name": "指定色のコントラスト:本文",
+      "passed": true,
+      "detail": {
+        "role": "本文",
+        "foreground": "#153e4b",
+        "background": "#f7f6f0",
+        "ratio": 10.64
+      }
+    },
+    {
+      "name": "指定色のコントラスト:補助文",
+      "passed": true,
+      "detail": {
+        "role": "補助文",
+        "foreground": "#4c626a",
+        "background": "#f7f6f0",
+        "ratio": 5.94
+      }
+    },
+    {
+      "name": "指定色のコントラスト:成果領域",
+      "passed": true,
+      "detail": {
+        "role": "成果領域",
+        "foreground": "#153e4b",
+        "background": "#e7ece7",
+        "ratio": 9.63
+      }
+    },
+    {
+      "name": "指定色のコントラスト:ヘッダー・主操作",
+      "passed": true,
+      "detail": {
+        "role": "ヘッダー・主操作",
+        "foreground": "#ffffff",
+        "background": "#153e4b",
+        "ratio": 11.52
+      }
+    },
+    {
+      "name": "指定色のコントラスト:選択・リンクhover",
+      "passed": true,
+      "detail": {
+        "role": "選択・リンクhover",
+        "foreground": "#b84624",
+        "background": "#f7f6f0",
+        "ratio": 4.92
+      }
+    },
+    {
+      "name": "指定色のコントラスト:確認待ち",
+      "passed": true,
+      "detail": {
+        "role": "確認待ち",
+        "foreground": "#773417",
+        "background": "#f7e8d6",
+        "ratio": 7.63
+      }
+    },
+    {
+      "name": "指定色のコントラスト:placeholder",
+      "passed": true,
+      "detail": {
+        "role": "placeholder",
+        "foreground": "#4c626a",
+        "background": "#ffffff",
+        "ratio": 6.44
+      }
+    },
+    {
+      "name": "指定色のコントラスト:主操作hover",
+      "passed": true,
+      "detail": {
+        "role": "主操作hover",
+        "foreground": "#ffffff",
+        "background": "#24515d",
+        "ratio": 8.71
+      }
+    }
+  ],
+  "contrast_method": "CSSに指定した不透明色のWCAG相対輝度式による計算。実描画・フォントの検査ではない。",
+  "contrast_pairs": [
+    {
+      "role": "本文",
+      "foreground": "#153e4b",
+      "background": "#f7f6f0",
+      "ratio": 10.64
+    },
+    {
+      "role": "補助文",
+      "foreground": "#4c626a",
+      "background": "#f7f6f0",
+      "ratio": 5.94
+    },
+    {
+      "role": "成果領域",
+      "foreground": "#153e4b",
+      "background": "#e7ece7",
+      "ratio": 9.63
+    },
+    {
+      "role": "ヘッダー・主操作",
+      "foreground": "#ffffff",
+      "background": "#153e4b",
+      "ratio": 11.52
+    },
+    {
+      "role": "選択・リンクhover",
+      "foreground": "#b84624",
+      "background": "#f7f6f0",
+      "ratio": 4.92
+    },
+    {
+      "role": "確認待ち",
+      "foreground": "#773417",
+      "background": "#f7e8d6",
+      "ratio": 7.63
+    },
+    {
+      "role": "placeholder",
+      "foreground": "#4c626a",
+      "background": "#ffffff",
+      "ratio": 6.44
+    },
+    {
+      "role": "主操作hover",
+      "foreground": "#ffffff",
+      "background": "#24515d",
+      "ratio": 8.71
+    }
+  ],
+  "detector": {
+    "tool": "Impeccable 4.8.0 detect",
+    "exit_code": 2,
+    "finding_count": 4,
+    "findings": [
+      {
+        "finding": {
+          "antipattern": "cramped-padding",
+          "name": "Cramped padding",
+          "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+          "severity": "warning",
+          "category": "quality",
+          "file": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/minutes/outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html",
+          "line": 0,
+          "snippet": "<div> \"table-wrap\": children flush against border-top on top (no inset)"
+        },
+        "assessment": "table-wrap内のcaptionに上下12px、セルに14pxのpaddingがある。検出器はwrapper自身のpaddingのみを指摘。実表示の余白はcoordinatorのブラウザレビュー待ち。",
+        "browser_verified": false
+      },
+      {
+        "finding": {
+          "antipattern": "cramped-padding",
+          "name": "Cramped padding",
+          "description": "Text is too close to the edge of its container. Two shapes: (1) an element with its own text where the space between the rendered text and the border box is too small for the font size, and (2) a wrapper whose children's text lands flush against a visible boundary (border, outline, or non-transparent background) with nothing to inset it. Add at least 8px (ideally 12–16px) of space inside bordered, outlined, or colored containers.",
+          "severity": "warning",
+          "category": "quality",
+          "file": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/minutes/outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html",
+          "line": 0,
+          "snippet": "<div> \"table-wrap\": children flush against border-top on top (no inset)"
+        },
+        "assessment": "table-wrap内のcaptionに上下12px、セルに14pxのpaddingがある。検出器はwrapper自身のpaddingのみを指摘。実表示の余白はcoordinatorのブラウザレビュー待ち。",
+        "browser_verified": false
+      },
+      {
+        "finding": {
+          "antipattern": "cream-palette",
+          "name": "Cream / beige palette",
+          "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+          "severity": "warning",
+          "category": "slop",
+          "file": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/minutes/outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html",
+          "line": 0,
+          "snippet": "cream/beige page background rgb(247, 246, 240)"
+        },
+        "assessment": "選択済みの背景色#f7f6f0を維持（利用者の確定方針を優先）。",
+        "browser_verified": false
+      },
+      {
+        "finding": {
+          "antipattern": "cream-palette",
+          "name": "Cream / beige palette",
+          "description": "A warm cream or beige page background has become the default \"tasteful\" AI surface, reached for by reflex. Choose a background that comes from a deliberate palette, not the safe warm off-white.",
+          "severity": "warning",
+          "category": "slop",
+          "file": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/minutes/outputs/minutes-20261105T065542Z-8b77cf48/evidence.html",
+          "line": 0,
+          "snippet": "cream/beige page background rgb(247, 246, 240)"
+        },
+        "assessment": "選択済みの背景色#f7f6f0を維持（利用者の確定方針を優先）。",
+        "browser_verified": false
+      }
+    ],
+    "claim": "機械検査4警告。無警告・表示合格とはしない。"
+  },
+  "javascript_syntax": {
+    "command": "node --check filter.js",
+    "exit_code": 0,
+    "command_record": "commands/20261105T070823346926Z-fea866.json"
+  },
+  "browser_review": {
+    "desktop": "未実施",
+    "narrow_screen": "未実施",
+    "keyboard": "未実施",
+    "search_interaction": "未実施",
+    "rendered_overflow": "未実施",
+    "screenshots": "未取得",
+    "reason": "workerのGUI/サーバー操作禁止。coordinatorが実表示と最終仕上げレビューを担当。"
+  },
+  "finish_review": "親へ引継ぎ・未実施",
+  "human_acceptance": false,
+  "normal_confirmed_count": 0,
+  "self_reference_links": {
+    "links": [
+      {
+        "from": "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html",
+        "href": "design-verification.json"
+      }
+    ],
+    "note": "このJSON自身へのリンク。書込み完了後にコマンドのassertで実在を検査。"
+  },
+  "artifact_sha256": {
+    "styles.css": "f0effa9b3489e3abd53134dd9cdc265a847543f16c4687c0971fe2638271e055",
+    "KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html": "9b54c89c9f793e7d89833d5c23fc835e974e9c04828f4a936fff54db688d85ea",
+    "filter.js": "9bc674d9207acc126206db4d4185fffb16b686cc0c349cf464b6b4bc905449aa",
+    "evidence.html": "063600b6a640c28b3dae8abe9ca85a2bcf337b297046978090acea3c9070ead0"
+  }
+}

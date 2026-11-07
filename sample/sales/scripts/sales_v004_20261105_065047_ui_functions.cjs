@@ -1,0 +1,27 @@
+'use strict';
+const fs = require('fs'), path = require('path'), assert = require('assert');
+const root = path.resolve(__dirname, '..'), run = '20261105T065047Z-0c7e1996';
+const output = path.join(root, 'outputs', run), base = path.join(output, 'business-v2');
+const ui = require(path.join(output, 'dashboard.js'));
+const load = name => JSON.parse(fs.readFileSync(path.join(base, name), 'utf8'));
+const sales = load('sales-rows.json'), returns = load('return-rows.json'), issues = load('confirmation-items.json');
+const rows = [...sales.map(r => ({ kind: '売上', ...r })), ...returns.map(r => ({ kind: '返品', ...r }))];
+const checks = [];
+function check(name, actual, expected) { assert.deepStrictEqual(actual, expected); checks.push({ name, passed: true }); }
+check('全期間・全種類を検索できる', ui.filterRows(rows, '', 'all', 'all').length, rows.length);
+check('初期表示は対象・比較月に限定', ui.filterRows(rows, '', 'current', 'all').length, rows.filter(r => ['対象月','比較月'].includes(r.period_role)).length);
+check('空欄数量のID検索で原行を保持', ui.filterRows(rows, ' T005603 ', '対象月', '売上').map(r => r.values.quantity), ['']);
+check('未照合返品を返品IDで検索', ui.filterRows(rows, 'R069', '対象月', '返品').map(r => r.values.original_transaction_id), ['T999990']);
+check('売上行は返品限定に混ざらない', ui.filterRows(rows, 'T005603', 'all', '返品').length, 0);
+check('期間外返品R072を検索できる', ui.filterRows(rows, 'R072', '照合用・期間外', '返品').map(r => r.values.quantity), ['99']);
+check('10月返品は9月表示に混ざらない', ui.filterRows(rows, 'R062', '対象月', '返品').length, 0);
+check('不一致検索で空状態になる', ui.filterRows(rows, 'この原資料には存在しないID', 'all', 'all').length, 0);
+const questions = issues.map(q => ({ periods: q.period_roles, stores: q.stores.length ? q.stores : q.category === 'monetary_policy' ? ['shared'] : ['unmapped'], text: q.title + ' ' + q.question }));
+check('対象比較月の質問21件', questions.filter(q => ui.matchesQuestion(q, '', 'current', 'all')).length, 21);
+check('照合用の質問5件', questions.filter(q => ui.matchesQuestion(q, '', '照合用・期間外', 'all')).length, 5);
+check('店舗未照合4件を表示', questions.filter(q => ui.matchesQuestion(q, '', 'current', 'unmapped')).length, 4);
+check('店別表示にも共通金額条件を含む', questions.filter(q => ui.matchesQuestion(q, '金額計算', 'current', 'S02')).length, 1);
+check('source行アンカーの生成', ui.sourceId('inputs/sales/2026-09-S03.csv:L2'), 'src-inputs-sales-2026-09-S03-csv-L2');
+const report = { scope: '既存Nodeで純粋な検索関数を実データに適用。DOM・実ブラウザの操作試験ではない。', passed: checks.length, failed: 0, checks, artificial_business_fixture_used: false, human_acceptance: false };
+fs.writeFileSync(path.join(root, 'records/runs', run, 'ui-function-check.json'), JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+console.log(JSON.stringify({ passed: report.passed, failed: report.failed }));

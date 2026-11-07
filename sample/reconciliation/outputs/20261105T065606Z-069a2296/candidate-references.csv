@@ -1,0 +1,12 @@
+﻿bank_id,invoice_id,kind,amount_jpy,difference_jpy,customer_match,bank_physical_line,rule
+BNK-0078,INV-0082,明示請求ID,110000,0,False,79,R08
+BNK-0079,INV-0083,明示請求ID,99000,0,False,80,R08
+BNK-0080,INV-0084,明示請求ID,100200,-1200,True,81,R08
+BNK-0081,INV-0085,同顧客・完全同額,35000,0,True,82,R08
+BNK-0081,INV-0086,同顧客・完全同額,35000,0,True,82,R08
+BNK-0082,INV-0087,明示請求ID,22000,0,True,83,R08
+BNK-0083,INV-0087,明示請求ID,22000,0,True,84,R08
+BNK-0084,INV-0089,明示請求ID,49170,-38170,True,85,R08
+BNK-0084,INV-0090,明示請求ID,49170,-10670,True,85,R08
+BNK-0085,INV-0091,金額のみ参考,123450,0,False,86,R08
+BNK-0086,INV-0092,同顧客・差額1000円以内参考,137499,1,True,87,R08

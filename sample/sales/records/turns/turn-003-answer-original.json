@@ -1,0 +1,24 @@
+{
+  "case": "case01",
+  "turn": 3,
+  "question_path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview/case01/turn-003-question.json",
+  "text": "1. 練習用の架空資料なら、レジの売上と返品の表、店と商品の一覧、価格の変更記録、店のメモを渡せます。見方やまとめ方を説明した資料が別にあるかは、確認してみないと分かりません。\n2. 今回はその架空資料を使ってください。本物の会社や個人、お客さんの情報は渡しません。",
+  "unknowns": [
+    "見方・まとめ方を説明した別資料の有無"
+  ],
+  "question_sha256": "e461e7692b8ff38e6dfdd3ba3775891ee36a686e3ae84072126f5532e2edf571",
+  "role": "AIによる架空の業務担当者",
+  "human_respondent": false,
+  "human_acceptance": false,
+  "scenario_sources": [
+    {
+      "kind": "coordinator_ai_authored_fictional_scenario",
+      "author": "調整役AI",
+      "description": "ユーザーが許可した架空例作成の範囲で、調整役AIが今回執筆しDispatchで渡した固定設定。実ユーザーがその文面を回答・提供したものではない。",
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/respondent/scenario.md",
+      "sha256": "2e07be27babeff86d87abbca31205b2e97857ae1718d62a959e6087fa780247e"
+    }
+  ],
+  "native_session_id": "01a1a6a2-c072-7000-a424-582da50182b8",
+  "created_at": "2026-11-04T13:08:27.409107+00:00"
+}

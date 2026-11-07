@@ -1,0 +1,479 @@
+{
+  "revision_id": "ui-revision-20261106",
+  "run_id": "20261105T065047Z-0c7e1996",
+  "created_at_utc": "2026-11-06T00:39:26.165040+00:00",
+  "revision_kind": "既存業務結果の限定表示修正版",
+  "reason": "Impeccable仕上げレビューの指摘により、platform sansのみだった成果見出しに主画面と同一の由来付きNoto Sans JPを適用。",
+  "original_report": {
+    "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261105-impeccable-v004/execution/sales/report.json",
+    "sha256": "6874d92173f2ae065b6df64e7f7a850750fbd6911d66cfd719a1a04bdbdb9978"
+  },
+  "original_delivery": {
+    "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261105-impeccable-v004/execution/sales/delivery-manifest.json",
+    "sha256": "30110f1d5cb865e2aec7b55364aa52227cee94dc5419610d5a474191967c6f2c"
+  },
+  "original_report_and_run_match_before": true,
+  "identity": {
+    "session_id": "01a1aa78-c378-7103-b550-179878577eec",
+    "session_source": "current CODEX_SESSION_ID environment; matches CODEX_THREAD_ID",
+    "thread_id": "01a1aa78-c378-7103-b550-179878577eec",
+    "task_id": "task_6ea26c0d2b26",
+    "dispatch_id": "ctx_213e5af98db1",
+    "task_dispatch_source": "current dispatched worker user message",
+    "terminal": "term_a4d97dc4-ebf1-4023-bcc8-f84cb2cfd8c0",
+    "model": "gpt-6-astra",
+    "effort": "xhigh",
+    "model_effort_source": {
+      "command": [
+        "orca",
+        "terminal",
+        "show",
+        "--terminal",
+        "term_a4d97dc4-ebf1-4023-bcc8-f84cb2cfd8c0",
+        "--json"
+      ],
+      "exit_code": 0,
+      "observed_native_tui_line": "GPT-6-Astra xhigh · ~/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales · Inspect Orca task instructions",
+      "terminal_metadata_only": true,
+      "observed_native_tui_line_after": "GPT-6-Astra xhigh · ~/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales · Inspect Orca task instructions"
+    },
+    "native_logs_read": false,
+    "settings_changed": false
+  },
+  "business_rerun": false,
+  "business_values_recalculated": false,
+  "human_acceptance": false,
+  "normal_confirmed_count": 0,
+  "changes": [
+    {
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/index.html",
+      "before_sha256": "e9b2b12a304717bb388e9732ebb02f726b67504ac278e535777e8bb565c29186",
+      "after_sha256": "d2e5cef4e5cd26f9b7d6068f089f4efc69ae203ee12e59c48ba764874e91efa8",
+      "backup": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/records/runs/20261105T065047Z-0c7e1996/ui-before-20261106/outputs/20261105T065047Z-0c7e1996/index.html",
+      "role": "display asset"
+    },
+    {
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/sources.html",
+      "before_sha256": "5aa33c3021af2bb14ee05c0d26e18f209df5d7127013f7d577d4eb4bd6ad1fd8",
+      "after_sha256": "c44f27c556da5b00788b6488dcd165bafdc9afaa3ea2f7a62fe7afd2ebe2665f",
+      "backup": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/records/runs/20261105T065047Z-0c7e1996/ui-before-20261106/outputs/20261105T065047Z-0c7e1996/sources.html",
+      "role": "display asset"
+    },
+    {
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/styles.css",
+      "before_sha256": "44b3ac3deaffe8709993f1635ba4e20c1282e8360cb2076140105f9a03aa97a5",
+      "after_sha256": "b5c95343c3d68ee043a50b334ce03f0d5b420daf7b1a0ad55985b687b37579bc",
+      "backup": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/records/runs/20261105T065047Z-0c7e1996/ui-before-20261106/outputs/20261105T065047Z-0c7e1996/styles.css",
+      "role": "display asset"
+    },
+    {
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/scripts/sales_v004_20261105_065047_html.py",
+      "before_sha256": "ed7265e42f958129e5b82fb7d9ad03002a55b9cd4800f083259457444eaad564",
+      "after_sha256": "92a66c36de573d1b2be71389eec41b92fb506d74e07b001b3cbcbfac272fe464",
+      "backup": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/records/runs/20261105T065047Z-0c7e1996/ui-before-20261106/scripts/sales_v004_20261105_065047_html.py",
+      "role": "render script"
+    },
+    {
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/NotoSansJP-OFL.txt",
+      "before_sha256": null,
+      "after_sha256": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "role": "font license/provenance"
+    },
+    {
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/NotoSansJP-README.md",
+      "before_sha256": null,
+      "after_sha256": "4edb68e9f9873e4e2196094c32c2ed4b31092ccc5aef04f41c7443e0f116fdb2",
+      "role": "font license/provenance"
+    }
+  ],
+  "protected_before": {
+    "business_files": {
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/summary.json": "c3d0a72a5817a3f95a9365bf9732f9bb4ebb1a5e68e4164c8b627268cdfb59d9",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/sales-rows.json": "bf8bedfd0b85a046dff1f405894898a56d079feb005a369f7880eb52dae9e97d",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/raw-rows.json": "358697157e0c774a6670576611b7c55737725921f86ba3595a25ee48282e448c",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/store-coverage.csv": "069ef37b24415325bbc2dd66a64e1bf15066f95bcd7d992348e0ede9db5661e0",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/sales-original-rows.csv": "85abfc25ffbcae59041a4b781d29cc4a3f111aff050074e543c13f8a5bf403db",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/file-inventory.json": "270dbcbe8e92bcfdb5ab8c235ef96ff813c5ef6a930ff41df2a260f885d54f7d",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/confirmation-items.json": "7cf94308b467327aca98a97493293f72ee02a0ea4727b6cdabaf2e9b2d38c98e",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/store-coverage.json": "93ba2cffaba56c050197203d61314ced0ff37db31d4f8880e4f5175543feffe0",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/source-notes.json": "4be41598dbfcfc2e0727355d1d731c8f0eb876fe40083e938b248aaf72746fdd",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/returns-original-rows.csv": "f50a59ae27a2b09b16c81dcdd8660741dd0dcdf17d141d23166748ca852ab5dc",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/rows-to-confirm.csv": "7b833584e5791c524d125cad306f53c9bb1aa241dbb3361b950c7a5221706d3a",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/rows-to-confirm.json": "b760523f05be86e6ffea906e9a23a96eb43b4fa3b51a21c59330a24901d8539d",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/return-rows.json": "ebc1777de1e8f72e84f179826d6d6e8f31f4b419795fc2468b2c4beaf4680e23",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/confirmation-items.csv": "9f382e0fd08118e64de488f56c035dc0186c5c8b26ab13c228b6550bf1f24fda",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/summary.json": "75a5c1b456cb12d2ff3a2213936819a086dec5ebe5d74e4c98cf816d7a0cfaa4",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/sales-rows.json": "0577adc89c14572f83226f4c144538370dbcc16398079e56cb28c0924f9372ff",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/raw-rows.json": "08233a5b7e26c02c47b2cfe625368b383de52baaa2cd67c3ed6c53e56ff4d39c",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/store-coverage.csv": "069ef37b24415325bbc2dd66a64e1bf15066f95bcd7d992348e0ede9db5661e0",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/sales-original-rows.csv": "9352fccb40af13cd33500cf80be0c7f018d9ae79a3707acd680e2e8aabfddfd1",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/file-inventory.json": "270dbcbe8e92bcfdb5ab8c235ef96ff813c5ef6a930ff41df2a260f885d54f7d",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/confirmation-items.json": "54351bf294a7c9353bde42f60ab1bb19c1116ff2e86eed1294b163ef4eb1f960",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/store-coverage.json": "93ba2cffaba56c050197203d61314ced0ff37db31d4f8880e4f5175543feffe0",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/source-notes.json": "4be41598dbfcfc2e0727355d1d731c8f0eb876fe40083e938b248aaf72746fdd",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/returns-original-rows.csv": "70ed0149feb79b5b4be9383ba89907457b0c5fcdfed5c3770532583c4c369c40",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/rows-to-confirm.csv": "98b768f0c1632c471e2d8ed821094d8520c20bd831cfe0d8f59b0bcb16c7e07c",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/rows-to-confirm.json": "b124a67975afe8242230c5818df0ca198d15bd56ecb5488503649bf70207b510",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/return-rows.json": "ab7bd59fb8cc98511aea7df054a0cc8746b70a0700d2e56eec6314fb0921687e",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/confirmation-items.csv": "f54b366bcc9450cf200ce9513fed721b4258020043de498a0f6b418cc943a4c7"
+    },
+    "inputs": {
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/README.md": "013ebc1cb37518a002756d76e5a30db5692bc5f9413fd69ed51d6d10bdb3d92d",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/manifest.json": "4d65398864fb36542ed014dc72e44a942c2fb5087c13938e755eb75f1be41362",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/master/price_history.csv": "694b47eb902183ba5076351880da8922b22a68fddd2b1222ee90ca149917712e",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/master/product_aliases.csv": "3c93d8cc33609f5be366c2a8f1794d84f840ed3b460c24650ff8723d3e413d20",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/master/products.csv": "c1076b6ecb98a607853cd9ab756df97945e81d47ed5c61b23deef6808d1eed4c",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/master/store_aliases.csv": "091fdb7ce26cfaff40188b3065f43eaf565b9c3b7ab8e6404738aa9a0b4dd9d2",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/master/stores.csv": "ff8ca3e8f909a95e05dadc0e3755a963e9c4e9d3b13ad925ab27553c925ec918",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/notes/2026-09-store-notes.md": "7adabaefc22cbbf500970596a733d2851ff71873e60f4a105bfae0c10717cbe3",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/returns/returns.csv": "0f392a87554dd6365ee681b17d1297f167f1b9c037a25157400f2081c2028c44",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-07-S01.csv": "93df17aac77d6482738672d6ba6ed7be639d04c76155240848165cde268b2ee0",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-07-S02.csv": "2af0f9656c45074bf445c0cc1bc21761a2fa8cf46bab60bf97a728caa2f49e77",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-07-S03.csv": "4b65e7624b95535d5964ba4298e53f041d180dcea6a8ba97e9a31906ea46be22",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-07-S04.csv": "9ab86f2c9387e86c5aa5c742c75689e02a9115bc9d31969553e9ad9c7c7c5413",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-08-S01.csv": "8c9b5b7c9b80232885ae376933582a95f0235dfb98278a41334ca763377318ea",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-08-S02.csv": "9a872ca390e4bf861f292e7a0a807db2a50a1c11a62ba53a29257a20a3ed4ad5",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-08-S03.csv": "813aaa2152fb9d647643eb2f63646029cd27d405e43c4684345c657a6deb72e1",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-08-S04.csv": "78920fb48a48acd8e59a98fd202b0404dbfac30b7fc4a6bfbc934f4dfd6f4e34",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-09-S01.csv": "e8611926e700c21b3f8b1f84829e539742fcd4ae88529fad8b2d979d52399fed",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-09-S02.csv": "ce7c837eca5908a688bc8c10d26921ed45d1a2036e41dd5a9ca3d26622d8cb8a",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-09-S03.csv": "2308d030f27b557f5d41d9e93c222fe7a43d869fa29e608746f64e30c7ac086a",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-09-S04.csv": "f79e7836855e05281e63b154431988657833f60503dd99e69fd2e3347ff56265"
+    },
+    "definitions": {
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/AGENTS.md": "f0351c712f8510dfea2f4dd3eb0633d422fa0d1f83055da2bb00b00b5ab13c77",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/.claude/skills/work-001/SKILL.md": "c5914e32e90b9719f55fad86ebc9ac33e2ddb778a764fc7fe7733e05670d73d8",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/.claude/skills/work-001/references/input-observation.md": "84371764b899734cf4b411a74cf6c11a4424165ea7635c5a41c3c3c1454ad3de",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/.claude/skills/work-001/references/output-design.md": "194c33b4848cbe44a69e9aeaa0fa2151867bd33d34cf21f2f2b9a72b8d39f9f6",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/records/definition.md": "94366ef552a38eb0112a6ca35fc172b1fb7a7ee2bd48b6adc8759c3da3cd5804"
+    },
+    "generation_stage": {
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/records/regeneration-v004.json": "83babffbbc6ee8e00d06e77a1b883c687ca290db90e620ae52dcdfb0d7bd9faf"
+    },
+    "original_reports": {
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261105-impeccable-v004/execution/sales/report.json": "6874d92173f2ae065b6df64e7f7a850750fbd6911d66cfd719a1a04bdbdb9978",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261105-impeccable-v004/execution/sales/delivery-manifest.json": "30110f1d5cb865e2aec7b55364aa52227cee94dc5419610d5a474191967c6f2c"
+    },
+    "dashboard_js": {
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/dashboard.js": "fb3b92deb534d4c47080ebce22bac6d79f72ae909496e21523f3e989a54be6a2"
+    }
+  },
+  "protected_after": {
+    "business_files": {
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/summary.json": "c3d0a72a5817a3f95a9365bf9732f9bb4ebb1a5e68e4164c8b627268cdfb59d9",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/sales-rows.json": "bf8bedfd0b85a046dff1f405894898a56d079feb005a369f7880eb52dae9e97d",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/raw-rows.json": "358697157e0c774a6670576611b7c55737725921f86ba3595a25ee48282e448c",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/store-coverage.csv": "069ef37b24415325bbc2dd66a64e1bf15066f95bcd7d992348e0ede9db5661e0",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/sales-original-rows.csv": "85abfc25ffbcae59041a4b781d29cc4a3f111aff050074e543c13f8a5bf403db",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/file-inventory.json": "270dbcbe8e92bcfdb5ab8c235ef96ff813c5ef6a930ff41df2a260f885d54f7d",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/confirmation-items.json": "7cf94308b467327aca98a97493293f72ee02a0ea4727b6cdabaf2e9b2d38c98e",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/store-coverage.json": "93ba2cffaba56c050197203d61314ced0ff37db31d4f8880e4f5175543feffe0",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/source-notes.json": "4be41598dbfcfc2e0727355d1d731c8f0eb876fe40083e938b248aaf72746fdd",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/returns-original-rows.csv": "f50a59ae27a2b09b16c81dcdd8660741dd0dcdf17d141d23166748ca852ab5dc",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/rows-to-confirm.csv": "7b833584e5791c524d125cad306f53c9bb1aa241dbb3361b950c7a5221706d3a",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/rows-to-confirm.json": "b760523f05be86e6ffea906e9a23a96eb43b4fa3b51a21c59330a24901d8539d",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/return-rows.json": "ebc1777de1e8f72e84f179826d6d6e8f31f4b419795fc2468b2c4beaf4680e23",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/confirmation-items.csv": "9f382e0fd08118e64de488f56c035dc0186c5c8b26ab13c228b6550bf1f24fda",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/summary.json": "75a5c1b456cb12d2ff3a2213936819a086dec5ebe5d74e4c98cf816d7a0cfaa4",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/sales-rows.json": "0577adc89c14572f83226f4c144538370dbcc16398079e56cb28c0924f9372ff",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/raw-rows.json": "08233a5b7e26c02c47b2cfe625368b383de52baaa2cd67c3ed6c53e56ff4d39c",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/store-coverage.csv": "069ef37b24415325bbc2dd66a64e1bf15066f95bcd7d992348e0ede9db5661e0",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/sales-original-rows.csv": "9352fccb40af13cd33500cf80be0c7f018d9ae79a3707acd680e2e8aabfddfd1",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/file-inventory.json": "270dbcbe8e92bcfdb5ab8c235ef96ff813c5ef6a930ff41df2a260f885d54f7d",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/confirmation-items.json": "54351bf294a7c9353bde42f60ab1bb19c1116ff2e86eed1294b163ef4eb1f960",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/store-coverage.json": "93ba2cffaba56c050197203d61314ced0ff37db31d4f8880e4f5175543feffe0",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/source-notes.json": "4be41598dbfcfc2e0727355d1d731c8f0eb876fe40083e938b248aaf72746fdd",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/returns-original-rows.csv": "70ed0149feb79b5b4be9383ba89907457b0c5fcdfed5c3770532583c4c369c40",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/rows-to-confirm.csv": "98b768f0c1632c471e2d8ed821094d8520c20bd831cfe0d8f59b0bcb16c7e07c",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/rows-to-confirm.json": "b124a67975afe8242230c5818df0ca198d15bd56ecb5488503649bf70207b510",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/return-rows.json": "ab7bd59fb8cc98511aea7df054a0cc8746b70a0700d2e56eec6314fb0921687e",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/business-v2/confirmation-items.csv": "f54b366bcc9450cf200ce9513fed721b4258020043de498a0f6b418cc943a4c7"
+    },
+    "inputs": {
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/README.md": "013ebc1cb37518a002756d76e5a30db5692bc5f9413fd69ed51d6d10bdb3d92d",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/manifest.json": "4d65398864fb36542ed014dc72e44a942c2fb5087c13938e755eb75f1be41362",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/master/price_history.csv": "694b47eb902183ba5076351880da8922b22a68fddd2b1222ee90ca149917712e",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/master/product_aliases.csv": "3c93d8cc33609f5be366c2a8f1794d84f840ed3b460c24650ff8723d3e413d20",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/master/products.csv": "c1076b6ecb98a607853cd9ab756df97945e81d47ed5c61b23deef6808d1eed4c",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/master/store_aliases.csv": "091fdb7ce26cfaff40188b3065f43eaf565b9c3b7ab8e6404738aa9a0b4dd9d2",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/master/stores.csv": "ff8ca3e8f909a95e05dadc0e3755a963e9c4e9d3b13ad925ab27553c925ec918",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/notes/2026-09-store-notes.md": "7adabaefc22cbbf500970596a733d2851ff71873e60f4a105bfae0c10717cbe3",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/returns/returns.csv": "0f392a87554dd6365ee681b17d1297f167f1b9c037a25157400f2081c2028c44",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-07-S01.csv": "93df17aac77d6482738672d6ba6ed7be639d04c76155240848165cde268b2ee0",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-07-S02.csv": "2af0f9656c45074bf445c0cc1bc21761a2fa8cf46bab60bf97a728caa2f49e77",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-07-S03.csv": "4b65e7624b95535d5964ba4298e53f041d180dcea6a8ba97e9a31906ea46be22",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-07-S04.csv": "9ab86f2c9387e86c5aa5c742c75689e02a9115bc9d31969553e9ad9c7c7c5413",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-08-S01.csv": "8c9b5b7c9b80232885ae376933582a95f0235dfb98278a41334ca763377318ea",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-08-S02.csv": "9a872ca390e4bf861f292e7a0a807db2a50a1c11a62ba53a29257a20a3ed4ad5",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-08-S03.csv": "813aaa2152fb9d647643eb2f63646029cd27d405e43c4684345c657a6deb72e1",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-08-S04.csv": "78920fb48a48acd8e59a98fd202b0404dbfac30b7fc4a6bfbc934f4dfd6f4e34",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-09-S01.csv": "e8611926e700c21b3f8b1f84829e539742fcd4ae88529fad8b2d979d52399fed",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-09-S02.csv": "ce7c837eca5908a688bc8c10d26921ed45d1a2036e41dd5a9ca3d26622d8cb8a",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-09-S03.csv": "2308d030f27b557f5d41d9e93c222fe7a43d869fa29e608746f64e30c7ac086a",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/inputs/sales/2026-09-S04.csv": "f79e7836855e05281e63b154431988657833f60503dd99e69fd2e3347ff56265"
+    },
+    "definitions": {
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/AGENTS.md": "f0351c712f8510dfea2f4dd3eb0633d422fa0d1f83055da2bb00b00b5ab13c77",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/.claude/skills/work-001/SKILL.md": "c5914e32e90b9719f55fad86ebc9ac33e2ddb778a764fc7fe7733e05670d73d8",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/.claude/skills/work-001/references/input-observation.md": "84371764b899734cf4b411a74cf6c11a4424165ea7635c5a41c3c3c1454ad3de",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/.claude/skills/work-001/references/output-design.md": "194c33b4848cbe44a69e9aeaa0fa2151867bd33d34cf21f2f2b9a72b8d39f9f6",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/records/definition.md": "94366ef552a38eb0112a6ca35fc172b1fb7a7ee2bd48b6adc8759c3da3cd5804"
+    },
+    "generation_stage": {
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/records/regeneration-v004.json": "83babffbbc6ee8e00d06e77a1b883c687ca290db90e620ae52dcdfb0d7bd9faf"
+    },
+    "original_reports": {
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261105-impeccable-v004/execution/sales/report.json": "6874d92173f2ae065b6df64e7f7a850750fbd6911d66cfd719a1a04bdbdb9978",
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261105-impeccable-v004/execution/sales/delivery-manifest.json": "30110f1d5cb865e2aec7b55364aa52227cee94dc5419610d5a474191967c6f2c"
+    },
+    "dashboard_js": {
+      "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/dashboard.js": "fb3b92deb534d4c47080ebce22bac6d79f72ae909496e21523f3e989a54be6a2"
+    }
+  },
+  "font": {
+    "family": "Noto Sans JP",
+    "local_canonical_path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/previews/beginner-impeccable-v004/dashboard/assets/NotoSansJP.ttf",
+    "sha256": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f",
+    "bytes": 9589900,
+    "provenance": "Google Fonts正本。2026-11-05取得済みの未改変フォントを今回ローカル読取り。",
+    "original_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf",
+    "license": "SIL Open Font License 1.1",
+    "license_path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/NotoSansJP-OFL.txt",
+    "provenance_path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/NotoSansJP-README.md",
+    "delivery": "styles.css内のdata:font/ttf;base64",
+    "external_fetch_performed": false,
+    "body_font_or_sizes_changed": false
+  },
+  "render": {
+    "script": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/scripts/sales_v004_20261105_065047_html.py",
+    "command": [
+      "python3",
+      "-B",
+      "scripts/sales_v004_20261105_065047_html.py",
+      "--ui-revision-20261106"
+    ],
+    "exit_code": 0,
+    "html_css_regenerated": true,
+    "business_processor_executed": false,
+    "only_saved_results_used": true
+  },
+  "commands": [
+    {
+      "command": [
+        "orca",
+        "terminal",
+        "show",
+        "--terminal",
+        "term_a4d97dc4-ebf1-4023-bcc8-f84cb2cfd8c0",
+        "--json"
+      ],
+      "exit_code": 0,
+      "result": "Own terminal metadata confirms GPT-6-Astra xhigh; no native logs read."
+    },
+    {
+      "at": "2026-11-06T00:37:56.155787+00:00",
+      "command": [
+        "python3",
+        "-B",
+        "scripts/sales_v004_20261105_065047_html.py",
+        "--ui-revision-20261106"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"html_created\": [\"index.html\", \"sources.html\"], \"raw_browser_rows\": 5842, \"issues_rendered\": 26, \"current_period_issues\": 21, \"source_files\": 21}\n",
+      "stderr": "",
+      "business_rerun": false
+    },
+    {
+      "at": "2026-11-06T00:37:56.619316+00:00",
+      "command": [
+        "python3",
+        "-B",
+        "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/records/runs/20261105T065047Z-0c7e1996/ui-revision-20261106/ui_selfcheck.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"passed\": 12, \"failed\": 0, \"data_font_sha256_verified\": true}\n",
+      "stderr": ""
+    },
+    {
+      "at": "2026-11-06T00:37:56.875770+00:00",
+      "command": [
+        "node",
+        "--check",
+        "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/outputs/20261105T065047Z-0c7e1996/dashboard.js"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "at": "2026-11-06T00:37:56.961159+00:00",
+      "command": [
+        "node",
+        "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/records/runs/20261105T065047Z-0c7e1996/ui-revision-20261106/ui_functions.cjs"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"passed\":13,\"failed\":0}\n",
+      "stderr": ""
+    },
+    {
+      "at": "2026-11-06T00:39:26.157591+00:00",
+      "command": [
+        "orca",
+        "terminal",
+        "show",
+        "--terminal",
+        "term_a4d97dc4-ebf1-4023-bcc8-f84cb2cfd8c0",
+        "--json"
+      ],
+      "exit_code": 0,
+      "result": "Own terminal still displays GPT-6-Astra xhigh; no settings touched."
+    }
+  ],
+  "verification": {
+    "existing_static_checks": {
+      "passed": 12,
+      "failed": 0,
+      "record": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/records/runs/20261105T065047Z-0c7e1996/ui-revision-20261106/ui-selfcheck.json"
+    },
+    "existing_function_checks": {
+      "passed": 13,
+      "failed": 0,
+      "record": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/records/runs/20261105T065047Z-0c7e1996/ui-revision-20261106/ui-function-check.json"
+    },
+    "js_syntax_exit_code": 0,
+    "revision_scope_checks": [
+      {
+        "name": "business_files byte不変",
+        "passed": true,
+        "detail": 28
+      },
+      {
+        "name": "inputs byte不変",
+        "passed": true,
+        "detail": 21
+      },
+      {
+        "name": "definitions byte不変",
+        "passed": true,
+        "detail": 6
+      },
+      {
+        "name": "generation_stage byte不変",
+        "passed": true,
+        "detail": 1
+      },
+      {
+        "name": "original_reports byte不変",
+        "passed": true,
+        "detail": 2
+      },
+      {
+        "name": "dashboard_js byte不変",
+        "passed": true,
+        "detail": 1
+      },
+      {
+        "name": "index.htmlの差分が書体の利用許諾・由来のみ",
+        "passed": true,
+        "detail": {
+          "credit_count": 1
+        }
+      },
+      {
+        "name": "sources.htmlの差分が書体の利用許諾・由来のみ",
+        "passed": true,
+        "detail": {
+          "credit_count": 1
+        }
+      },
+      {
+        "name": "従来CSS本文とサイズ・色を保持",
+        "passed": true,
+        "detail": {
+          "before_bytes": 11060,
+          "after_bytes": 12797980
+        }
+      },
+      {
+        "name": "data URLフォントが指定hashと一致",
+        "passed": true,
+        "detail": "c2f3b4d463500a2ddcd3849cded1fceeb9fd6d1c32e6cbecd568453ba50fc68f"
+      },
+      {
+        "name": "見出し書体だけの追加",
+        "passed": true,
+        "detail": true
+      },
+      {
+        "name": "CSP font-src data:を維持できるローカルCSS",
+        "passed": true,
+        "detail": {
+          "source": "data:font/ttf",
+          "external_request_added": false
+        }
+      },
+      {
+        "name": "OFLは正本とbyte同一",
+        "passed": true,
+        "detail": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9"
+      },
+      {
+        "name": "フォント由来は正本とbyte同一",
+        "passed": true,
+        "detail": "4edb68e9f9873e4e2196094c32c2ed4b31092ccc5aef04f41c7443e0f116fdb2"
+      },
+      {
+        "name": "4ファイルの退避が修正前とbyte同一",
+        "passed": true,
+        "detail": 4
+      },
+      {
+        "name": "関連する既存テスト成功",
+        "passed": true,
+        "detail": {
+          "static": 12,
+          "functions": 13
+        }
+      }
+    ],
+    "revision_scope_checks_passed": 16,
+    "revision_scope_checks_failed": 0,
+    "business_selfcheck_rerun": false,
+    "browser_screenshots_or_loaded_font_check": "未実施。親がまとめて実施。",
+    "native_logs_read": false,
+    "cache_or_profiles_read": false,
+    "original_A_reports_modified": false
+  },
+  "test_adaptations": {
+    "original_tests": [
+      {
+        "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/scripts/sales_v004_20261105_065047_ui_selfcheck.py",
+        "sha256": "30326fe49bcef8429cc9f15f3cf1320d9ced490961476fe9c77d405a2668fa21"
+      },
+      {
+        "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/scripts/sales_v004_20261105_065047_ui_functions.cjs",
+        "sha256": "dc03b35ac74702a2a297f9815c2bc8188d173224fd24c75677bdea5c20220914"
+      }
+    ],
+    "changes": [
+      "検査結果の保存先を今回revisionに限定",
+      "コピー位置に合わせてworkspaceパスを固定",
+      "ネットワーク禁止検査から、指定hashを検証したdata:font/ttfだけを除外",
+      "過去のdetector警告を今回再検査として報告しない"
+    ],
+    "test_assertions_preserved": true,
+    "business_rerun": false
+  },
+  "limits": [
+    "CSSは未改変TTF全体のdata URLを含むため約12.8 MB。指定の配信条件を維持するためのサイズ。",
+    "実画面の再撮影、文字の折返しと最終書体読込み確認は親担当。",
+    "既存業務の実行・検収状態を昇格しない。元reportのtask/sessionは保持。"
+  ],
+  "finalization_command": [
+    "python3",
+    "-B",
+    "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/records/runs/20261105T065047Z-0c7e1996/ui-revision-20261106/finalize_revision.py"
+  ]
+}

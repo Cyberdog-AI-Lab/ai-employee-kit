@@ -1,0 +1,87 @@
+{
+  "case": "minutes",
+  "version": "v003-case02-v011",
+  "at": "2026-11-04T14:31:53.031696+00:00",
+  "scope": "New generation correspondence; no rerun of earlier 33-turn/native or 592+31 checks.",
+  "checks": [
+    {
+      "name": "announced_definition_freeze",
+      "passed": true,
+      "evidence": "51bd25a21af631fd48199367e4113a2aa9fcc13eef229dca662bbfc5376e80f6"
+    },
+    {
+      "name": "definitions_match_frozen_bytes",
+      "passed": true,
+      "evidence": {
+        "AGENTS.md": "b5e6e19336e97d4fa4ba28607aee7eb77b5f2655294f32f826d3aaef555e2196",
+        "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+        ".claude/skills/work-001/SKILL.md": "5e200b9bdbba39ba6c67f98156b57d8eb12a27855266b869bbdc46846f693516",
+        ".claude/skills/work-001/references/input-observation.md": "95f63a99820e33de70897bc8acb0f7d7558d65a90f70bbe7c161d06f9a67dc5a"
+      }
+    },
+    {
+      "name": "canonical_case02_v011_and_bundled_originals",
+      "passed": true,
+      "evidence": {
+        "answers.json": "0ae83ff4f4761aa5b46781e52ae4cbec80273bbe657809c70e7d59c51f256928",
+        "handoff.json": "e941634dd07cea181992ce53ee5b24f33cde82afc0f4da0318b4ac2c85a37f7c",
+        "dialogue.json": "6bbe4141804a952aa692acd931c2a15c53e7344eeb35114e11c6cb7596637a5a",
+        "interview.md": "b32a03485b0ccceb1d2c361533e2f86694d2915273ab3d6a8f85e4052242d67e",
+        "source-provenance.json": "8f6e3e9e82874184e1997e3eb7c235f8fce0962ec6a489e939a3d71a95e23efe",
+        "metadata-changes.json": "d6c5083a2cb63a8de879f501c201de1d61787c77a9b3f8ff902c746840fdb8cc",
+        "frozen-hashes.json": "7497a22798b88372af15703814b124f0821ee8172953243d8ed5bc2b80e47a48"
+      }
+    },
+    {
+      "name": "new_generation_output_mapping_preserves_state_and_provenance",
+      "passed": true,
+      "evidence": {
+        "rows": 42,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "parameter_child_value_state_and_provenance_preserved",
+      "passed": true,
+      "evidence": {
+        "children": 21,
+        "mismatches": []
+      }
+    },
+    {
+      "name": "effective_business_summaries_preserved_in_definition",
+      "passed": true,
+      "evidence": {
+        "unmatched": []
+      }
+    },
+    {
+      "name": "mock_source_only_and_unanswered_not_ordinary_confirmation",
+      "passed": true,
+      "evidence": {
+        "normal_confirmed_count": 0,
+        "human_acceptance": false,
+        "source_only_files": 10,
+        "pending": {
+          "EMP-001": "AI label only; no human naming preference invented",
+          "EMP-012": "technical local implementation chosen within task scope; actual run permission/recognition remains a start check",
+          "SKL-011": "no extra rule inferred; dependent judgments stop for organizer/project lead clarification",
+          "EMP-013": "optional omitted, unanswered retained",
+          "SKL-012": "optional omitted, unanswered retained"
+        }
+      }
+    },
+    {
+      "name": "input_contract_hashes_and_source_only",
+      "passed": true,
+      "evidence": {
+        "files": 10
+      }
+    }
+  ],
+  "all_passed": true,
+  "human_acceptance": false,
+  "prior_checks_included": 0,
+  "command": "python3 /Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/verification/minutes/check_generation.py",
+  "code_sha256": "a9232cf7b4dc523cf24f0fe0f3d11e131b5e6c620706a7316cf4d39bc61e1242"
+}

@@ -1,0 +1,25 @@
+{
+  "run_id": "20261105T065047Z-0c7e1996",
+  "scope": "current deliverable only; superseded initial files at run root excluded",
+  "sha256": {
+    "outputs/20261105T065047Z-0c7e1996/index.html": "e9b2b12a304717bb388e9732ebb02f726b67504ac278e535777e8bb565c29186",
+    "outputs/20261105T065047Z-0c7e1996/sources.html": "5aa33c3021af2bb14ee05c0d26e18f209df5d7127013f7d577d4eb4bd6ad1fd8",
+    "outputs/20261105T065047Z-0c7e1996/styles.css": "44b3ac3deaffe8709993f1635ba4e20c1282e8360cb2076140105f9a03aa97a5",
+    "outputs/20261105T065047Z-0c7e1996/dashboard.js": "fb3b92deb534d4c47080ebce22bac6d79f72ae909496e21523f3e989a54be6a2",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/confirmation-items.csv": "f54b366bcc9450cf200ce9513fed721b4258020043de498a0f6b418cc943a4c7",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/confirmation-items.json": "54351bf294a7c9353bde42f60ab1bb19c1116ff2e86eed1294b163ef4eb1f960",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/file-inventory.json": "270dbcbe8e92bcfdb5ab8c235ef96ff813c5ef6a930ff41df2a260f885d54f7d",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/raw-rows.json": "08233a5b7e26c02c47b2cfe625368b383de52baaa2cd67c3ed6c53e56ff4d39c",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/return-rows.json": "ab7bd59fb8cc98511aea7df054a0cc8746b70a0700d2e56eec6314fb0921687e",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/returns-original-rows.csv": "70ed0149feb79b5b4be9383ba89907457b0c5fcdfed5c3770532583c4c369c40",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/review.md": "083d1e8c03edd4189f1d4498b7cde1edc778edb2e3f60f942749d742c5303b1d",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/rows-to-confirm.csv": "98b768f0c1632c471e2d8ed821094d8520c20bd831cfe0d8f59b0bcb16c7e07c",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/rows-to-confirm.json": "b124a67975afe8242230c5818df0ca198d15bd56ecb5488503649bf70207b510",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/sales-original-rows.csv": "9352fccb40af13cd33500cf80be0c7f018d9ae79a3707acd680e2e8aabfddfd1",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/sales-rows.json": "0577adc89c14572f83226f4c144538370dbcc16398079e56cb28c0924f9372ff",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/source-notes.json": "4be41598dbfcfc2e0727355d1d731c8f0eb876fe40083e938b248aaf72746fdd",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/store-coverage.csv": "069ef37b24415325bbc2dd66a64e1bf15066f95bcd7d992348e0ede9db5661e0",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/store-coverage.json": "93ba2cffaba56c050197203d61314ced0ff37db31d4f8880e4f5175543feffe0",
+    "outputs/20261105T065047Z-0c7e1996/business-v2/summary.json": "75a5c1b456cb12d2ff3a2213936819a086dec5ebe5d74e4c98cf816d7a0cfaa4"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "run_id": "20261105T065047Z-0c7e1996",
+  "created_at_utc": "2026-11-05T06:55:32.248576+00:00",
+  "target_month": "2026-09",
+  "comparison_period": "2026-08",
+  "fictional": true,
+  "status": "自己検査前・人の検収待ち",
+  "human_acceptance": false,
+  "normal_confirmed_count": 0,
+  "monetary_aggregation_performed": false,
+  "amount_status": "未集計",
+  "amount_total": null,
+  "difference": null,
+  "growth_rate": null,
+  "input_file_count": 21,
+  "sales_raw_rows": 5770,
+  "returns_raw_rows": 72,
+  "all_csv_raw_rows": 5980,
+  "sales_rows_by_period": {
+    "照合用・期間外": 1920,
+    "比較月": 1926,
+    "対象月": 1924
+  },
+  "returns_rows_by_period": {
+    "照合用・期間外": 28,
+    "比較月": 28,
+    "対象月": 16
+  },
+  "issue_count": 26,
+  "issue_categories": {
+    "price_record_mismatch": 4,
+    "quantity_blank": 3,
+    "product_unmapped": 3,
+    "store_mismatch": 1,
+    "duplicate_identical": 6,
+    "duplicate_conflicting": 4,
+    "return_unmatched": 3,
+    "return_quantity_exceeds": 1,
+    "monetary_policy": 1
+  },
+  "issue_linked_sales_rows": 31,
+  "issue_linked_return_rows": 4,
+  "target_and_comparison_store_file_count": 8,
+  "limitations": [
+    "全資料の内容を読み直したが、資料外の取引有無は検証できない。",
+    "資料記載の式・税条件はsource-only。金額計算は未実施。",
+    "疑わしい重複・返品の採否は人の確認待ち。",
+    "7月売上と期間外返品は照合用として保持し、対象月・比較月に混在させない。",
+    "独立検算とブラウザ確認はcoordinatorの担当。"
+  ],
+  "rules": [
+    {
+      "rule": "原記載保持",
+      "basis": "AGENTS FIX-001/002, work-001 SKL-006/008"
+    },
+    {
+      "rule": "金額計算保留",
+      "basis": "case01:answer:014, work-001 SKL-006"
+    },
+    {
+      "rule": "表記対応は明示マスタの完全一致のみ",
+      "basis": "inputs/master/store_aliases.csv, product_aliases.csv; inferred names not used"
+    },
+    {
+      "rule": "価格比較は記載値の一致判定のみ",
+      "basis": "inputs/master/price_history.csv; no arithmetic or correction"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schema": "prior-definition-v003",
+  "notice": "今回生成前の実物。現行定義でも今回の実行成果でもない。",
+  "definitions": {
+    ".claude/skills/work-001/SKILL.md": {
+      "path": "records/prior-definition/00-SKILL.md.original.txt",
+      "sha256": "e265769129751295b89bc38e726ffb53548a6c9838203b4a00eceaf83a5cbc4c"
+    },
+    ".claude/skills/work-001/references/input-observation.md": {
+      "path": "records/prior-definition/01-input-observation.md.original.txt",
+      "sha256": "228ecd08f7599b528a3d686250389dccfe777cee45854960f97ade863272fb2d"
+    },
+    "AGENTS.md": {
+      "path": "records/prior-definition/02-AGENTS.md.original.txt",
+      "sha256": "1ac18ad28d809b1b19ea887f1bc7847655a085e6a44b20010efeec6dbd3361e7"
+    },
+    "CLAUDE.md": {
+      "path": "records/prior-definition/03-CLAUDE.md.original.txt",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+    },
+    "interview.md": {
+      "path": "records/prior-definition/04-interview.md.original.txt",
+      "sha256": "85c81061947dfeabff3d91d1a2c002b949b4d0403c231d0eed757da7ae0d2e16"
+    },
+    "records/answers.json": {
+      "path": "records/prior-definition/05-answers.json.original.txt",
+      "sha256": "31232a6eac40952a856e4e9e24ff38abea0b1dae7ffe629005b0d7435fe0e544"
+    },
+    "records/conversion-map.json": {
+      "path": "records/prior-definition/06-conversion-map.json.original.txt",
+      "sha256": "e12434c309db24d1b6c1ebf83f542a4c4ad4ca74bc3a33da234c84839bbcfab2"
+    },
+    "records/definition.md": {
+      "path": "records/prior-definition/07-definition.md.original.txt",
+      "sha256": "15f25cadbe73dc1c5134a2ff422ad78fb353c42df1a2edc4946df8b2697262ad"
+    },
+    "records/dialogue.json": {
+      "path": "records/prior-definition/08-dialogue.json.original.txt",
+      "sha256": "48ec034b7a3006642df8aa74070d7d0fb1c6c5c7dadafd63b697ec90884329f6"
+    },
+    "records/frozen-hashes.json": {
+      "path": "records/prior-definition/09-frozen-hashes.json.original.txt",
+      "sha256": "c2c0b2c4d6d6cc25c446ec9333dd5224319ecbe170ced0e5b5f72b0e628fe3aa"
+    },
+    "records/generation-stage.json": {
+      "path": "records/prior-definition/10-generation-stage.json.original.txt",
+      "sha256": "3a64816c7bced9cd6f8bf286428cb292799d15fa91a984fbcafb58cac96b514b"
+    },
+    "records/generation.json": {
+      "path": "records/prior-definition/11-generation.json.original.txt",
+      "sha256": "dfbe686aa979a7fead2df7394d9a5abbe631749261e520df9e0a34e21c03ab60"
+    },
+    "records/handoff.json": {
+      "path": "records/prior-definition/12-handoff.json.original.txt",
+      "sha256": "c8c75cd8a92832651ce3ec8a19a781d818e918e1e8600fd2763fd973a82fc203"
+    },
+    "records/output-map.json": {
+      "path": "records/prior-definition/13-output-map.json.original.txt",
+      "sha256": "475353c8d10bbc4c869ae3db2412cabac0003586482479690a6639d52e815778"
+    },
+    "records/views/answers.json": {
+      "path": "records/prior-definition/14-answers.json.original.txt",
+      "sha256": "dfdc3c1d956d6906c57210a326159f045944cc902713c08e55aa0af9104005bd"
+    },
+    "records/views/dialogue.json": {
+      "path": "records/prior-definition/15-dialogue.json.original.txt",
+      "sha256": "e8b9568e77bfb9c96cd32bdfd333b194d761dcdbdc26ae3bdddcf738abdea0ff"
+    }
+  }
+}

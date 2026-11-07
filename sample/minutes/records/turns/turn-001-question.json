@@ -1,0 +1,12 @@
+{
+  "case": "case02",
+  "turn": 1,
+  "text": "どんなお仕事を担当していて、何を手伝ってほしいですか？",
+  "known_sources": [],
+  "reason": "担当業務と依頼の目的を初めに把握するため。業務資料はまだ開示されていない。",
+  "ledger_before_sha256": "c95d72cf800cf30763cbbdff16e9447998e3f37985dbe954b844c5c3bd14dc61",
+  "native_session_id": "01a1a6a3-6689-7600-b4b2-ee9bfb013b27",
+  "created_at": "2026-11-04T13:03:05.602319+00:00",
+  "simulation": true,
+  "notice": "別のAIとの模擬ヒアリング。実際の人間との会話ではない。"
+}

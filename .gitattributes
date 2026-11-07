@@ -1,0 +1,11 @@
+# Keep hash-bound definitions, sources and executed artifacts byte-identical
+# on checkout, including on systems configured to convert line endings.
+sample/** -text
+AGENTS.md -text
+CLAUDE.md -text
+.claude/skills/** -text
+docs/interview-qa.md -text
+formats/** -text
+
+# CSV writers use CRLF; the CR at a record boundary is not trailing data.
+sample/**/*.csv whitespace=cr-at-eol

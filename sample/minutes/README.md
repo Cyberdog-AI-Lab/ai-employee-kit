@@ -1,24 +1,31 @@
 # 会議引継ぎ担当
 
-架空のこもれび商店の企画責任者へ、体験販売会の現行決定、正式変更、判断待ち、担当別の宿題を根拠付きで引き継ぐ。
+2026年10月12日までの会議記録を読み、10月15日時点の宿題・決定事項・確認事項を整理しました。
 
-- 設定：[AGENTS](AGENTS.md)・[Skill](.claude/skills/work-002/SKILL.md)・[現行ヒアリング](interview.md)
-- 入力：[架空原本](inputs/README.md)
-- 最新成果：[HTML](outputs/20261016T081240Z-b20b49b029d5/report.html)・[JSON](outputs/20261016T081240Z-b20b49b029d5/report.json)・[MD](outputs/20261016T081240Z-b20b49b029d5/report.md)（人の検収前）
-- 版とhash：[sample.json](sample.json)・[定義記録](records/definition.md)
+[今回の成果を見る](outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html) · [ヒアリングを読む](interview.md) · [用意した架空資料](inputs/README.md)
 
-## 使い方
+## この社員がすること
 
-隠しフォルダと相対リンクを含むこの社員フォルダ全体をKIT外へコピーし、コピー先を開いた新しいCodex会話で依頼します。KIT側で `python3 scripts/prepare_sample_workspace.py minutes /path/outside-kit/minutes-employee` を使えます。Python 3.10+とPyYAMLが必要です。
+宿題24件（未完了16・完了6・取消2）、決定12件、確認9件。期限の矛盾、担当不明、返答のない提案は確定していません。
 
-```text
-$work-002
-input_dir: inputs
-project_id: KOMOREBI-EVENT-2026
-as_of: 2026-10-15
-架空入力から指定のレポートを作成してください。原本・既存成果は変更せず、新しいrunへ保存し、不明点と自己検査結果を示してください。
-```
+## 会話から成果まで
 
-Claude Codeで明示選択する場合は `/work-002`。Claude Codeでのこの社員の業務実行は未検証です。必要なローカル処理コードは新しい実行の中で作成するため、固定の業務スクリプトへの依存はありません。実行・停止記録は必要時にrecords/runsへ新規保存します。
+1. 別の聞き手・模擬回答者による逐次ヒアリングをそのまま保持しました。ユーザー本人の発言ではありません。
+2. [回答の整理](records/answers.json)と凍結した原会話を、既存のgenerate Skillへ引き渡しました。Skillはモデルが適用する手順であり、単独の生成CLIではありません。
+3. [今回の再生成記録](records/regeneration-v004.json)に基づき[担当の指示](AGENTS.md)と[仕事の手順](.claude/skills/work-001/SKILL.md)を作りました。HTMLの見せ方に外部Impeccableを用いています。
+4. 別のnative Codex会話で架空資料を実際に処理し、今回の成果を保存しました。[実行記録](records/execution.json)と[実行担当の原報告](records/runtime-report.original.json)を区別しています。
+5. 実行担当の自己検査とは別に、統合担当が原資料から65項目を照合し、すべて一致しました。[検算記録](records/verification.json)は人による検収や第三者監査ではありません。
 
-同梱成果は整理前の定義で実行した最新runです。今回の整理では再実行せず、入力と出力を同じbytesで保持しています。AIの再実行でHTMLや文章の完全一致を保証するものではありません。過去の草稿・実行ログ・検証記録は [Gitの保存済み版](https://github.com/Cyberdog-AI-Lab/ai-employee-kit/tree/8ed9ba51a3bf66ab8f8a009e6fbc3551b23394c1/sample/minutes/records) にあります。
+## 確認してから使う
+
+これは架空資料による試験です。模擬回答を本人の承認にせず、通常のconfirmedは0、人の検収は未実施です。宿題24件（未完了16・完了6・取消2）、決定12件、確認9件。期限の矛盾、担当不明、返答のない提案は確定していません。
+
+入力資料・ヒアリング原文は前版と同一です。以前の[生成記録](records/generation.json)は当時の記録のままで、今回の再生成・実行済み状態へ書き換えていません。原発言・表示変換・旧定義との対応は[確認記録](records/trace-v003.json)と[前版の定義索引](records/prior-definition/index.json)で追えます。
+
+## 別の場所で試す
+
+この社員フォルダは配布用です。キットの prepare_sample_workspace.py でキット外へコピーし、コピー先を作業場所にした新しい会話から、対象日・対象期間を指定してください。外部Impeccableは別途ローカル導入する設計依存で、社員内に第三者Skill本体は同梱していません。
+
+## 表示の仕上げ
+
+実行担当が既存の業務結果からHTMLを再出力し、見出しの同梱書体を整えました。業務データの再計算ではありません。[表示修正の記録](records/ui-revision.json)に元の報告・変更前後の実物・別Taskの対応を保持しています。入力・ヒアリング・社員定義は変更していません。

@@ -1,0 +1,86 @@
+[
+  {
+    "target": "AGENTS.md#heading",
+    "from": [
+      "EMP-001"
+    ],
+    "transform": "業務目的から呼称案",
+    "status": "proposed"
+  },
+  {
+    "target": "AGENTS.md#definition-record-link",
+    "from": [
+      "EMP-004"
+    ],
+    "transform": "W基準 records/definition.md（配置案）",
+    "status": "proposed"
+  },
+  {
+    "target": ".claude/skills/work-001/SKILL.md#definition-record-link",
+    "from": [
+      "EMP-004",
+      "SKL-001"
+    ],
+    "transform": "同一Wの records/definition.md へ ../../../records/definition.md（配置案から相対変換）",
+    "status": "proposed"
+  },
+  {
+    "target": ".claude/skills/work-001/SKILL.md#skl-005",
+    "from": [
+      "EMP-004",
+      "GEN-001"
+    ],
+    "transform": "作業基準W。現在Wは未定",
+    "status": "unanswered"
+  },
+  {
+    "target": ".claude/skills/work-001/SKILL.md#skl-007",
+    "from": [
+      "EMP-004",
+      "SKL-007"
+    ],
+    "transform": "outputs/<new-run>/という案。原本と既存結果から分離し実行指定後に新規作成",
+    "status": "proposed"
+  },
+  {
+    "target": ".claude/skills/work-001/SKILL.md:frontmatter.name",
+    "from": [
+      "SKL-001",
+      "skill-001"
+    ],
+    "transform": "work- + 採番001",
+    "status": "fixed-default"
+  },
+  {
+    "target": "CLAUDE.md",
+    "from": [
+      "GEN-007"
+    ],
+    "transform": "@AGENTS.md 取り込み",
+    "status": "fixed-default"
+  },
+  {
+    "target": ".agents/skills/work-001",
+    "from": [
+      "SKL-001",
+      "GEN-007"
+    ],
+    "transform": "../../.claude/skills/work-001 への相対リンク案。不可環境では一致コピーと同期責任を別途点検",
+    "status": "proposed"
+  },
+  {
+    "target": "current purpose, description, quality and output within A14",
+    "from": [
+      "case01:answer:014",
+      "EMP-002",
+      "EMP-006",
+      "EMP-008",
+      "SKL-006",
+      "SKL-007",
+      "SKL-009",
+      "SKL-010"
+    ],
+    "transform": "recorded in rendering-decisions.json; current checklist scope, no monetary calculation",
+    "status": "proposed"
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "at": "2026-11-05T06:57:13.223739+00:00",
+  "finding": "Selfcheck monetary arithmetic AST guard incorrectly treated pathlib / path joins as division.",
+  "impact": "27 data checks passed; only static code guard was false-positive. Original failure retained.",
+  "change": "Allow / only when expression root is W/O/R path variable; forbid other multiplication/division.",
+  "prior_script": "scripts/sales_v004_20261105_065047_selfcheck.py",
+  "prior_script_sha256": "2c27dba1a8c2d11c7f9022972735cc26097d3e9f1480ed2b5b92b2f8192bd9c1",
+  "new_script": "scripts/sales_v004_20261105_065047_selfcheck_v2.py",
+  "new_check_record": "business-selfcheck-v2.json",
+  "human_acceptance": false
+}

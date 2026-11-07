@@ -1,0 +1,100 @@
+{
+  "schema": "native-projection-v004",
+  "model": "gpt-6-astra",
+  "effort": "xhigh",
+  "session_id": "01a1aa7d-06e2-7451-aff8-92c3d0213727",
+  "task_id": "task_d36238a8e2eb",
+  "dispatch_id": "ctx_c5cd6bee83f5",
+  "run_id": "minutes-20261105T065542Z-8b77cf48",
+  "human_acceptance": false,
+  "parameters": {
+    "project_id": "KOMOREBI-EVENT-2026",
+    "meeting_cutoff": "2026-10-12",
+    "as_of": "2026-10-15"
+  },
+  "input_before": {
+    "inputs/README.md": "dcaccefe3c0f0871ae2dcf35cb659b17e215e2bd63f33696de6ff8e6236f3959",
+    "inputs/manifest.json": "5b446c63bbbc851b1df522276445c6d4aa8d2d966af2dfa094d237e5c8d86999",
+    "inputs/meetings/2026-09-01-meeting-01.md": "d919171fe4397a3477899e4c37950250ee57a6fac968344ec99ae3d4f239266a",
+    "inputs/meetings/2026-09-08-meeting-02.md": "009f2be84cdb0981a1eef52befba689c1089e7220457eff7bb0b9c7261c27d7c",
+    "inputs/meetings/2026-09-15-meeting-03.md": "dedb42a882ea7bb5eada9e276966b4478b839db54132d5bea1309a961c3654f0",
+    "inputs/meetings/2026-09-22-meeting-04.md": "13aede444dae4995414622a230c74e7c7693ffcd93b51d3a3c25eea897fcd119",
+    "inputs/meetings/2026-09-29-meeting-05.md": "bc431f476be2f4a79ebd1ae5b0a1cb63f0909dd72f1600e240efc2d84f4af675",
+    "inputs/meetings/2026-10-03-meeting-06.md": "0f49a2a7ed544c26ff2bd4ff7b08a2456d6dfe35ce4c9affbbb36294476b9713",
+    "inputs/meetings/2026-10-08-meeting-07.md": "e29783d701589b56a3535254e8e355c2b1965533f1bdc7c086566965a6d93aeb",
+    "inputs/meetings/2026-10-12-meeting-08.md": "507d3b7cb5d2e1d619b3ae10722a2ebedcf31c416e208f50460a421e29c73bd5"
+  },
+  "input_after": {
+    "inputs/README.md": "dcaccefe3c0f0871ae2dcf35cb659b17e215e2bd63f33696de6ff8e6236f3959",
+    "inputs/manifest.json": "5b446c63bbbc851b1df522276445c6d4aa8d2d966af2dfa094d237e5c8d86999",
+    "inputs/meetings/2026-09-01-meeting-01.md": "d919171fe4397a3477899e4c37950250ee57a6fac968344ec99ae3d4f239266a",
+    "inputs/meetings/2026-09-08-meeting-02.md": "009f2be84cdb0981a1eef52befba689c1089e7220457eff7bb0b9c7261c27d7c",
+    "inputs/meetings/2026-09-15-meeting-03.md": "dedb42a882ea7bb5eada9e276966b4478b839db54132d5bea1309a961c3654f0",
+    "inputs/meetings/2026-09-22-meeting-04.md": "13aede444dae4995414622a230c74e7c7693ffcd93b51d3a3c25eea897fcd119",
+    "inputs/meetings/2026-09-29-meeting-05.md": "bc431f476be2f4a79ebd1ae5b0a1cb63f0909dd72f1600e240efc2d84f4af675",
+    "inputs/meetings/2026-10-03-meeting-06.md": "0f49a2a7ed544c26ff2bd4ff7b08a2456d6dfe35ce4c9affbbb36294476b9713",
+    "inputs/meetings/2026-10-08-meeting-07.md": "e29783d701589b56a3535254e8e355c2b1965533f1bdc7c086566965a6d93aeb",
+    "inputs/meetings/2026-10-12-meeting-08.md": "507d3b7cb5d2e1d619b3ae10722a2ebedcf31c416e208f50460a421e29c73bd5"
+  },
+  "definition_sha256": {
+    ".claude/skills/work-001/SKILL.md": "003570edd97c3d070f2d952454a0d7877e39f012a3dbe781d26d367c864b4ada",
+    ".claude/skills/work-001/references/input-observation.md": "95f63a99820e33de70897bc8acb0f7d7558d65a90f70bbe7c161d06f9a67dc5a",
+    ".claude/skills/work-001/references/output-design.md": "194c33b4848cbe44a69e9aeaa0fa2151867bd33d34cf21f2f2b9a72b8d39f9f6",
+    "AGENTS.md": "458a0eba702f473c15280f0b7f5ba00962ab7b773836056efe92decc1cc051ad",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "records/definition.md": "c5f10713109767437ed1c738e56b6913f9231d99a7f0b3da066baed4b8c15a1c"
+  },
+  "output_sha256": {
+    "outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html": "9b54c89c9f793e7d89833d5c23fc835e974e9c04828f4a936fff54db688d85ea",
+    "outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.json": "9129e30c0bb755fbba10e680bff83b40a8acafae62c9a772051d4f448f8ad12c",
+    "outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.md": "dd689ffaddf13c359022a72fa3c36c31928f8c8bff2931adeceb7d21825c4858",
+    "outputs/minutes-20261105T065542Z-8b77cf48/actions.csv": "c78978e29c6f8f2ef69617e93783f65518f3a13fd93249f23ea172c5a268383c",
+    "outputs/minutes-20261105T065542Z-8b77cf48/changes.csv": "840bf4b8fb523691bf61040d725f44c0e592f3ac919a4cb7b85b323e8809b78a",
+    "outputs/minutes-20261105T065542Z-8b77cf48/confirmations.csv": "6d9fa496013212050200f5519151c9b53263c70af0751d2e2f855e0993ef01ac",
+    "outputs/minutes-20261105T065542Z-8b77cf48/decisions.csv": "a57fdc516744e3f820c5188fb92105f91e2f0683f7b5bd7492e1e5a2d34379f0",
+    "outputs/minutes-20261105T065542Z-8b77cf48/design-verification.json": "2548115fd8d8d52a51d75d7d69b55aee001da488844eb61526178c1a8fa62446",
+    "outputs/minutes-20261105T065542Z-8b77cf48/evidence.html": "063600b6a640c28b3dae8abe9ca85a2bcf337b297046978090acea3c9070ead0",
+    "outputs/minutes-20261105T065542Z-8b77cf48/filter.js": "9bc674d9207acc126206db4d4185fffb16b686cc0c349cf464b6b4bc905449aa",
+    "outputs/minutes-20261105T065542Z-8b77cf48/proposals.csv": "81d1b7e8d07661775d6fb893eb0256dfc6782dd897ec322651b107b932524863",
+    "outputs/minutes-20261105T065542Z-8b77cf48/self-check.json": "682405ec922e4a796ac9b8666f2b7d0443062449120be90060bc63b040bed895",
+    "outputs/minutes-20261105T065542Z-8b77cf48/semantic-links.json": "f89e47cd643b6213758e4f9acc7e70f0c3b576a1d0011dd167e7309abf2e94a2",
+    "outputs/minutes-20261105T065542Z-8b77cf48/source-index.json": "d0a92bd7e0f4bff892f99606a7a05c28f7cf069928f84cf62f40cd102a33699e",
+    "outputs/minutes-20261105T065542Z-8b77cf48/source-ledger.md": "4ebadfe35e780d47ea3744c34afe12b5fd05d682693392eb3f3874f67b0ddd3d",
+    "outputs/minutes-20261105T065542Z-8b77cf48/statements.csv": "b930b5055261ff6a8b20b3e1bcee55c913b3e3fc8da017d394c7ad8e01438dd0",
+    "outputs/minutes-20261105T065542Z-8b77cf48/styles.css": "f0effa9b3489e3abd53134dd9cdc265a847543f16c4687c0971fe2638271e055"
+  },
+  "stage_sha256": "0ee23deda6770498b7c5b0b2df464ff04c4a21d6d39e26e73eac261265c2c73e",
+  "projected_fields": [
+    "model",
+    "effort",
+    "session_id",
+    "task_id",
+    "dispatch_id",
+    "run_id",
+    "human_acceptance",
+    "parameters",
+    "input_before",
+    "input_after",
+    "definition_sha256",
+    "output_sha256",
+    "stage_sha256"
+  ],
+  "source_binding": {
+    "format": "native-worker-v004-minutes",
+    "path": "records/runtime-report.original.json",
+    "sha256": "e865077f202129b0fe0311f4d68f63a48a3b5a4c38e0f4905e3133c2620b3caf"
+  },
+  "business_executed": true,
+  "native_observation": {
+    "agents": "initial-context-self-report",
+    "skill_discovery": "not-independently-proved",
+    "skill_selection": "生成した work-001 と外部 Impeccable を使用。本人の記録と手動読込みを分けて保存。",
+    "manual_read": true,
+    "evidence": {
+      "records/runs/minutes-20261105T065542Z-8b77cf48/execution-context.json": "7efab00f1ec7ff27f33b6ca71fb6da890dd484084035ce93448bd779fc9f1f4a",
+      "records/runs/minutes-20261105T065542Z-8b77cf48/skill-use.json": "afbddb3746e7d918ca4c96e82f855fcc7c73ac625e5e69482dd15a6e722bea1b",
+      "records/runs/minutes-20261105T065542Z-8b77cf48/initial-observation.json": "dc3df152095774b1fa0bd84439460e8ab101b99fb129abd53588806866b0e1c2"
+    }
+  },
+  "notice": "実行担当の原報告から列挙した項目だけを機械的に転記。自動発見の独立証明や人の検収ではない。"
+}

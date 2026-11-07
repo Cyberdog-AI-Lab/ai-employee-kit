@@ -1,0 +1,12 @@
+{
+  "at": "2026-11-05T06:55:32.183292+00:00",
+  "finding": "CSV first data row had incorrect L1 reference; DictReader had not consumed header at line-counter initialization.",
+  "affected_artifacts": "Initial outputs at run root; do not use for delivery.",
+  "preservation": "Initial script and outputs retained unchanged.",
+  "corrected_script": "scripts/sales_v004_20261105_065047_process_v2.py",
+  "previous_script": "scripts/sales_v004_20261105_065047_process.py",
+  "previous_script_sha256": "b661a7255c872b5e5a713039929b288b75c6ce712f32397dfae9163348166374",
+  "corrected_output_directory": "outputs/20261105T065047Z-0c7e1996/business-v2",
+  "fresh_processing_required": true,
+  "human_acceptance": false
+}

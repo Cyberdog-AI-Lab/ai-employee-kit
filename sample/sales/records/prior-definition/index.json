@@ -1,0 +1,30 @@
+{
+  "schema": "prior-definition-v003",
+  "notice": "今回生成前の実物。現行定義でも今回の実行成果でもない。",
+  "definitions": {
+    ".claude/skills/work-001/SKILL.md": {
+      "path": "records/prior-definition/00-SKILL.md.original.txt",
+      "sha256": "73982ef053395590cdcf1fca73b27f762c33365334c7930e0a85aadcbc592a61"
+    },
+    ".claude/skills/work-001/references/input-observation.md": {
+      "path": "records/prior-definition/01-input-observation.md.original.txt",
+      "sha256": "84371764b899734cf4b411a74cf6c11a4424165ea7635c5a41c3c3c1454ad3de"
+    },
+    "AGENTS.md": {
+      "path": "records/prior-definition/02-AGENTS.md.original.txt",
+      "sha256": "5cbc5647eb57cd367c9b41cea997d06a82410f4ae21ec422202f7c4dfba6ad6c"
+    },
+    "CLAUDE.md": {
+      "path": "records/prior-definition/03-CLAUDE.md.original.txt",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49"
+    },
+    "interview.md": {
+      "path": "records/prior-definition/04-interview.md.original.txt",
+      "sha256": "1bab2702fff55adf61270500460973ed3e6abe2b69a3e0f803c2eb98b94623fe"
+    },
+    "records/definition.md": {
+      "path": "records/prior-definition/05-definition.md.original.txt",
+      "sha256": "2c7c67534d8600500bcc286f757db1e8e7b72a08b65007645126f3891b9c7843"
+    }
+  }
+}

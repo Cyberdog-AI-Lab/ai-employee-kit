@@ -1,0 +1,99 @@
+{
+  "case": "reconciliation",
+  "version": "v003",
+  "reviewed_at": "2026-11-04T14:28:28.823091+00:00",
+  "scope": "New generated definition and frozen-source/input-rule contract. Mechanical comparisons only in this file; semantic observations are separate.",
+  "checks": [
+    {
+      "name": "announced_generation_stage",
+      "passed": true,
+      "evidence": "3a64816c7bced9cd6f8bf286428cb292799d15fa91a984fbcafb58cac96b514b"
+    },
+    {
+      "name": "definition_bytes_match_stage",
+      "passed": true,
+      "evidence": {
+        "AGENTS.md": "1ac18ad28d809b1b19ea887f1bc7847655a085e6a44b20010efeec6dbd3361e7",
+        "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+        ".claude/skills/work-001/SKILL.md": "e265769129751295b89bc38e726ffb53548a6c9838203b4a00eceaf83a5cbc4c",
+        ".claude/skills/work-001/references/input-observation.md": "228ecd08f7599b528a3d686250389dccfe777cee45854960f97ade863272fb2d"
+      }
+    },
+    {
+      "name": "canonical_frozen_sources_preserved",
+      "passed": true,
+      "evidence": {
+        "answers.json": {
+          "source": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview/case03/answers.json",
+          "draft": "frozen-answers.json",
+          "sha256": "31232a6eac40952a856e4e9e24ff38abea0b1dae7ffe629005b0d7435fe0e544",
+          "logical_path": "records/answers.json"
+        },
+        "handoff.json": {
+          "source": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview/case03/handoff.json",
+          "draft": "frozen-handoff.json",
+          "sha256": "c8c75cd8a92832651ce3ec8a19a781d818e918e1e8600fd2763fd973a82fc203",
+          "logical_path": "records/handoff.json"
+        },
+        "dialogue.json": {
+          "source": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview/case03/dialogue.json",
+          "draft": "frozen-dialogue.json",
+          "sha256": "48ec034b7a3006642df8aa74070d7d0fb1c6c5c7dadafd63b697ec90884329f6",
+          "logical_path": "records/dialogue.json"
+        },
+        "interview.md": {
+          "source": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview/case03/interview.md",
+          "draft": "frozen-interview.md",
+          "sha256": "85c81061947dfeabff3d91d1a2c002b949b4d0403c231d0eed757da7ae0d2e16",
+          "logical_path": "interview.md"
+        },
+        "frozen-hashes.json": {
+          "source": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview/case03/frozen-hashes.json",
+          "draft": "frozen-frozen-hashes.json",
+          "sha256": "c2c0b2c4d6d6cc25c446ec9333dd5224319ecbe170ced0e5b5f72b0e628fe3aa",
+          "logical_path": "records/frozen-hashes.json"
+        }
+      }
+    },
+    {
+      "name": "handoff_bound_to_answers_and_dialogue",
+      "passed": true,
+      "evidence": {
+        "answers": "31232a6eac40952a856e4e9e24ff38abea0b1dae7ffe629005b0d7435fe0e544",
+        "dialogue": "48ec034b7a3006642df8aa74070d7d0fb1c6c5c7dadafd63b697ec90884329f6"
+      }
+    },
+    {
+      "name": "new_output_map_preserves_ledger_meaning_state_sources_and_pending",
+      "passed": true,
+      "evidence": {
+        "rows": 42,
+        "mismatches": [],
+        "note": "New generation mapping check; no rerun of prior dialogue/native review."
+      }
+    },
+    {
+      "name": "runtime_child_provenance_and_pending_preserved",
+      "passed": true,
+      "evidence": {
+        "parameters": [
+          "input_materials",
+          "as_of"
+        ]
+      }
+    },
+    {
+      "name": "ordinary_confirmation_and_human_acceptance_not_elevated",
+      "passed": true,
+      "evidence": {
+        "normal_confirmed": 0,
+        "human_acceptance": false
+      }
+    }
+  ],
+  "all_passed": true,
+  "human_acceptance": false,
+  "prior_review_checks_included": 0,
+  "generation_stage_sha256": "3a64816c7bced9cd6f8bf286428cb292799d15fa91a984fbcafb58cac96b514b",
+  "placement_sha256": "ce3935507f853a1dfb22d1c0d3b880c6b41fcde94536f4830eb170a8e86b1f13"
+}

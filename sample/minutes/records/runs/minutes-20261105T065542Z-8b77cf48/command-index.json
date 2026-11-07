@@ -1,0 +1,469 @@
+{
+  "scope": "記録ラッパー導入後の実command/終了コード索引。全文stdoutはローカルに保持し、公開同梱では省略。初期の手動読込みはinitial/manual-read-observationsに別記録。包装コマンドとworker_doneはこの索引の作成後に終了するため、ローカルcommandsに別途記録。",
+  "commands": [
+    {
+      "started_at": "2026-11-05T06:56:27.120003+00:00",
+      "argv": [
+        "orca",
+        "skills",
+        "get",
+        "orchestration"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "41476606fb19c25271d8bdc70fdca791739a132c44a49780d974b564b8fc637c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065627297627Z-6788bf.json",
+      "record_sha256": "f073274439c2f4cfc644ea55969da839e1cbbeebb171c147ff1743a3cc11bbb6"
+    },
+    {
+      "started_at": "2026-11-05T06:56:27.120018+00:00",
+      "argv": [
+        "orca",
+        "skills",
+        "get",
+        "orca-cli"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "051e68891030eabaa67974dfa3af36df5349a30f15e8782b223cf74d88eff0d1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065627299697Z-aafda3.json",
+      "record_sha256": "649d3710caf23e44ca4ee0888206a6f94c3b41f1fc0ff2ea044d14d325281bfe"
+    },
+    {
+      "started_at": "2026-11-05T06:56:39.650609+00:00",
+      "argv": [
+        "cat",
+        "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261105-impeccable-v004/generation/minutes/workspace-check.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "be6abec7d7f95c23ef1319edce753571df4b20dec7b0d7f9436467a1224137c9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065639654814Z-ec5975.json",
+      "record_sha256": "8f2dd9b106f3d545b0ff4dde6c73d45947dd3e6d18dd5149ddbdae4b1ab7f67c"
+    },
+    {
+      "started_at": "2026-11-05T06:56:39.656014+00:00",
+      "argv": [
+        "cat",
+        ".claude/skills/impeccable/SKILL.md",
+        ".claude/skills/impeccable/INSTALLATION.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "923477020778d27057cfdd147103623a4e91505fb4997d3757cf5d0aa44c0478",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065639661468Z-cc2fa5.json",
+      "record_sha256": "c3bdda1e04be37fa17c5bdc7d84ddec2580901bf9d448788fdf0530e21611d5a"
+    },
+    {
+      "started_at": "2026-11-05T06:56:39.655158+00:00",
+      "argv": [
+        "cat",
+        "inputs/README.md",
+        "inputs/manifest.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1c1fabfb64a71bceb6b0d82ba267710cb5e732df9653cd6d77f803552d975de8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065639661578Z-e33675.json",
+      "record_sha256": "0192770fb4f83ff9524f20b62ed5f848102ad09f7636ebef4e3d600dfc6e4aac"
+    },
+    {
+      "started_at": "2026-11-05T06:56:39.656058+00:00",
+      "argv": [
+        "cat",
+        ".claude/skills/work-001/references/input-observation.md",
+        ".claude/skills/work-001/references/output-design.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "3798eb8cd54bfc23c0f2cb10daaa8347a9e8263b3bb04986e02cd0ec4aa770ba",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065639661907Z-eb699c.json",
+      "record_sha256": "c06f545e98e998868f73fcd4e814ffb161f75a8f7c86ddd2fc359d2a0baad029"
+    },
+    {
+      "started_at": "2026-11-05T06:56:39.649943+00:00",
+      "argv": [
+        "orca",
+        "terminal",
+        "show",
+        "--terminal",
+        "term_d4a783ae-6edd-4dd8-9414-b3325cd2a594",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "071b8d32693ca9bd48b59947cb4636e42d5de36d7ee32273ce8885accf98c0a0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065639879535Z-32e43c.json",
+      "record_sha256": "04c9cac006e441d944b6cc33e2deba7713fa1dd3ed8e314819e650f8c38a4ef6"
+    },
+    {
+      "started_at": "2026-11-05T06:56:47.680086+00:00",
+      "argv": [
+        "python3",
+        "-c",
+        "import json; from pathlib import Path; d=json.loads(Path(\"records/regeneration-v004.json\").read_text()); print(json.dumps({k:v for k,v in d.items() if k not in [\"item_map\",\"runtime_parameters\",\"field_map\",\"mapping\"]},ensure_ascii=False,indent=2)[:18000])"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "37c9ba736c73ac89db91307dac72d13bfd0e536345314b6dd86ed8fdbb84b8af",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065647707703Z-aba39c.json",
+      "record_sha256": "8cc4de29a120699624ad91df857777e33ca2cafb49851554d5eb3f17cc2254b5"
+    },
+    {
+      "started_at": "2026-11-05T06:56:47.830573+00:00",
+      "argv": [
+        "cat",
+        "inputs/README.md",
+        "inputs/manifest.json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "1c1fabfb64a71bceb6b0d82ba267710cb5e732df9653cd6d77f803552d975de8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065647834442Z-e52510.json",
+      "record_sha256": "c7e514aa31087bdacc6393ae88b95da7d95a46a0d30a8fae77298e11e2a4ae04"
+    },
+    {
+      "started_at": "2026-11-05T06:56:47.959458+00:00",
+      "argv": [
+        "orca",
+        "orchestration",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "7e583bfb1666517a928c3ae8d8b24cde6467a1255ea4c3d36b7f09f32970f41e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065648052569Z-6c3c42.json",
+      "record_sha256": "c8708b2b4a8d4c6022b13079d2e663943cdf8af6eaabba142e1660401bb03467"
+    },
+    {
+      "started_at": "2026-11-05T06:57:14.077988+00:00",
+      "argv": [
+        "python3",
+        "scripts/hash_minutes_20261105_8b77cf48.py",
+        "before"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "c1e7d2673b4964b1574c4d84c001d51a0f7783679fac1385d1b2a1b2aa368ec5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065714142930Z-caaa9b.json",
+      "record_sha256": "d495f231872216f45e377957cac9113dce8984a87c90b38366db6694f0d771d7"
+    },
+    {
+      "started_at": "2026-11-05T06:57:14.077962+00:00",
+      "argv": [
+        "orca",
+        "orchestration",
+        "worker-show",
+        "--help"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "fe396a004ecb541639de1498b3c0ef87e2642e6d9253104542d88290f66b628b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065714171403Z-62d672.json",
+      "record_sha256": "e5394d4aa12ae9f872e012c4df46448080577e6d6ff511180f9bbc448cd53490"
+    },
+    {
+      "started_at": "2026-11-05T06:57:21.070380+00:00",
+      "argv": [
+        "cat",
+        "inputs/meetings/2026-09-01-meeting-01.md",
+        "inputs/meetings/2026-09-08-meeting-02.md",
+        "inputs/meetings/2026-09-15-meeting-03.md",
+        "inputs/meetings/2026-09-22-meeting-04.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d63aebabab1db7ae50b071fb713f0e237a591727d4b68fe124fe72700696b75a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065721074711Z-a20837.json",
+      "record_sha256": "72c24198bcf53b1241cc23beb756bb16fcce5b5b8679eea198feec693f2918d7"
+    },
+    {
+      "started_at": "2026-11-05T06:57:21.071917+00:00",
+      "argv": [
+        "cat",
+        "inputs/meetings/2026-09-29-meeting-05.md",
+        "inputs/meetings/2026-10-03-meeting-06.md",
+        "inputs/meetings/2026-10-08-meeting-07.md",
+        "inputs/meetings/2026-10-12-meeting-08.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "913c4570d63120a1d154902f06be2c1300ffcffb0f09138f711eca509646e578",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065721075666Z-57483e.json",
+      "record_sha256": "b44bb2beaafa808ce6ca54322ed52e5bd2b6ed2e674d135155b0bfe703cf105f"
+    },
+    {
+      "started_at": "2026-11-05T06:57:21.071986+00:00",
+      "argv": [
+        "orca",
+        "orchestration",
+        "worker-show",
+        "--dispatch",
+        "ctx_c5cd6bee83f5",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "cc3fed9374dffb0dd47a3b8bcfcca77d820150bbe506ecf12e7dc9fbac9a986b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T065721243729Z-5746d4.json",
+      "record_sha256": "2d09d4b1bfe648787d819a5122c440a9afd80879100c324cc52194047de15efb"
+    },
+    {
+      "started_at": "2026-11-05T07:01:33.146522+00:00",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/process_minutes_20261105_8b77cf48.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "ac61d61504447674259b946a4bc3ea5f5ee9e1df5913f270a567ef7d3b916be2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070133198517Z-33e12e.json",
+      "record_sha256": "a8a37fee0dec1cb07b2cdefe1440353937f613580ef246ac5506198bc215c8b1"
+    },
+    {
+      "started_at": "2026-11-05T07:01:41.425023+00:00",
+      "argv": [
+        "orca",
+        "orchestration",
+        "check"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "d3e1bfe23fd716db9d46e28025c39ae64adf4b33f5a9a25887c0e3b93fe7e77b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070141614970Z-c3ce19.json",
+      "record_sha256": "599dfea22ea6fb77900b098da407242747caa4d5983f35888c69fde660fdbef0"
+    },
+    {
+      "started_at": "2026-11-05T07:01:41.724172+00:00",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/hash_minutes_20261105_8b77cf48.py",
+        "business-after"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "cea6c7efe1652e2205b4ae514a8574898c7e71b17739158d8facca26b5e1d483",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070141762776Z-33523b.json",
+      "record_sha256": "e50c404e7826b840bc5bcd1822f3345d8dba9cc6dd62fe16cb04def6cf7c001a"
+    },
+    {
+      "started_at": "2026-11-05T07:01:59.069383+00:00",
+      "argv": [
+        "cat",
+        "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/private/impeccable-v004/direction.md",
+        "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/.impeccable/mocks/decision/library.html"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "52aaa7e982f23f5a865d6d7bf6fcf048ca50f1d877054fe694be4cd987297125",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070159073380Z-c9c80b.json",
+      "record_sha256": "639dc9931019fefba84163dc35380bf811433f840255d270a6736088f28f4432"
+    },
+    {
+      "started_at": "2026-11-05T07:01:59.068467+00:00",
+      "argv": [
+        "cat",
+        ".claude/skills/impeccable/scripts/impeccable"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "137173707b882616104b9d621b53bea37f135de09461add3301b9fcb3d7de461",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070159074557Z-728b44.json",
+      "record_sha256": "5b514e16fd23c1f7d3afee9d70a4520874aa64ed209ee4c8ce41a65089747642"
+    },
+    {
+      "started_at": "2026-11-05T07:01:59.067850+00:00",
+      "argv": [
+        "cat",
+        ".claude/skills/impeccable/reference/new-work.md",
+        ".claude/skills/impeccable/reference/operate.md",
+        ".claude/skills/impeccable/reference/mode-read.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6cfefc7f88c6495ae8675b520424b2a72203ce37778c68eb9c6663d2106f4bac",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070159078239Z-943e63.json",
+      "record_sha256": "a6c8f88e2699470453f9a12fa663524b68c4931ac27cc0004103fa1067282f37"
+    },
+    {
+      "started_at": "2026-11-05T07:01:59.069445+00:00",
+      "argv": [
+        "python3",
+        "-c",
+        "import json,pathlib; p=pathlib.Path(\".claude/skills/impeccable/INSTALLATION.json\"); d=json.loads(p.read_text()); print(json.dumps({k:d[k] for k in d if not isinstance(d[k],(dict,list))},ensure_ascii=False,indent=2))"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "cd16d99289056fb77240b453f3cd64c3024d6f8ee7b51e46e60b38a50d0af13a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070159099589Z-724233.json",
+      "record_sha256": "03d6fa997ba795300232761f8d09c27f3d949afffba6de43ad430c0b79ce8610"
+    },
+    {
+      "started_at": "2026-11-05T07:02:19.962902+00:00",
+      "argv": [
+        "env",
+        "IMPECCABLE_BIN=/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/minutes/.claude/skills/impeccable/scripts/bin/darwin-arm64/impeccable",
+        "IMPECCABLE_HOME=/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/minutes/records/runs/minutes-20261105T065542Z-8b77cf48/impeccable-local",
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-write*)(deny file-read* (subpath \"/Users/mac/.impeccable\") (subpath \"/Users/mac/Library/Caches\") (subpath \"/Users/mac/Library/Application Support/orca/codex-accounts\"))",
+        ".claude/skills/impeccable/scripts/impeccable",
+        "context",
+        "--target",
+        "outputs/minutes-20261105T065542Z-8b77cf48/index.html"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "56f967dbf23b7b1053942f0891aa0a7a15edb8fd21c0e07ed08b297e6fdd4e77",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070220414747Z-80b0fa.json",
+      "record_sha256": "8cea88303d3f35a66e6cbb24af463ba54adb1d898e468c44f8fab1d096db3de5"
+    },
+    {
+      "started_at": "2026-11-05T07:02:20.516673+00:00",
+      "argv": [
+        "sed",
+        "-n",
+        "1,38p",
+        ".claude/skills/impeccable/reference/new-work.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "fbd4d49151603a86da9834d2192d3a888f7bf3f6918acb3125f5c89f203ebe7f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070220520832Z-d7af93.json",
+      "record_sha256": "3c6143bfba545c58674bac584052acafff6351f70f379907cf625238f4767ce1"
+    },
+    {
+      "started_at": "2026-11-05T07:02:36.497255+00:00",
+      "argv": [
+        "cat",
+        ".claude/skills/impeccable/reference/init.md",
+        ".claude/skills/impeccable/reference/craft-floor.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "45214384d309638da338bffef40d7c0b95f34547bc2a538fee3cab47c5475027",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070236506179Z-868102.json",
+      "record_sha256": "035acf7c016a7d1d28e7beb8c5991dea58f21d5ef52503600aaf6ffade7934f8"
+    },
+    {
+      "started_at": "2026-11-05T07:02:36.640860+00:00",
+      "argv": [
+        "sed",
+        "-n",
+        "1,160p",
+        "outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.md"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "dd689ffaddf13c359022a72fa3c36c31928f8c8bff2931adeceb7d21825c4858",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070236644527Z-a3960f.json",
+      "record_sha256": "87d9dc5ee523e19e708edc5308563b4fbd60deced883b25ff7e9a354ec49a121"
+    },
+    {
+      "started_at": "2026-11-05T07:07:40.896930+00:00",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/render_minutes_20261105_8b77cf48.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "172ff52e328909ab609630dd82cba9d587a5d4539c7c0b73ec063b22196066a9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070740928562Z-2d80af.json",
+      "record_sha256": "a200e15960870d52028e79f2e6bc4ce458af6bdd26e2ddb68e61f4a13a811177"
+    },
+    {
+      "started_at": "2026-11-05T07:08:23.290386+00:00",
+      "argv": [
+        "node",
+        "--check",
+        "outputs/minutes-20261105T065542Z-8b77cf48/filter.js"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070823346926Z-fea866.json",
+      "record_sha256": "941b6f117d644591a8a024143b9e69b61a685aceaa58e454a4eb605fd792c6df"
+    },
+    {
+      "started_at": "2026-11-05T07:08:23.290387+00:00",
+      "argv": [
+        "env",
+        "IMPECCABLE_BIN=/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/minutes/.claude/skills/impeccable/scripts/bin/darwin-arm64/impeccable",
+        "IMPECCABLE_HOME=/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/minutes/records/runs/minutes-20261105T065542Z-8b77cf48/impeccable-local",
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1)(allow default)(deny network*)(deny file-write*)(deny file-read* (subpath \"/Users/mac/.impeccable\") (subpath \"/Users/mac/Library/Caches\") (subpath \"/Users/mac/Library/Application Support/orca/codex-accounts\"))",
+        ".claude/skills/impeccable/scripts/impeccable",
+        "detect",
+        "--json",
+        "outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_created-2026-11-05.html",
+        "outputs/minutes-20261105T065542Z-8b77cf48/evidence.html",
+        "outputs/minutes-20261105T065542Z-8b77cf48/styles.css"
+      ],
+      "exit_code": 2,
+      "stdout_sha256": "44bd6e20bd77a4eabd4691f9182c6cf38e2c893b10b6bbf766255ce286d7592d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070823405016Z-1ac1dd.json",
+      "record_sha256": "95b06c3aad88e67bee2de2ef2d2f1b91f337413592a55dc5f3b68048edbf3954"
+    },
+    {
+      "started_at": "2026-11-05T07:09:43.815426+00:00",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/verify_minutes_html_20261105_8b77cf48.py"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "b70a5c6404517ef777eccbc1b8fbede39354648ea90cd8ea50c9a6c7188114b2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T070943860508Z-ee2815.json",
+      "record_sha256": "21a2899598c99775229dec8b7d8ab63ae45fe26d2d6cd495c5c9f4d9b9385f52"
+    },
+    {
+      "started_at": "2026-11-05T07:10:53.730728+00:00",
+      "argv": [
+        "python3",
+        "-B",
+        "scripts/hash_minutes_20261105_8b77cf48.py",
+        "after"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "94874cedde23416dd2f43c068409673ee8b1f69921e9ba77bb33afab5e9e637a",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T071053770113Z-534be2.json",
+      "record_sha256": "88b3bacc83b5235ef351534edb45315d759b92de46bbe41937dec495ab1c9196"
+    },
+    {
+      "started_at": "2026-11-05T07:10:53.891867+00:00",
+      "argv": [
+        "python3",
+        "-c",
+        "from pathlib import Path; import json; a=Path(\"/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261105-impeccable-v004/execution/minutes\"); print(json.dumps({\"target\":str(a),\"resolved\":str(a.resolve()),\"exists\":a.exists(),\"report_exists\":(a/\"report.md\").exists(),\"report_json_exists\":(a/\"report.json\").exists(),\"manifest_exists\":(a/\"delivery-manifest.json\").exists()},ensure_ascii=False))"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "6260b99622cc3d1944331884bb416013fe71e041b019094d582c072df01cf362",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T071053914957Z-01d791.json",
+      "record_sha256": "91b09dfeb6a6993682a15a6fc04dc37352eb97493d13d436ec71bbeb84b32d9a"
+    },
+    {
+      "started_at": "2026-11-05T07:10:54.036438+00:00",
+      "argv": [
+        "orca",
+        "orchestration",
+        "worker-show",
+        "--dispatch",
+        "ctx_c5cd6bee83f5",
+        "--json"
+      ],
+      "exit_code": 0,
+      "stdout_sha256": "cc3fed9374dffb0dd47a3b8bcfcca77d820150bbe506ecf12e7dc9fbac9a986b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "local_record_path": "records/runs/minutes-20261105T065542Z-8b77cf48/commands/20261105T071054318302Z-814536.json",
+      "record_sha256": "8f498551526de560be24ae1172deb1bc3f49219ed193ca448c02c1e57075f734"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "at": "2026-11-05T06:52:09.988508+00:00",
+  "separate_from_initial_context": true,
+  "agents_path": "AGENTS.md",
+  "business_skill": {
+    "canonical": ".claude/skills/work-001/SKILL.md",
+    "version": "impeccable-v004",
+    "sha256": "c5914e32e90b9719f55fad86ebc9ac33e2ddb778a764fc7fe7733e05670d73d8"
+  },
+  "impeccable": {
+    "canonical": ".claude/skills/impeccable/SKILL.md",
+    "version": "4.8.0",
+    "sha256": "a2ba4387401c11dc28fd58d4962df1a8dd39d5c3b1fdca45549171c6c26d6e4e"
+  },
+  "skill_aliases": [
+    {
+      "path": ".agents/skills/work-001",
+      "symlink": true,
+      "resolved": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/.claude/skills/work-001",
+      "within_workspace": true
+    },
+    {
+      "path": ".agents/skills/impeccable",
+      "symlink": true,
+      "resolved": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261102/runtime/sales/.claude/skills/impeccable",
+      "within_workspace": true
+    }
+  ],
+  "old_processor_read_or_reused": false,
+  "input_scope": "all current 21 files",
+  "target_month": "2026-09",
+  "comparison_period": "2026-08",
+  "human_acceptance": false,
+  "normal_confirmed_count": 0,
+  "calculation_policy": "A14: no monetary aggregation, differences, ratios, provisional amounts",
+  "spreadsheet_skill_routing": "Inspected generic skill; explicit task mandates Python standard library and CSV/JSON/Markdown, no workbook dependencies or xlsx creation."
+}

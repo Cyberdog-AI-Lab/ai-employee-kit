@@ -63,7 +63,17 @@ const MarkdownView = (() => {
       for(let i=0;i<items.length;i++){
         const token=items[i];
         if(token.type==='inline'){tokens(token.children||[]);continue;}
-        if(token.type==='text'){append(textNode(token.content));continue;}
+        if(token.type==='text'){
+          // Keep source bytes intact while making simulated speaker labels easy
+          // to read. Stable utterance IDs remain navigable anchors in this view.
+          const speaker=context.path==='interview.md' && items[i-1]?.type==='strong_open' && items[i+1]?.type==='strong_close'
+            ? token.content.match(/^(AI|担当者役)（((sales|minutes|reconciliation)-[QA]\d+[a-z]?)）：$/) : null;
+          if(speaker && speaker[3]===context.employee){
+            const marker=element('span');anchor(marker,speaker[2]);append(marker);
+            append(textNode(speaker[1]==='AI'?'AI：':'担当者役（架空）：'));
+          } else append(textNode(token.content));
+          continue;
+        }
         if(token.type==='softbreak'){append(textNode('\n'));continue;}
         if(token.type==='hardbreak'){append(element('br'));continue;}
         if(token.type==='code_inline'){append(element('code',token.content));continue;}
@@ -110,9 +120,47 @@ const MarkdownView = (() => {
         if(token.content)append(textNode(token.content));
       }
     }
-    tokens(parser.parse(text,{}));
+    const parsed=parser.parse(text,{});
+    // Fold only the known simulated-interview audit preamble. Keep every
+    // original token accessible, and leave source/download bytes untouched.
+    const auditPreamble=context.path==='interview.md' && ['sales','minutes','reconciliation'].includes(context.employee)
+      && parsed[0]?.tag==='h1' && parsed[0]?.type==='heading_open'
+      && parsed[1]?.content.endsWith('仕事を聞き取る模擬対話')
+      && parsed[3]?.type==='paragraph_open' && parsed[5]?.type==='paragraph_close'
+      && parsed[4]?.content.includes('実際の利用者の発言ではありません。')
+      && parsed[4]?.content.includes('proposed（模擬条件）')
+      && parsed[6]?.type==='paragraph_open' && parsed[8]?.type==='paragraph_close'
+      && ['records/dialogue.json','records/answers.json','records/definition.md'].every(path=>
+        parsed[7]?.children?.some(token=>token.type==='link_open' && token.attrGet('href')===path))
+      && parsed[9]?.type==='heading_open' && parsed[9]?.tag==='h2';
+    if(auditPreamble){
+      tokens(parsed.slice(0,3));
+      append(element('p','架空の担当者とAIによる例です。実際の人の承認ではありません。'));
+      const details=element('details');details.className='md-frontmatter md-interview-context';
+      details.append(element('summary','この会話について・確認記録'));append(details);
+      stack.push(details);tokens(parsed.slice(3,9));stack.pop();
+      tokens(parsed.slice(9));
+    }else tokens(parsed);
     return fragment;
   }
-  return {render,resolveLink,route};
+  function renderConversation(questions, document) {
+    const root=document.createDocumentFragment();
+    const make=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el;};
+    root.append(make('h1','仕事を聞く会話'));
+    root.append(make('p','聞き手AIと、架空の業務担当者を演じる別のAIが、実際にやり取りした模擬対話です。人の発言・承認・検収ではありません。'));
+    root.append(make('p','本文と順序を変えずに表示しています。出所や整理の記録は「全文ソース」と「版・確認の記録」で確認できます。'));
+    questions.forEach((q,i)=>{
+      const article=make('section','');
+      for(const [label,text,id] of [['聞き手AI',q.question,q.question_id],['担当者役のAI（架空）',q.answer,q.answer_id]]){
+        const heading=make('h2',`${i+1} · ${label}`);
+        if(id)heading.setAttribute('data-md-anchor',id);
+        const body=make('div',text);body.className='conversation-utterance';
+        article.append(heading,body);
+      }
+      root.append(article);
+    });
+    return root;
+  }
+  return {render,renderConversation,resolveLink,route};
 })();
 if(typeof module!=='undefined')module.exports=MarkdownView;

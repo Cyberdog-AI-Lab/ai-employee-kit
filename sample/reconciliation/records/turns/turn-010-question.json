@@ -1,0 +1,106 @@
+{
+  "case": "case03",
+  "turn": 10,
+  "text": "ここまでをまとめます。まず任せるのは、毎回指定された架空の請求・入金資料と基準の日を使い、手順書をよりどころに確認資料を作る仕事です。請求と入金の番号、取引先と名義、日付、金額と残額、合いそうな理由や保留理由を示し、入金の見つからない請求や対応先の分からない入金も残します。\n候補が複数のものや根拠のない差額は関係する請求・入金を保留にし、分かる部分は進めます。原表との合計、二重利用、取引先の取り違えを確かめ、手数料と実入金は分けます。合計が合わなければ完成扱いにせず、元表と差額を残してあなたへ知らせ、経理責任者に確認してもらいます。\n原本と前の結果は保持し、銀行接続、会計消込、請求・督促、取引先連絡、外部送信はしません。方法の変更は経理責任者と相談し、あなたが記録します。今回の手順書適用に追加の確認が必要かは、まだ確認待ちとして残します。この理解で意味を取り違えたところや、抜けている大事な点はありますか？",
+  "known_sources": [
+    {
+      "type": "prior_answer",
+      "id": "case03:answer:001",
+      "sha256": "f3c00543d6d49158e0dcf9ae2143b882e1f018f729443f940c7fffb7dd173041"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case03:answer:002",
+      "sha256": "fd335779d4d271f0658f05bcf7917c9cc2ccf8ed9e8f885b9be68e5d39c84b3b"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case03:answer:003",
+      "sha256": "ae19b888166f550aebb9de8150f5d41b59c0626a8365190c59148d823578228f"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case03:answer:004",
+      "sha256": "4f80957802cdcc7f6b48c34678da1a7d8b79daaa44494c84df1fe22471991f56"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case03:answer:005",
+      "sha256": "5c166a19536d61655aa49b302d21de21a095175f1298d1cd17bc6fe349d9fbf1"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case03:answer:006",
+      "sha256": "5fc7d7fdd4a58643dae8defb2105ebebea0ef4ef8cd65dfffb59fc74bbd90eea"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case03:answer:007",
+      "sha256": "807e6daaa99bc9ec0c28923347425a4a6f546374cd6f575a833e91c2424e77d8"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case03:answer:008",
+      "sha256": "6a9b59f626ecd3cfca79ed1b7e53f27fa51d8f979219eb1c3f35eb82a5456a07"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case03:answer:009",
+      "sha256": "1f0d507ab9651aee47ccb8de865c867b7e5bd1ad865ee90c045abb41b60033a5"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/reconciliation/inputs/README.md",
+      "sha256": "00f813cc92ac2a5c92cc1f31d4363e24db9fd7fdf23ebd81b9ea9e43c3b94a78",
+      "read_at": "2026-11-04T13:12:40.053620+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case03:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/reconciliation/inputs/bank-credits.csv",
+      "sha256": "8ab3e44f92e4f3b3449aa5013e6c0ecd58736b59b40ae908d7d5b5e960bb6004",
+      "read_at": "2026-11-04T13:12:40.053620+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case03:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/reconciliation/inputs/customers.csv",
+      "sha256": "a6fe4916259bfc81947fd8060dd07de1c37482cc84405aa531902aec94e2fef6",
+      "read_at": "2026-11-04T13:12:40.053620+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case03:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/reconciliation/inputs/invoices.csv",
+      "sha256": "63dca5233515d2132f482188799ee5d7a713b6e1e020e96eca477cbd8ca707af",
+      "read_at": "2026-11-04T13:12:40.053620+00:00",
+      "read_scope": "first 5 lines; full file content hash only",
+      "disclosure_ref": "case03:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/reconciliation/inputs/manifest.json",
+      "sha256": "11d2cebcc03c73b2d4f9401a6656c6dfc5b999003d96bf9026c5a17102624106",
+      "read_at": "2026-11-04T13:12:40.053620+00:00",
+      "read_scope": "manifest initial metadata only; full file hash",
+      "disclosure_ref": "case03:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/reconciliation/inputs/matching-rules.md",
+      "sha256": "105ef9b70a54a3fed5d490d8ebfba62ff6d7e7f234366c5bbdfc57779a400987",
+      "read_at": "2026-11-04T13:12:40.053620+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case03:answer:003"
+    }
+  ],
+  "reason": "回答された確認資料作成の範囲・成果・保留と検算失敗・禁止操作・未決の手順書適用をまとめ、実際の模擬回答で意味を確かめるため。",
+  "ledger_before_sha256": "c91c7bab4047f17bcb3c470cbe81f7bb292da774ef07d0585036b4176d366dd0",
+  "native_session_id": "01a1a6a3-6689-7600-b4b2-ee9bfb013b27",
+  "created_at": "2026-11-04T13:32:52.874904+00:00",
+  "simulation": true,
+  "notice": "別のAIとの模擬ヒアリング。実際の人間との会話ではない。"
+}

@@ -1,36 +1,11 @@
-# KITで作成したAI社員
+# 任せる仕事と、受け取れる成果
 
-**各フォルダが1人分の完成したAI社員です。** フォルダを開くと、AGENTS.md、Codexが発見するスキル、架空入力、実際の成果物、現行ヒアリングを一緒に確認できます。
+別セッションの聞き手AIと担当者役AIによる模擬ヒアリングを、そのまま保持しています。AIが整理した台帳、新しく生成した社員定義、実際に処理した成果へ順に進めます。人の発言・承認・検収ではありません。
 
-| AI社員 | 仕事 | 設定 | ヒアリング・成果物・使い方 |
-| --- | --- | --- | --- |
-| 店舗売上の見渡し担当 | 4店舗・3か月の売上と返品の照合 | [AGENTS](sales/AGENTS.md)・[Skill](sales/.claude/skills/work-001/SKILL.md) | [sales/](sales/README.md) |
-| 会議引継ぎ担当 | 決定・変更・宿題と未解決事項の整理 | [AGENTS](minutes/AGENTS.md)・[Skill](minutes/.claude/skills/work-002/SKILL.md) | [minutes/](minutes/README.md) |
-| 請求・入金照合担当 | 入金候補、未回収、確認事項の整理 | [AGENTS](reconciliation/AGENTS.md)・[Skill](reconciliation/.claude/skills/work-001/SKILL.md) | [reconciliation/](reconciliation/README.md) |
+| 担当 | 今回の成果と確認事項 |
+| --- | --- |
+| [店舗売上の見渡し担当](sales/README.md) | 資料の揃いと確認26件を整理。対象・比較月21件、対象外5件。金額集計は保留。原資料から31項目を照合。 |
+| [会議引継ぎ担当](minutes/README.md) | 宿題24件、決定12件、確認9件を整理。担当・期限の未定や食い違いはそのまま。原資料から65項目を照合。 |
+| [請求と入金を照合する経理担当](reconciliation/README.md) | 請求100件を照合済み74・保留19・未入金7に整理。原資料から109項目を照合。最終判断・帳簿変更は人の仕事。 |
 
-```text
-sample/
-├── sales/
-├── minutes/
-└── reconciliation/
-    ├── AGENTS.md
-    ├── CLAUDE.md
-    ├── .agents/skills/work-001/SKILL.md  ← 同じ社員内の正本を参照
-    ├── .claude/skills/work-001/SKILL.md  ← スキルの正本
-    ├── interview.md                    ← 現行の質問・回答・未決
-    ├── inputs/                         ← 架空の入力原本
-    ├── outputs/<run-id>/               ← 実際に作成したレポート
-    ├── records/definition.md          ← 実行に必要な版と確認方法
-    ├── sample.json                     ← 現行版と成果物の対応
-    └── bundle-manifest.json            ← コピー検査用のハッシュ
-```
-
-同じ構成を3社員に使います。`sample/<社員>/` 全体をKIT外へコピーし、そこを開いた新しいCodex会話で使います。各READMEに実行条件があります。隠しディレクトリを含むコピーと静的検査はKITの次のコマンドで行えます（Python 3.10+と `scripts/requirements-validation.txt` のPyYAMLが必要）。
-
-```sh
-python3 scripts/prepare_sample_workspace.py minutes /path/outside-kit/minutes-employee
-```
-
-保存先は新しいフォルダを指定してください。コピーだけでは仕事を実行しません。過去のヒアリング・許可は履歴であり、新しい依頼を代替しません。全例が模擬回答と架空入力による試験用で、人の検収は未実施です。
-
-過去の草稿・生成記録・実行ログ・画面や検証の詳細は [Gitの保存済み版](https://github.com/Cyberdog-AI-Lab/ai-employee-kit/tree/8ed9ba51a3bf66ab8f8a009e6fbc3551b23394c1/sample) から回復できます。最新の入力37ファイル・成果物7ファイルはそのまま残しています。新しい実行の記録や必要なコードは実行時に作成します。現行の検証範囲は [検証記録](../docs/validation.md) を参照してください。
+上記の照合は実行担当とは別の統合担当が行った検算です。通常confirmedは0、人の検収はfalseです。原入力と対話を変更せず、今回の成果に旧runの出力を混在させていません。

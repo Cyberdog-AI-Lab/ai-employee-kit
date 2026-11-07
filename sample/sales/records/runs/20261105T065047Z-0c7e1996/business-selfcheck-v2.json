@@ -1,0 +1,229 @@
+{
+  "run_id": "20261105T065047Z-0c7e1996",
+  "at": "2026-11-05T06:57:13.338118+00:00",
+  "scope": "業務自己検査。独立検算・実ブラウザ検証ではない。",
+  "business_directory": "outputs/20261105T065047Z-0c7e1996/business-v2",
+  "checks": [
+    {
+      "name": "全CSV原行の重複なし",
+      "passed": true,
+      "detail": 5980
+    },
+    {
+      "name": "全CSV原行・原記載・空欄の完全一致",
+      "passed": true,
+      "detail": {
+        "rows": 5980,
+        "cells_compared": 46918
+      }
+    },
+    {
+      "name": "売上の全原行保持",
+      "passed": true,
+      "detail": 5770
+    },
+    {
+      "name": "売上期間区分",
+      "passed": true,
+      "detail": {
+        "照合用・期間外": 1920,
+        "比較月": 1926,
+        "対象月": 1924
+      }
+    },
+    {
+      "name": "売上CSV原値照合",
+      "passed": true,
+      "detail": 5770
+    },
+    {
+      "name": "返品の全原行保持",
+      "passed": true,
+      "detail": 72
+    },
+    {
+      "name": "返品期間区分",
+      "passed": true,
+      "detail": {
+        "照合用・期間外": 28,
+        "比較月": 28,
+        "対象月": 16
+      }
+    },
+    {
+      "name": "返品CSV原値照合",
+      "passed": true,
+      "detail": 72
+    },
+    {
+      "name": "数量空欄が補完されず質問に対応",
+      "passed": true,
+      "detail": [
+        "inputs/sales/2026-07-S01.csv:L410",
+        "inputs/sales/2026-08-S03.csv:L22",
+        "inputs/sales/2026-09-S04.csv:L324"
+      ]
+    },
+    {
+      "name": "重複IDの全候補を保持",
+      "passed": true,
+      "detail": {
+        "groups": 10,
+        "rows": 20
+      }
+    },
+    {
+      "name": "質問と原行の相互対応",
+      "passed": true,
+      "detail": 26
+    },
+    {
+      "name": "質問の原行参照が実在",
+      "passed": true,
+      "detail": 26
+    },
+    {
+      "name": "補助根拠の参照が実在",
+      "passed": true,
+      "detail": 26
+    },
+    {
+      "name": "返品照合候補を全売上から照合",
+      "passed": true,
+      "detail": 72
+    },
+    {
+      "name": "未照合返品が質問に対応",
+      "passed": true,
+      "detail": [
+        "inputs/returns/returns.csv:L70",
+        "inputs/returns/returns.csv:L71",
+        "inputs/returns/returns.csv:L72"
+      ]
+    },
+    {
+      "name": "月跨ぎ返品を保持",
+      "passed": true,
+      "detail": [
+        {
+          "return_id": "R021",
+          "period": "比較月",
+          "source": "inputs/returns/returns.csv:L22",
+          "sale_refs": [
+            "inputs/sales/2026-07-S03.csv:L459"
+          ]
+        },
+        {
+          "return_id": "R028",
+          "period": "比較月",
+          "source": "inputs/returns/returns.csv:L29",
+          "sale_refs": [
+            "inputs/sales/2026-07-S04.csv:L469"
+          ]
+        },
+        {
+          "return_id": "R035",
+          "period": "対象月",
+          "source": "inputs/returns/returns.csv:L36",
+          "sale_refs": [
+            "inputs/sales/2026-08-S01.csv:L479"
+          ]
+        },
+        {
+          "return_id": "R062",
+          "period": "照合用・期間外",
+          "source": "inputs/returns/returns.csv:L63",
+          "sale_refs": [
+            "inputs/sales/2026-09-S01.csv:L451"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "店別期間のファイル範囲と行数",
+      "passed": true,
+      "detail": 12
+    },
+    {
+      "name": "対象月・比較月4店舗の8ファイル",
+      "passed": true,
+      "detail": 8
+    },
+    {
+      "name": "明示対応表以外の店舗商品を推定しない",
+      "passed": true,
+      "detail": {
+        "unmapped_store_rows": 1,
+        "unmapped_product_rows": 3
+      }
+    },
+    {
+      "name": "金額集計をゼロに置換しない",
+      "passed": true,
+      "detail": {
+        "amount_status": "未集計"
+      }
+    },
+    {
+      "name": "処理コードに金額演算なし",
+      "passed": true,
+      "detail": {
+        "numeric_calls": [
+          "int(d['quantity'])",
+          "int(matches[0]['values']['quantity'])"
+        ],
+        "scope": "静的検査・価格は文字列の一致比較のみ。数量は返品超過の大小比較のみ。"
+      }
+    },
+    {
+      "name": "人の検収・通常confirmedを昇格しない",
+      "passed": true,
+      "detail": {
+        "human_acceptance": false,
+        "normal_confirmed_count": 0
+      }
+    },
+    {
+      "name": "確認対象原行一覧の重複・漏れなし",
+      "passed": true,
+      "detail": 35
+    },
+    {
+      "name": "要約件数と明細一致",
+      "passed": true,
+      "detail": {
+        "sales": 5770,
+        "returns": 72,
+        "issues": 26,
+        "all_csv_rows": 5980
+      }
+    },
+    {
+      "name": "inputs実行後hash不変",
+      "passed": true,
+      "detail": 21
+    },
+    {
+      "name": "definitions実行後hash不変",
+      "passed": true,
+      "detail": 6
+    },
+    {
+      "name": "preserved_interview_records実行後hash不変",
+      "passed": true,
+      "detail": 4
+    },
+    {
+      "name": "生成stagehash不変",
+      "passed": true,
+      "detail": "83babffbbc6ee8e00d06e77a1b883c687ca290db90e620ae52dcdfb0d7bd9faf"
+    }
+  ],
+  "passed": 28,
+  "failed": 0,
+  "all_passed": true,
+  "raw_cells_compared": 46918,
+  "human_acceptance": false,
+  "normal_confirmed_count": 0,
+  "browser_verification": "未実施（coordinator担当）"
+}

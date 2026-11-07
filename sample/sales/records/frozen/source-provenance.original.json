@@ -1,0 +1,539 @@
+{
+  "simulation": true,
+  "notice": "別sessionのAI模擬回答者との追加ヒアリング。実際の人間との会話ではない。通常confirmed=0、人の検収false。",
+  "case": "case01",
+  "revision": "015-supplement01",
+  "created_at": "2026-11-04T14:51:30.784070+00:00",
+  "human_acceptance": false,
+  "normal_confirmed_count": 0,
+  "sources": {
+    "case01:answer:005": {
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview/case01/turn-005-answer-original.json",
+      "preserved_copy": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview-corrections/case01-v014/turn-005-answer-original.json",
+      "sha256": "a67a95b1316757a5722c24505ef65e2ae68442efccc5c52403533152a9550d7e",
+      "question_sha256": "c6dd8b64d4994ead4e4932848008256150b53f25c2a1ba9d9b83d754902780f0",
+      "created_at": "2026-11-04T13:13:20.876472+00:00",
+      "role": "AIによる架空の業務担当者",
+      "human": false,
+      "text": "1. その計算の扱いが普段と合っているかは、今は分かりません。経理に確認して、店の記録について分からないところは店舗にも聞きます。\n2. 頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。",
+      "text_pointer": "/text"
+    },
+    "case01:answer:010": {
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview/case01/turn-010-answer-original.json",
+      "preserved_copy": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview-corrections/case01-v014/turn-010-answer-original.json",
+      "sha256": "accf8a31bc64e9385eeb33307792f94ac687fb659ef56938d2d61581bc76a96b",
+      "question_sha256": "28498138e6fc79851d5997fa56e1b475f54bda5199cc238d51740ce394aaaf70",
+      "created_at": "2026-11-04T13:30:49.790407+00:00",
+      "role": "AIによる架空の業務担当者",
+      "human": false,
+      "text": "1. 期間はその都度伝えます。月全体を見るなら何年何月分、複数月や月の途中までなら何月何日から何月何日まで、と伝えます。比較する方の期間も同じです。範囲がはっきりしていなければ私に聞いてください。\n2. はい、その金額を含めてよいかも確認待ちにしてください。重複なのか、どの売上の返品なのかは店舗や経理に確かめます。元の行と金額は残し、まだ集計に入れていない分があると分かるようにしてほしいです。",
+      "text_pointer": "/text"
+    },
+    "case01:answer:014": {
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview-supplement-sales/interviewer/canonical/case01-v015/turn-014-answer-original.json",
+      "sha256": "6e4a6dda8ed9a8982b7ac2fe3ba8a1efdce3eee46ea91e5edf0f09ad8b4c35a9",
+      "question_sha256": "f9bba483aaf368aedf9f9431e6ee5e9b31dd535aaff842a21d5b0197414f9249",
+      "created_at": "2026-11-04T14:44:59.350450+00:00",
+      "role": "AIによる架空の業務担当者",
+      "native_session_id": "01a1a6a2-c072-7000-a424-582da50182b8",
+      "human": false,
+      "text": "まず、4店舗分の資料が揃っているかと、店ごとに確認が必要な行をまとめてほしいです。元の行の数字はそのまま見られるようにして、数量の空欄や重複らしいもの、結び付かない返品などを、何を店や経理に聞けばよいか分かる表にしてください。値引きや税込の扱いが分からない金額は、今は合計せず確認待ちにしておいてください。その表を見て私から確認し、分かったら店別と全体の売上をまとめたいです。",
+      "text_pointer": "/text",
+      "provenance_metadata_as_received": {
+        "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview-supplement-sales/respondent/provenance.json",
+        "sha256": "eb042310abef95edc1c08180d0d2a4a468144655816ce2b1c496f2fca3fa6ca2",
+        "same_session_prior_generation_disclosed": true,
+        "source_of_new_preference": "今回の実質問に対し回答者役AIが作成した架空の担当者の希望。人間の実回答ではない。",
+        "interpretation": "未確認の金額を今は合計せず、原行と確認事項をまとめたいという模擬希望。CSVの税・値引条件を調査・確認した証拠、正式な計算条件の承認、人の検収ではない。"
+      },
+      "scenario_sources_are_metadata_only_not_read_by_interviewer": true
+    }
+  },
+  "runtime_parameters": {
+    "input_materials": {
+      "parent_answer_ref": "case01:answer:005",
+      "source_ref": [
+        "case01:answer:005"
+      ],
+      "initial_definition_source": "case01:answer:005",
+      "fields": {
+        "name": {
+          "source_ref": [
+            "case01:answer:005"
+          ],
+          "origin": "模擬回答の意味を表す既存AI項目名。新しい呼称回答ではない。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            }
+          ]
+        },
+        "type": {
+          "source_ref": [
+            "case01:answer:005"
+          ],
+          "origin": "既存AIの型・表記案。根拠の意味回答と区別し、技術形式への回答や承認とは扱わない。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            }
+          ]
+        },
+        "unit": {
+          "source_ref": [
+            "case01:answer:005"
+          ],
+          "origin": "既存AIの単位表記。nullは単位の明示回答ではなく、空値のまま保持。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            }
+          ]
+        },
+        "required": {
+          "source_ref": [
+            "case01:answer:005"
+          ],
+          "origin": "原回答で依頼時に伝える指定項目を既存AIが必須・条件付き必須として整理。proposedのまま保持。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            }
+          ]
+        },
+        "acquisition": {
+          "source_ref": [
+            "case01:answer:005"
+          ],
+          "origin": "原回答の「頼むとき」「その都度」を既存AIが毎回の依頼と要約。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            }
+          ]
+        },
+        "validation": {
+          "source_ref": [
+            "case01:answer:005"
+          ],
+          "origin": "既存AIの確認手順・形式化。原回答の業務意味と区別し、新しい検証方式の承認とは扱わない。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            }
+          ],
+          "derivation_note": "資料が一意か・利用範囲内かの検証文は第5回答の資料指定を受けた既存AIの確認案。第5回答で新たなアクセス権・利用範囲が確定したとは扱わない。"
+        },
+        "missing_action": {
+          "source_ref": [
+            "case01:answer:005"
+          ],
+          "origin": "原回答の不足・不明確時は本人へ確認する意味を既存AIが整理。推定しない・実行を始めないという書き方も既存AI整理であり新しい逐語回答ではない。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            }
+          ]
+        }
+      }
+    },
+    "target_month": {
+      "parent_answer_ref": "case01:answer:005",
+      "source_ref": [
+        "case01:answer:005",
+        "case01:answer:010"
+      ],
+      "initial_definition_source": "case01:answer:005",
+      "fields": {
+        "name": {
+          "source_ref": [
+            "case01:answer:005",
+            "case01:answer:010"
+          ],
+          "origin": "模擬回答の意味を表す既存AI項目名。新しい呼称回答ではない。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            },
+            {
+              "source_ref": "case01:answer:010",
+              "segment": "text paragraph 1",
+              "quote": "期間はその都度伝えます。月全体を見るなら何年何月分、複数月や月の途中までなら何月何日から何月何日まで、と伝えます。比較する方の期間も同じです。範囲がはっきりしていなければ私に聞いてください。"
+            }
+          ]
+        },
+        "type": {
+          "source_ref": [
+            "case01:answer:010"
+          ],
+          "origin": "既存AIの型・表記案。根拠の意味回答と区別し、技術形式への回答や承認とは扱わない。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:010",
+              "segment": "text paragraph 1",
+              "quote": "期間はその都度伝えます。月全体を見るなら何年何月分、複数月や月の途中までなら何月何日から何月何日まで、と伝えます。比較する方の期間も同じです。範囲がはっきりしていなければ私に聞いてください。"
+            }
+          ]
+        },
+        "unit": {
+          "source_ref": [
+            "case01:answer:010"
+          ],
+          "origin": "既存AIの単位表記。原回答の業務上の期間・対象の表現から整理した案。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:010",
+              "segment": "text paragraph 1",
+              "quote": "期間はその都度伝えます。月全体を見るなら何年何月分、複数月や月の途中までなら何月何日から何月何日まで、と伝えます。比較する方の期間も同じです。範囲がはっきりしていなければ私に聞いてください。"
+            }
+          ]
+        },
+        "required": {
+          "source_ref": [
+            "case01:answer:005"
+          ],
+          "origin": "原回答で依頼時に伝える指定項目を既存AIが必須・条件付き必須として整理。proposedのまま保持。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            }
+          ]
+        },
+        "acquisition": {
+          "source_ref": [
+            "case01:answer:005",
+            "case01:answer:010"
+          ],
+          "origin": "原回答の「頼むとき」「その都度」を既存AIが毎回の依頼と要約。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            },
+            {
+              "source_ref": "case01:answer:010",
+              "segment": "text paragraph 1",
+              "quote": "期間はその都度伝えます。月全体を見るなら何年何月分、複数月や月の途中までなら何月何日から何月何日まで、と伝えます。比較する方の期間も同じです。範囲がはっきりしていなければ私に聞いてください。"
+            }
+          ]
+        },
+        "validation": {
+          "source_ref": [
+            "case01:answer:010"
+          ],
+          "origin": "既存AIの確認手順・形式化。原回答の業務意味と区別し、新しい検証方式の承認とは扱わない。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:010",
+              "segment": "text paragraph 1",
+              "quote": "期間はその都度伝えます。月全体を見るなら何年何月分、複数月や月の途中までなら何月何日から何月何日まで、と伝えます。比較する方の期間も同じです。範囲がはっきりしていなければ私に聞いてください。"
+            }
+          ]
+        },
+        "missing_action": {
+          "source_ref": [
+            "case01:answer:005",
+            "case01:answer:010"
+          ],
+          "origin": "原回答の不足・不明確時は本人へ確認する意味を既存AIが整理。推定しない・実行を始めないという書き方も既存AI整理であり新しい逐語回答ではない。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            },
+            {
+              "source_ref": "case01:answer:010",
+              "segment": "text paragraph 1",
+              "quote": "期間はその都度伝えます。月全体を見るなら何年何月分、複数月や月の途中までなら何月何日から何月何日まで、と伝えます。比較する方の期間も同じです。範囲がはっきりしていなければ私に聞いてください。"
+            }
+          ]
+        }
+      }
+    },
+    "comparison_period": {
+      "parent_answer_ref": "case01:answer:005",
+      "source_ref": [
+        "case01:answer:005",
+        "case01:answer:010"
+      ],
+      "initial_definition_source": "case01:answer:005",
+      "fields": {
+        "name": {
+          "source_ref": [
+            "case01:answer:005",
+            "case01:answer:010"
+          ],
+          "origin": "模擬回答の意味を表す既存AI項目名。新しい呼称回答ではない。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            },
+            {
+              "source_ref": "case01:answer:010",
+              "segment": "text paragraph 1",
+              "quote": "期間はその都度伝えます。月全体を見るなら何年何月分、複数月や月の途中までなら何月何日から何月何日まで、と伝えます。比較する方の期間も同じです。範囲がはっきりしていなければ私に聞いてください。"
+            }
+          ]
+        },
+        "type": {
+          "source_ref": [
+            "case01:answer:010"
+          ],
+          "origin": "既存AIの型・表記案。根拠の意味回答と区別し、技術形式への回答や承認とは扱わない。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:010",
+              "segment": "text paragraph 1",
+              "quote": "期間はその都度伝えます。月全体を見るなら何年何月分、複数月や月の途中までなら何月何日から何月何日まで、と伝えます。比較する方の期間も同じです。範囲がはっきりしていなければ私に聞いてください。"
+            }
+          ]
+        },
+        "unit": {
+          "source_ref": [
+            "case01:answer:010"
+          ],
+          "origin": "既存AIの単位表記。原回答の業務上の期間・対象の表現から整理した案。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:010",
+              "segment": "text paragraph 1",
+              "quote": "期間はその都度伝えます。月全体を見るなら何年何月分、複数月や月の途中までなら何月何日から何月何日まで、と伝えます。比較する方の期間も同じです。範囲がはっきりしていなければ私に聞いてください。"
+            }
+          ]
+        },
+        "required": {
+          "source_ref": [
+            "case01:answer:005"
+          ],
+          "origin": "原回答で依頼時に伝える指定項目を既存AIが必須・条件付き必須として整理。proposedのまま保持。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            }
+          ]
+        },
+        "acquisition": {
+          "source_ref": [
+            "case01:answer:005",
+            "case01:answer:010"
+          ],
+          "origin": "原回答の「頼むとき」「その都度」を既存AIが毎回の依頼と要約。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            },
+            {
+              "source_ref": "case01:answer:010",
+              "segment": "text paragraph 1",
+              "quote": "期間はその都度伝えます。月全体を見るなら何年何月分、複数月や月の途中までなら何月何日から何月何日まで、と伝えます。比較する方の期間も同じです。範囲がはっきりしていなければ私に聞いてください。"
+            }
+          ]
+        },
+        "validation": {
+          "source_ref": [
+            "case01:answer:010"
+          ],
+          "origin": "既存AIの確認手順・形式化。原回答の業務意味と区別し、新しい検証方式の承認とは扱わない。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:010",
+              "segment": "text paragraph 1",
+              "quote": "期間はその都度伝えます。月全体を見るなら何年何月分、複数月や月の途中までなら何月何日から何月何日まで、と伝えます。比較する方の期間も同じです。範囲がはっきりしていなければ私に聞いてください。"
+            }
+          ]
+        },
+        "missing_action": {
+          "source_ref": [
+            "case01:answer:005",
+            "case01:answer:010"
+          ],
+          "origin": "原回答の不足・不明確時は本人へ確認する意味を既存AIが整理。推定しない・実行を始めないという書き方も既存AI整理であり新しい逐語回答ではない。",
+          "existing_value_unchanged": true,
+          "evidence_segments": [
+            {
+              "source_ref": "case01:answer:005",
+              "segment": "text paragraph 2",
+              "quote": "頼むときに使う資料と、何月分をどの期間と比べたいかを伝えます。書き忘れていたら、決めずに私に確認してください。"
+            },
+            {
+              "source_ref": "case01:answer:010",
+              "segment": "text paragraph 1",
+              "quote": "期間はその都度伝えます。月全体を見るなら何年何月分、複数月や月の途中までなら何月何日から何月何日まで、と伝えます。比較する方の期間も同じです。範囲がはっきりしていなければ私に聞いてください。"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "interpretation": "runtime_parametersの項目別出典はcase01-v014から変更せず継承。今回追加する業務上の希望は、別sessionから実際に受領した原回答014の範囲だけであり、sourcesとsupplementに区別して記録する。型・単位・検証式等の既存AI整理を模擬回答者の逐語回答や人の承認にしない。回答や実行時値を補作せず、原回答で解消されていない欄仕様・数量・採否等は未決のまま保つ。",
+  "source_exclusions": {
+    "later_answer_scope": "010は期間の表し方と不明な金額の保留。使う資料の再指定・再確認ではない。",
+    "final_simulated_confirmation": "既存の最終模擬確認は変更しない。元の定義根拠の代用にはしない。"
+  },
+  "inherited_provenance": {
+    "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview-corrections/case01-v014/source-provenance.json",
+    "sha256": "1fb1b0640fd199d4dea25adb43ba445b964679ec1446f6b2924f33d1f4d6c967",
+    "runtime_parameter_provenance_unchanged": true
+  },
+  "supplement": {
+    "context": {
+      "simulation": true,
+      "notice": "別sessionのAI模擬回答者との追加ヒアリング。実際の人間との会話ではない。通常confirmed=0、人の検収false。",
+      "turn": 14,
+      "task_id": "task_3e15b640a1d5",
+      "dispatch_id": "ctx_a90163f98139",
+      "recorded_at": "2026-11-04T14:51:30.784070+00:00",
+      "source_answer_id": "case01:answer:014",
+      "source_answer_sha256": "6e4a6dda8ed9a8982b7ac2fe3ba8a1efdce3eee46ea91e5edf0f09ad8b4c35a9",
+      "source_question_sha256": "f9bba483aaf368aedf9f9431e6ee5e9b31dd535aaff842a21d5b0197414f9249",
+      "previous_canonical": {
+        "root": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview-corrections/case01-v014",
+        "version": "014-reference-correction01",
+        "hashes": {
+          "answers.json": "845324a160d9211c82b4bf9dea337cdc712e0f1447ca778383dc0a55d63e0a22",
+          "handoff.json": "89592dd7b49f27fbace92f36227529a1ecd9d04b87316e546b509aee563213e2",
+          "dialogue.json": "f07d58d27871701d8c76ede24b4d61e7d26dcd8ddcd80001c6d33be3a57f7a1e",
+          "interview.md": "082cf6a5be30d0f9bf64b38f1061bcdaec033f608508c6d2203f63e45be2f076",
+          "source-provenance.json": "1fb1b0640fd199d4dea25adb43ba445b964679ec1446f6b2924f33d1f4d6c967",
+          "frozen-hashes.json": "329aca1e04af9d7dbaf64ee209d824efdc4fbdee2ef37c54e5c07fc2dec2f8d1"
+        }
+      },
+      "history_context": "生成後の独立レビューで「欄仕様を本人が未確認のまま、担当者として今何を望むか」が不足として報告され、新Dispatchで追加質問した。旧生成物や旧成果は本担当では読んでいない。",
+      "interpretation": "まず原行と確認事項を整理し、値引きや税込の扱いが分からない金額は今は合計しない。試算希望・欄仕様確認・未知数量/採否の決定には読み替えない。",
+      "affected_ids": [
+        "EMP-002",
+        "EMP-006",
+        "EMP-008",
+        "SKL-006",
+        "SKL-007",
+        "SKL-009",
+        "SKL-010"
+      ],
+      "runtime_parameters_semantics_changed": false,
+      "generation_performed_in_this_dispatch": false,
+      "placement_performed_in_this_dispatch": false,
+      "business_execution_performed_in_this_dispatch": false,
+      "prior_GEN_scope": "既存GEN値とgeneration_performed等は旧ヒアリング時点/本担当の未実施を保持。別担当の生成状況はこの追加台帳で実測・更新していない。",
+      "summary_reconfirmation": {
+        "performed": false,
+        "reason": "現在の希望と保留する金額、本人が確認してから集計する順序が明示されている。同じ意味の要約再確認は不要。"
+      },
+      "human_acceptance": false,
+      "normal_confirmed_count": 0
+    },
+    "entry_updates": {
+      "EMP-002": {
+        "summary": "欄仕様が未確認の現在は、まず4店舗分の資料の揃い具合と店別の確認が必要な原行を整理することを希望。値引きや税込の扱いが分からない金額は今は合計せず、本人が確認して分かった後に店別と全体の売上をまとめたい。",
+        "source_ref": "case01:answer:014",
+        "source_pointer": "/text",
+        "status": "proposed",
+        "source_text": "まず、4店舗分の資料が揃っているかと、店ごとに確認が必要な行をまとめてほしいです。元の行の数字はそのまま見られるようにして、数量の空欄や重複らしいもの、結び付かない返品などを、何を店や経理に聞けばよいか分かる表にしてください。値引きや税込の扱いが分からない金額は、今は合計せず確認待ちにしておいてください。その表を見て私から確認し、分かったら店別と全体の売上をまとめたいです。"
+      },
+      "EMP-006": {
+        "summary": "まず4店舗分の資料の揃い具合と、店ごとの確認が必要な行を見られる表を希望。元の行の数字をそのまま示し、店舗や経理に何を聞けばよいかを分かるようにする。",
+        "source_ref": "case01:answer:014",
+        "source_pointer": "/text",
+        "status": "proposed",
+        "source_text": "まず、4店舗分の資料が揃っているかと、店ごとに確認が必要な行をまとめてほしいです。元の行の数字はそのまま見られるようにして、数量の空欄や重複らしいもの、結び付かない返品などを、何を店や経理に聞けばよいか分かる表にしてください。値引きや税込の扱いが分からない金額は、今は合計せず確認待ちにしておいてください。その表を見て私から確認し、分かったら店別と全体の売上をまとめたいです。"
+      },
+      "EMP-008": {
+        "summary": "数量空欄・重複らしい行・結び付かない返品等を原行の数字を保持して確認事項にする。値引きや税込の扱いが分からない金額は今は合計せず確認待ちとし、本人から店舗や経理へ確認する。",
+        "source_ref": "case01:answer:014",
+        "source_pointer": "/text",
+        "status": "proposed",
+        "source_text": "まず、4店舗分の資料が揃っているかと、店ごとに確認が必要な行をまとめてほしいです。元の行の数字はそのまま見られるようにして、数量の空欄や重複らしいもの、結び付かない返品などを、何を店や経理に聞けばよいか分かる表にしてください。値引きや税込の扱いが分からない金額は、今は合計せず確認待ちにしておいてください。その表を見て私から確認し、分かったら店別と全体の売上をまとめたいです。"
+      },
+      "SKL-006": {
+        "summary": "今回の欄仕様が未確認である間の現在の希望は、先に4店舗分の資料の揃い具合と確認が必要な原行を整理すること。元の行の数字を保持し、数量空欄・重複らしい行・結び付かない返品等について店や経理へ聞く内容を表にする。値引きや税込の扱いが分からない金額は今は合計せず確認待ちとする。本人が表を見て確認し、分かった後に店別と全体の売上をまとめたい。",
+        "source_ref": "case01:answer:014",
+        "source_pointer": "/text",
+        "status": "proposed",
+        "source_text": "まず、4店舗分の資料が揃っているかと、店ごとに確認が必要な行をまとめてほしいです。元の行の数字はそのまま見られるようにして、数量の空欄や重複らしいもの、結び付かない返品などを、何を店や経理に聞けばよいか分かる表にしてください。値引きや税込の扱いが分からない金額は、今は合計せず確認待ちにしておいてください。その表を見て私から確認し、分かったら店別と全体の売上をまとめたいです。"
+      },
+      "SKL-007": {
+        "summary": "現在まず欲しい成果は、4店舗分の資料の揃い具合、店ごとの確認が必要な原行、そのままの数字、何を店舗や経理へ聞くかが分かる確認表。値引きや税込の扱いが分からない金額は集計せず確認待ちにする。",
+        "source_ref": "case01:answer:014",
+        "source_pointer": "/text",
+        "status": "proposed",
+        "source_text": "まず、4店舗分の資料が揃っているかと、店ごとに確認が必要な行をまとめてほしいです。元の行の数字はそのまま見られるようにして、数量の空欄や重複らしいもの、結び付かない返品などを、何を店や経理に聞けばよいか分かる表にしてください。値引きや税込の扱いが分からない金額は、今は合計せず確認待ちにしておいてください。その表を見て私から確認し、分かったら店別と全体の売上をまとめたいです。"
+      },
+      "SKL-009": {
+        "summary": "追加の確認段階では、資料の揃い具合と原行・質問事項を示す表を本人が見て店舗や経理へ確認する。確認後に店別と全体の売上をまとめる希望であり、現時点の金額集計完了や人の検収を意味しない。",
+        "source_ref": "case01:answer:014",
+        "source_pointer": "/text",
+        "status": "proposed",
+        "source_text": "まず、4店舗分の資料が揃っているかと、店ごとに確認が必要な行をまとめてほしいです。元の行の数字はそのまま見られるようにして、数量の空欄や重複らしいもの、結び付かない返品などを、何を店や経理に聞けばよいか分かる表にしてください。値引きや税込の扱いが分からない金額は、今は合計せず確認待ちにしておいてください。その表を見て私から確認し、分かったら店別と全体の売上をまとめたいです。"
+      },
+      "SKL-010": {
+        "summary": "未確認の値引き・税込の扱いに依存する金額は合計せず確認待ちにする。原行の数字と店舗・経理への確認事項を残し、本人が確認して分かってから店別・全体の売上整理へ進みたい。",
+        "source_ref": "case01:answer:014",
+        "source_pointer": "/text",
+        "status": "proposed",
+        "source_text": "まず、4店舗分の資料が揃っているかと、店ごとに確認が必要な行をまとめてほしいです。元の行の数字はそのまま見られるようにして、数量の空欄や重複らしいもの、結び付かない返品などを、何を店や経理に聞けばよいか分かる表にしてください。値引きや税込の扱いが分からない金額は、今は合計せず確認待ちにしておいてください。その表を見て私から確認し、分かったら店別と全体の売上をまとめたいです。"
+      }
+    },
+    "remaining_unknowns_as_answered": [
+      "今回CSVの値引き欄の単位",
+      "今回資料の税込・税抜",
+      "普段の受取額の見方と今回CSVの欄の対応",
+      "数量空欄の正値",
+      "価格差の理由",
+      "疑重複や照合不能返品の採否"
+    ],
+    "not_claimed": [
+      "欄仕様の確認完了",
+      "税込/税抜や値引き単位の確定",
+      "数量空欄や価格差の理由の確定",
+      "重複や照合不能返品の採否",
+      "試算の希望または許可",
+      "人の承認/検収",
+      "生成/配置/業務実行"
+    ]
+  }
+}

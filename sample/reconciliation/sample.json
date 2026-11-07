@@ -2,15 +2,17 @@
   "schema_version": 2,
   "layout_version": "sample-layout-v003",
   "case": "reconciliation",
-  "definition_version": "runtime-v001",
+  "definition_version": "impeccable-v004",
   "hearing_record": "interview.md",
   "definition_record": "records/definition.md",
   "current_definition_sha256": {
-    ".claude/skills/work-001/SKILL.md": "841b1d59b3451d172f8113577d1960230e58d0535296c4775c861dcdc9f9b21d",
-    "AGENTS.md": "3b60c01d727fb3608f0ce1757a535970041bfb4cc651f5b65390772e0cfc2e65",
+    "AGENTS.md": "b2dba7e29f90779e61673f45d6aec302bfa6ab8871132bcce9fad0d53f6b0b73",
     "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
-    "interview.md": "1f36e07e050b54b67f3c4182ee9f403b146ccb196dec290d10c3a5e6fdc2f947",
-    "records/definition.md": "a257f2bb78fae7300771dac81f456b9cd2702698d09ce5b9ef78a71be2ff33fb"
+    ".claude/skills/work-001/SKILL.md": "57702a1b62241ec4c263db653d5b09c3ed02e1267ea4f31f4d9b88f4eee65e41",
+    ".claude/skills/work-001/references/input-observation.md": "228ecd08f7599b528a3d686250389dccfe777cee45854960f97ade863272fb2d",
+    ".claude/skills/work-001/references/output-design.md": "194c33b4848cbe44a69e9aeaa0fa2151867bd33d34cf21f2f2b9a72b8d39f9f6",
+    "records/definition.md": "df836fba560cbba9d3cbcf1ce249a6eaf35348902b37e99db5c46e2b121825c2",
+    "interview.md": "85c81061947dfeabff3d91d1a2c002b949b4d0403c231d0eed757da7ae0d2e16"
   },
   "input_sha256": {
     "inputs/README.md": "00f813cc92ac2a5c92cc1f31d4363e24db9fd7fdf23ebd81b9ea9e43c3b94a78",
@@ -21,38 +23,150 @@
     "inputs/matching-rules.md": "105ef9b70a54a3fed5d490d8ebfba62ff6d7e7f234366c5bbdfc57779a400987"
   },
   "latest_run": {
-    "id": "ar-20261016T081205Z-6b4f3448",
+    "id": "20261105T065606Z-069a2296",
+    "evidence_kind": "local-native",
+    "output_layout": "native-delivery-v004",
+    "report_path": "outputs/20261105T065606Z-069a2296/reconciliation-asof-2026-10-15.json",
+    "primary_output": "outputs/20261105T065606Z-069a2296/report-asof-2026-10-15.html",
+    "business_request": "2026年10月15日を基準に、架空の請求と入金を照合しました。",
+    "business_request_kind": "今回の実行依頼の表示要約。原条件は実行報告に保存。",
     "parameters": {
-      "input_dir": "inputs",
       "dataset_id": "AR-DEMO-2026",
       "as_of": "2026-10-15"
     },
     "output_sha256": {
-      "outputs/ar-20261016T081205Z-6b4f3448/report.html": "bebd041522f632b273ff53fe0b869a848a296fc32d75969731bd05c545ccf84e",
-      "outputs/ar-20261016T081205Z-6b4f3448/report.json": "0033260302fbe0b8bb2f584ec16fc3c1147944e0c8dca9a31c5c73594e269245"
+      "outputs/20261105T065606Z-069a2296/NotoSansJP-OFL.txt": "1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9",
+      "outputs/20261105T065606Z-069a2296/NotoSansJP-source.md": "4edb68e9f9873e4e2196094c32c2ed4b31092ccc5aef04f41c7443e0f116fdb2",
+      "outputs/20261105T065606Z-069a2296/allocations.csv": "75288adfcc628e789ae91d5d49c61fed75d6dbbb6de9b0e17015f6b07fc73cdb",
+      "outputs/20261105T065606Z-069a2296/bank-credits-asof-2026-10-15.csv": "7795dd1162e75801db063dc3c599abf98c6e950c6e0fa124afdd6f52a8261876",
+      "outputs/20261105T065606Z-069a2296/business-summary-asof-2026-10-15.md": "b30576defcfc2a2ecbd861201c641336c03c42f2c6c8199bea60d4c157df7f90",
+      "outputs/20261105T065606Z-069a2296/candidate-references.csv": "9570630723c404df101dc7d7d18c46d01d142a67c23a521d5a72148f04257c4e",
+      "outputs/20261105T065606Z-069a2296/final-summary-asof-2026-10-15.md": "04d1e85bea69d39d58556e2ae56e727864ca0344848a63e80ebd65616e09bf43",
+      "outputs/20261105T065606Z-069a2296/held-bank-credits.csv": "9fd1b9acbf8072fc484d02ba06428393f86df30c69854ab27eb976c3b5378b9e",
+      "outputs/20261105T065606Z-069a2296/invoices-asof-2026-10-15.csv": "bef0ba0cd9a6c259aab6b65bf7b076acde9c49ab7aa4c828586d383218daf567",
+      "outputs/20261105T065606Z-069a2296/reconciliation-asof-2026-10-15.json": "7a2586b48ca307c87680060e9737dcb193531b957f4a4677649c3689f0832865",
+      "outputs/20261105T065606Z-069a2296/report-asof-2026-10-15.html": "b6407cb77208510b34cca70f8ff0266ace592458c6cc827b32cafce08981dc30",
+      "outputs/20261105T065606Z-069a2296/source-materials.json": "f1f2661166deb9cfe0110ba01d799e9e87a055525798294eeb015827581c9da5"
     },
-    "source_commit": "8ed9ba51a3bf66ab8f8a009e6fbc3551b23394c1",
+    "source_commit": "46a32645334997330a395cf1ea5be827892037bf",
+    "source_commit_scope": "実在するキットの基準。今回の未コミット成果が公開済みという意味ではない。",
     "executed_definition_sha256": {
-      "AGENTS.md": "099652675817b938a8861cbc70783c6cf339dd20fa08c16df0b321c9ac43a5dd",
-      ".claude/skills/work-001/SKILL.md": "c63056e1240d2d96bf10d82d59b49cf54892bfb87894bf6fa612cde3b6755ee7",
-      "records/definition.md": "fb009ccaf6345ac8a5d9d36df4d60e3d77fc47577d7d92fc211b92cfed931a69",
-      "records/provenance.runtime-v001.md": "ba11987c285bad680d24cda3d02974efcf0cf48bedaef70de85a62c8d22355b8",
-      "records/environment-observation.runtime-v001.json": "5a99e2cbe0db152412124300d8f2f93707182d4e7c37586d924f1778709ff0ab",
-      "workspace-copy-receipt.json": "10302000bc81b01bcdc4fdc08a0d7047d485e3d646395da3695aee6b33090191"
+      "AGENTS.md": "b2dba7e29f90779e61673f45d6aec302bfa6ab8871132bcce9fad0d53f6b0b73",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      ".claude/skills/work-001/SKILL.md": "57702a1b62241ec4c263db653d5b09c3ed02e1267ea4f31f4d9b88f4eee65e41",
+      ".claude/skills/work-001/references/input-observation.md": "228ecd08f7599b528a3d686250389dccfe777cee45854960f97ade863272fb2d",
+      ".claude/skills/work-001/references/output-design.md": "194c33b4848cbe44a69e9aeaa0fa2151867bd33d34cf21f2f2b9a72b8d39f9f6",
+      "records/definition.md": "df836fba560cbba9d3cbcf1ce249a6eaf35348902b37e99db5c46e2b121825c2"
     },
-    "records_url": "https://github.com/Cyberdog-AI-Lab/ai-employee-kit/tree/8ed9ba51a3bf66ab8f8a009e6fbc3551b23394c1/sample/reconciliation/records",
-    "manifest_url": "https://github.com/Cyberdog-AI-Lab/ai-employee-kit/blob/8ed9ba51a3bf66ab8f8a009e6fbc3551b23394c1/sample/reconciliation/records/runs/ar-20261016T081205Z-6b4f3448/run-manifest.json",
     "independent_verification": {
-      "url": "https://github.com/Cyberdog-AI-Lab/ai-employee-kit/blob/8ed9ba51a3bf66ab8f8a009e6fbc3551b23394c1/sample/reconciliation/records/verification/ar-20261016T081205Z-6b4f3448/independent.json",
-      "sha256": "809a740c5fa09bab84f9d066a21966e81971daccff0bb750ce263ede278b21d2",
-      "checks": 4540,
-      "passed_at_source_commit": true
+      "path": "records/verification.json",
+      "sha256": "333f9c5f6ad31a9ac101175dc4d5ab1ca100d97380654e12e1036bd35eb71277",
+      "checks": 109
+    }
+  },
+  "traceability": {
+    "schema": "sequential-interview-v003",
+    "contract": "records/trace-v003.json",
+    "handoff_bindings": {
+      "records/dialogue.json": "dialogue.json",
+      "records/answers.json": "answers.json",
+      "interview.md": "interview.md"
     },
-    "executed_definition_source": "All definition hashes captured in the original report.json; includes historical paths, not present-day dependencies."
+    "files": {
+      "records/definition.md": "df836fba560cbba9d3cbcf1ce249a6eaf35348902b37e99db5c46e2b121825c2",
+      "records/handoff.json": "c8c75cd8a92832651ce3ec8a19a781d818e918e1e8600fd2763fd973a82fc203",
+      "records/display-v003.json": "57c9ecc47de5dcac3995f94fd81751ad6f338e2651486cccfaaccc8f8aaf6c49",
+      "records/trace-v003.json": "f8f5fbae67338fd741a7197ad53020f7815d4fcebde9524854762a5a75caa35a",
+      "records/independent-generation-semantic.json": "82babf1069e475de3d842e80ed966d5e961ee37a9b69d7ac881874f143d455fa",
+      "records/dialogue.json": "48ec034b7a3006642df8aa74070d7d0fb1c6c5c7dadafd63b697ec90884329f6",
+      "records/independent-business.py": "a6d49f5514016d72fa60e9e156961738b2bd18b11ba18a44e638abf03a9a7bb7",
+      "records/delivery.original.json": "192063d2c024f0bcf405410951428314ec0fa22708935ce241ba76aa2296481c",
+      "records/regeneration-v004.json": "c5481464f37ec87abe6e0120748a4ef4e658945b29504c8abc3c9572f2f39514",
+      "records/ui-revision.original.json": "e447f38f3434161d6d818fdac4cc8ede16fe1395d0b06efc87c3d904ae0f2a8b",
+      "records/conversion-map.json": "e12434c309db24d1b6c1ebf83f542a4c4ad4ca74bc3a33da234c84839bbcfab2",
+      "records/ui-revision.json": "0251b399587a362b7c74328b6cd6cdecf9334087e303f4e6925aefb920872c1f",
+      "records/generation-stage.json": "3a64816c7bced9cd6f8bf286428cb292799d15fa91a984fbcafb58cac96b514b",
+      "records/output-map.json": "475353c8d10bbc4c869ae3db2412cabac0003586482479690a6639d52e815778",
+      "records/runtime-report.original.json": "e6de768dcb857543280b90322111c4958ca699574be1dbabd925362e071ad67b",
+      "records/generation.json": "dfbe686aa979a7fead2df7394d9a5abbe631749261e520df9e0a34e21c03ab60",
+      "records/verification.json": "333f9c5f6ad31a9ac101175dc4d5ab1ca100d97380654e12e1036bd35eb71277",
+      "records/frozen-hashes.json": "c2c0b2c4d6d6cc25c446ec9333dd5224319ecbe170ced0e5b5f72b0e628fe3aa",
+      "records/answers.json": "31232a6eac40952a856e4e9e24ff38abea0b1dae7ffe629005b0d7435fe0e544",
+      "records/independent-generation-checks.json": "3b518b9d3539897181be36c5e5b126c2a73efe42d695352641ed79923751e79f",
+      "records/execution.json": "dc208da949f231f35cc2a1cf450f6251d30d354ae4a4eb3cd7aeba75c2c19875",
+      "records/prior-ui/01-render_reconciliation_20261105_069a2296.py.original.txt": "e03a997e2da538f6c6acd0290c11d43198a45b4100b317784cd32920c5e71d6b",
+      "records/prior-ui/delivery.original.json": "1e84cd16b98513aee1f15ff42d3bf1446478f1f8fcfdf612b0771eb21b30716a",
+      "records/prior-ui/00-report-asof-2026-10-15.html.original.txt": "a7d5da314da3d82a01d73d5ff412704a50ca6caf0205505526c49d358ef20fb3",
+      "records/prior-ui/runtime-report.original.json": "9b105ca42c6146d88b194c055ec7e7b7a3c1ceaad427f8a412c5a53745f3f4d0",
+      "records/prior-ui/verification.json": "a1d09787d23308ff3a4d95240c98bc03535fc326787f1bfc9a1c627744245424",
+      "records/prior-ui/execution.json": "477f22955d8d4ad54b8a6b49e1b6cbeedb69e7ff67db3963e368729a8cafc2fb",
+      "records/prior-definition/05-answers.json.original.txt": "31232a6eac40952a856e4e9e24ff38abea0b1dae7ffe629005b0d7435fe0e544",
+      "records/prior-definition/02-AGENTS.md.original.txt": "1ac18ad28d809b1b19ea887f1bc7847655a085e6a44b20010efeec6dbd3361e7",
+      "records/prior-definition/13-output-map.json.original.txt": "475353c8d10bbc4c869ae3db2412cabac0003586482479690a6639d52e815778",
+      "records/prior-definition/01-input-observation.md.original.txt": "228ecd08f7599b528a3d686250389dccfe777cee45854960f97ade863272fb2d",
+      "records/prior-definition/00-SKILL.md.original.txt": "e265769129751295b89bc38e726ffb53548a6c9838203b4a00eceaf83a5cbc4c",
+      "records/prior-definition/14-answers.json.original.txt": "dfdc3c1d956d6906c57210a326159f045944cc902713c08e55aa0af9104005bd",
+      "records/prior-definition/08-dialogue.json.original.txt": "48ec034b7a3006642df8aa74070d7d0fb1c6c5c7dadafd63b697ec90884329f6",
+      "records/prior-definition/10-generation-stage.json.original.txt": "3a64816c7bced9cd6f8bf286428cb292799d15fa91a984fbcafb58cac96b514b",
+      "records/prior-definition/07-definition.md.original.txt": "15f25cadbe73dc1c5134a2ff422ad78fb353c42df1a2edc4946df8b2697262ad",
+      "records/prior-definition/03-CLAUDE.md.original.txt": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      "records/prior-definition/11-generation.json.original.txt": "dfbe686aa979a7fead2df7394d9a5abbe631749261e520df9e0a34e21c03ab60",
+      "records/prior-definition/15-dialogue.json.original.txt": "e8b9568e77bfb9c96cd32bdfd333b194d761dcdbdc26ae3bdddcf738abdea0ff",
+      "records/prior-definition/06-conversion-map.json.original.txt": "e12434c309db24d1b6c1ebf83f542a4c4ad4ca74bc3a33da234c84839bbcfab2",
+      "records/prior-definition/index.json": "c2f0145ddedf74c5ea75bf7272c3137992d3dae31ab895d9072f66625d50a737",
+      "records/prior-definition/04-interview.md.original.txt": "85c81061947dfeabff3d91d1a2c002b949b4d0403c231d0eed757da7ae0d2e16",
+      "records/prior-definition/12-handoff.json.original.txt": "c8c75cd8a92832651ce3ec8a19a781d818e918e1e8600fd2763fd973a82fc203",
+      "records/prior-definition/09-frozen-hashes.json.original.txt": "c2c0b2c4d6d6cc25c446ec9333dd5224319ecbe170ced0e5b5f72b0e628fe3aa",
+      "records/turns/turn-010-answer-original.json": "208a63ae6ffb7d5cd5e6ba48cc100bec81cf42b34d026d20f464884bca4003a4",
+      "records/turns/turn-008-question.json": "5cad9e0b19d87571b9504310b90da805d6bb399c4c9ba7f161480ef6da3de25f",
+      "records/turns/turn-008-answer-original.json": "6a9b59f626ecd3cfca79ed1b7e53f27fa51d8f979219eb1c3f35eb82a5456a07",
+      "records/turns/turn-002-answer-original.json": "fd335779d4d271f0658f05bcf7917c9cc2ccf8ed9e8f885b9be68e5d39c84b3b",
+      "records/turns/turn-007-answer-original.json": "807e6daaa99bc9ec0c28923347425a4a6f546374cd6f575a833e91c2424e77d8",
+      "records/turns/turn-001-question.json": "4d93029af6f884636e02201adab80a566a0857ee60be1d939eef1cfeb9e43a88",
+      "records/turns/turn-005-question.json": "c16ab6eed07908b635d3cade739b7799eeacb6c4acd52a2d62ca12ece164ada2",
+      "records/turns/turn-003-answer-original.json": "ae19b888166f550aebb9de8150f5d41b59c0626a8365190c59148d823578228f",
+      "records/turns/turn-002-question.json": "20d36d936fbbd524227bb8b3579dd3e12ab77c369852ce84e4df702856ca8a30",
+      "records/turns/turn-006-question.json": "793b2789d188c789c422100cac45f16411932650a2d1cf3722c5a8482ff60c0d",
+      "records/turns/turn-006-answer-original.json": "5fc7d7fdd4a58643dae8defb2105ebebea0ef4ef8cd65dfffb59fc74bbd90eea",
+      "records/turns/turn-009-answer-original.json": "1f0d507ab9651aee47ccb8de865c867b7e5bd1ad865ee90c045abb41b60033a5",
+      "records/turns/turn-010-question.json": "8ba7f50d7dfebd7c815af362ef1260eda83a34e4a447a33ea36d502b99889def",
+      "records/turns/turn-007-question.json": "02eb20fc00ee699372239a23a81f11dd501a0de97982ce7fa7a8f7062a62d916",
+      "records/turns/turn-003-question.json": "767814b06b01fcafd22f27da6aa03f84e6cc37ea86596fd86c61d69970754f36",
+      "records/turns/turn-005-answer-original.json": "5c166a19536d61655aa49b302d21de21a095175f1298d1cd17bc6fe349d9fbf1",
+      "records/turns/turn-004-question.json": "af35e63735132fe14fe80509af988551f8f9363f5569f385efe9f6c1c0397237",
+      "records/turns/turn-004-answer-original.json": "4f80957802cdcc7f6b48c34678da1a7d8b79daaa44494c84df1fe22471991f56",
+      "records/turns/turn-001-answer-original.json": "f3c00543d6d49158e0dcf9ae2143b882e1f018f729443f940c7fffb7dd173041",
+      "records/turns/turn-009-question.json": "4bd59cd9d2e4670df0f9d7711ce226a373a13907e3edc4560930bfb5d01c3d67",
+      "records/views/dialogue.json": "e8b9568e77bfb9c96cd32bdfd333b194d761dcdbdc26ae3bdddcf738abdea0ff",
+      "records/views/answers.json": "dfdc3c1d956d6906c57210a326159f045944cc902713c08e55aa0af9104005bd",
+      "records/runs/20261105T065606Z-069a2296/self-check-business.json": "6d515c52722dc58466c6420fe2f5510938ffc1d3ab44ebe2051e7b6060552990",
+      "records/runs/20261105T065606Z-069a2296/self-check-source-review.json": "2afd58e2a3149c4b91c7aaf70b01266d7f973623c0699e69684562b6c02bb204",
+      "records/runs/20261105T065606Z-069a2296/self-check-html-static.json": "7af2342fcdae02d7858eae9c35af45335e5dcf7ec3988c56b2400739d33becf0",
+      "records/runs/20261105T065606Z-069a2296/hashes-before.json": "02700afb3916661e7065ca76533147a90f38f0332315d2983e29856d729b4c18",
+      "records/runs/20261105T065606Z-069a2296/initial-observation.json": "3b5b874f4cacacfa100f1e857abd0c5b2cd9bf55488b97ceb91ce51450672068",
+      "records/runs/20261105T065606Z-069a2296/hashes-after-final.json": "057890830511f95a33e5812563d3c241acfb3c0cb93a3f71ec1b767285f036cd",
+      "records/runs/20261105T065606Z-069a2296/public-command-log.json": "200600b7bb07d521d2e79f1b4a757003e31a966484b29d083ab2cef66484e42c",
+      "records/runs/20261105T065606Z-069a2296/session-evidence.json": "3ff0b2bda03ee8f1dec8dfee8b32062828299ed7d209d41cbc8a5882d3847869",
+      "records/runs/20261105T065606Z-069a2296/session-evidence-final.json": "c0736f418edd402559973f55af17e46d25dadeee33fe422bc3f9f103196b0880",
+      "records/runs/20261105T065606Z-069a2296/hashes-after-business.json": "ed5ef7b3703606675190a2b3bf228a19ed5f621b63545766cfae44754d6f1292"
+    },
+    "regeneration": {
+      "schema": "impeccable-regeneration-v004",
+      "path": "records/regeneration-v004.json",
+      "sha256": "c5481464f37ec87abe6e0120748a4ef4e658945b29504c8abc3c9572f2f39514",
+      "baseline": {
+        "path": "records/prior-definition/index.json",
+        "sha256": "c2f0145ddedf74c5ea75bf7272c3137992d3dae31ab895d9072f66625d50a737"
+      }
+    },
+    "ui_revision": {
+      "path": "records/ui-revision.json",
+      "sha256": "0251b399587a362b7c74328b6cd6cdecf9334087e303f4e6925aefb920872c1f"
+    }
   },
   "cleanup": {
     "business_rerun": false,
-    "scope": "Current hearing/definition records and portable provenance references simplified; business rules, all inputs and latest outputs retained."
+    "scope": "統合は新しいnative実行の保存成果をbyte同一でコピー。統合処理自体は社員業務を実行しない。旧成果は旧previewと検証済みbackupに保持。"
   },
   "human_acceptance": false
 }

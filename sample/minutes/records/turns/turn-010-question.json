@@ -1,0 +1,138 @@
+{
+  "case": "case02",
+  "turn": 10,
+  "text": "ここまでをまとめます。まず任せるのは、販売会の複数回の会議メモを日付順にたどり、今の決定事項と人別のやることを整理する仕事です。今やることを先に示し、提案、完了、取消、変更の経緯を分け、元の会議と文章までたどれる文書にします。\n使うメモとどの会議までかを毎回指定し、期限を見る場合は基準の日も受け取ります。当日が締切のものは超過にせず、書かれていない担当・期限や正式か不明な変更は決めず、両方の記述や確認点を残します。分かる部分は進め、企画責任者への確認や予定表登録・通知はあなたが行います。\n元のメモと前のまとめを残し、外部サービスへ送らず、条件不足なら途中経過をあなたへ残して確認後に再開します。まとめ方の変更は企画責任者と相談し、あなたが記録します。この理解で意味を取り違えたところや、抜けている大事な点はありますか？",
+  "known_sources": [
+    {
+      "type": "prior_answer",
+      "id": "case02:answer:001",
+      "sha256": "7c08e0883179a2506c9977696fad4cdf1a062994dd14c4ab6e2497da065582a3"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case02:answer:002",
+      "sha256": "75a3149f062e27596454eb662aa659ed29f313c47fec024b8ab8ff3dca792a2f"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case02:answer:003",
+      "sha256": "65131f6e3e06e39c34e782fa52fabe98e0d6c3981fdeb8a4ae7d361a836c3401"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case02:answer:004",
+      "sha256": "513efc41846486bd38e9c71bc884f21b35533092f72edf0e06697a2fbd46d179"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case02:answer:005",
+      "sha256": "36bbe9fc07d12501cdd97205145244ce905681efd309b86cb3b87339a77b67d9"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case02:answer:006",
+      "sha256": "afa2ad3811a35826d42a4788f38cabd3aae8440079c545093be93ec68ed89b80"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case02:answer:007",
+      "sha256": "098beb455f429941d95de870f1013b879a592321962d4a6fe8bc005e424d2b1b"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case02:answer:008",
+      "sha256": "d24b1d1ceead828c64ea4e86268bbb9477196b7456ab8106905fb37fda8ebb2f"
+    },
+    {
+      "type": "prior_answer",
+      "id": "case02:answer:009",
+      "sha256": "93db4166ed931f84caab532136e9fc47197d7e2987bb778fdf16ac18bfb29589"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/minutes/inputs/README.md",
+      "sha256": "dcaccefe3c0f0871ae2dcf35cb659b17e215e2bd63f33696de6ff8e6236f3959",
+      "read_at": "2026-11-04T13:12:40.047876+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case02:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/minutes/inputs/manifest.json",
+      "sha256": "5b446c63bbbc851b1df522276445c6d4aa8d2d966af2dfa094d237e5c8d86999",
+      "read_at": "2026-11-04T13:12:40.047876+00:00",
+      "read_scope": "manifest initial metadata only; full file hash",
+      "disclosure_ref": "case02:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/minutes/inputs/meetings/2026-09-01-meeting-01.md",
+      "sha256": "d919171fe4397a3477899e4c37950250ee57a6fac968344ec99ae3d4f239266a",
+      "read_at": "2026-11-04T13:12:40.047876+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case02:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/minutes/inputs/meetings/2026-09-08-meeting-02.md",
+      "sha256": "009f2be84cdb0981a1eef52befba689c1089e7220457eff7bb0b9c7261c27d7c",
+      "read_at": "2026-11-04T13:12:40.047876+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case02:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/minutes/inputs/meetings/2026-09-15-meeting-03.md",
+      "sha256": "dedb42a882ea7bb5eada9e276966b4478b839db54132d5bea1309a961c3654f0",
+      "read_at": "2026-11-04T13:12:40.047876+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case02:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/minutes/inputs/meetings/2026-09-22-meeting-04.md",
+      "sha256": "13aede444dae4995414622a230c74e7c7693ffcd93b51d3a3c25eea897fcd119",
+      "read_at": "2026-11-04T13:12:40.047876+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case02:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/minutes/inputs/meetings/2026-09-29-meeting-05.md",
+      "sha256": "bc431f476be2f4a79ebd1ae5b0a1cb63f0909dd72f1600e240efc2d84f4af675",
+      "read_at": "2026-11-04T13:12:40.047876+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case02:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/minutes/inputs/meetings/2026-10-03-meeting-06.md",
+      "sha256": "0f49a2a7ed544c26ff2bd4ff7b08a2456d6dfe35ce4c9affbbb36294476b9713",
+      "read_at": "2026-11-04T13:12:40.047876+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case02:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/minutes/inputs/meetings/2026-10-08-meeting-07.md",
+      "sha256": "e29783d701589b56a3535254e8e355c2b1965533f1bdc7c086566965a6d93aeb",
+      "read_at": "2026-11-04T13:12:40.047876+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case02:answer:003"
+    },
+    {
+      "type": "disclosed_material",
+      "path": "/Users/mac/orca/workspaces/ai-employee-kit/beginner-interview-samples-20261102/sample/minutes/inputs/meetings/2026-10-12-meeting-08.md",
+      "sha256": "507d3b7cb5d2e1d619b3ae10722a2ebedcf31c416e208f50460a421e29c73bd5",
+      "read_at": "2026-11-04T13:12:40.047876+00:00",
+      "read_scope": "full text",
+      "disclosure_ref": "case02:answer:003"
+    }
+  ],
+  "reason": "回答された担当・成果・期限と矛盾の扱い・確認と操作の境界をまとめ、意味の取り違えがないか実際の模擬回答を受けて確かめるため。",
+  "ledger_before_sha256": "e291f93c57a9b3e46abf80ee7b302827bb0d6ba34cb2394ecebdf0d648a61777",
+  "native_session_id": "01a1a6a3-6689-7600-b4b2-ee9bfb013b27",
+  "created_at": "2026-11-04T13:32:52.873574+00:00",
+  "simulation": true,
+  "notice": "別のAIとの模擬ヒアリング。実際の人間との会話ではない。"
+}

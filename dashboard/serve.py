@@ -6,6 +6,7 @@ import argparse
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import hashlib
 from pathlib import Path, PurePosixPath
 import re
 import stat
@@ -14,6 +15,7 @@ from urllib.parse import quote, unquote, urlsplit
 CASES = ('sales', 'minutes', 'reconciliation')
 ASSETS = Path(__file__).resolve().parent
 STATIC = {'/': 'index.html', '/index.html': 'index.html', '/app.js': 'app.js', '/source-pages.js': 'source-pages.js', '/styles.css': 'styles.css', '/markdown-view.js': 'markdown-view.js', '/vendor/markdown-it.min.js': 'vendor/markdown-it.min.js'}
+STATIC.update({'/assets/NotoSansJP.ttf':'assets/NotoSansJP.ttf', '/assets/NotoSansJP-OFL.txt':'assets/NotoSansJP-OFL.txt'})
 TEXT_TYPES = {'.md', '.markdown', '.json', '.csv', '.tsv', '.txt', '.xml', '.log', '.yaml', '.yml', '.toml', '.py', '.js', '.css', '.html', '.svg'}
 
 
@@ -102,13 +104,24 @@ def manifest(kit, case):
     if not isinstance(run, dict) or not isinstance(run.get('output_sha256'), dict):
         raise ValueError('sample.jsonのlatest_runとoutput_sha256を確認してください。')
     run_id = run.get('id')
-    if not isinstance(run_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]+', run_id):
+    if not isinstance(run_id, str) or not re.fullmatch(r'[A-Za-z0-9_+\-]+', run_id):
         raise ValueError('最新実行の識別子が不正です。')
     outputs = list(run['output_sha256'])
+    regenerated = data.get('traceability',{}).get('regeneration',{}).get('schema')=='impeccable-regeneration-v004' and run.get('output_layout')=='native-delivery-v004'
+    nested = data.get('traceability',{}).get('schema')=='sequential-interview-v003' and (run.get('output_layout')=='registered-subtree-v1' or regenerated)
+    base = PurePosixPath('outputs') / run_id
     for name in outputs:
-        if PurePosixPath(name).parent != PurePosixPath('outputs') / run_id:
+        path=PurePosixPath(name)
+        invalid=(not path.is_relative_to(base) or path==base or str(path)!=name) if nested else path.parent!=base
+        if invalid:
             raise ValueError('最新成果の場所が一致しません。')
-        bounded(root, name)
+        candidate=bounded(root,name)
+        if nested and (not candidate.resolve().is_relative_to((root/str(base)).resolve()) or '..' in path.parts):
+            raise ValueError('最新実行の外を参照しています。')
+    if nested and (run.get('report_path') not in outputs or (PurePosixPath(run['report_path']).suffix!='.json' if regenerated else PurePosixPath(run['report_path']).name!='report.json')):
+        raise ValueError('最新レポートが成果一覧にありません。')
+    if 'primary_output' in run and (run['primary_output'] not in outputs or PurePosixPath(run['primary_output']).suffix!='.html'):
+        raise ValueError('主要成果が登録済みHTMLではありません。')
     return root, data, outputs
 
 
@@ -121,6 +134,20 @@ def allowed_files(kit, case):
         'outputs': outputs,
         'reference': ['README.md', 'records/definition.md', 'sample.json', 'bundle-manifest.json'],
     }
+    # Current evidence is explicitly named in the employee manifest. Do not turn
+    # records/ into an unrestricted file browser or expose external audit paths.
+    trace = data.get('traceability', {}).get('files', {})
+    if not isinstance(trace, dict):
+        raise ValueError('対話と実行の記録一覧を確認してください。')
+    for name in trace:
+        p = PurePosixPath(name)
+        suffixes=('.json','.md','.txt') if data.get('traceability',{}).get('schema')=='sequential-interview-v003' else ('.json','.md')
+        checker = name=='records/independent-business.py' and data.get('traceability',{}).get('regeneration',{}).get('schema')=='impeccable-regeneration-v004'
+        if not name.startswith('records/') or (p.suffix not in suffixes and not checker):
+            raise ValueError('対話と実行の記録は社員内のrecordsに置いてください。')
+        bounded(root, name)
+        if name not in groups['reference']:
+            groups['reference'].append(name)
     return root, data, groups
 
 
@@ -135,6 +162,39 @@ def endpoint(kind, case, name):
     return f'/{kind}/{case}/{quote(name, safe="/")}'
 
 
+def sequential_questions(root, data):
+    """Read only the declared, hash-bound mechanical view, never guess speakers."""
+    trace = data.get('traceability', {})
+    contract_name = trace.get('contract')
+    if contract_name not in trace.get('files', {}):
+        raise ValueError('対話の対応表が確認記録にありません。')
+    contract = json.loads(regular(root, contract_name).read_text(encoding='utf-8'))
+    display = contract['display']
+    path = display['path']
+    if path not in trace['files'] or trace['files'][path] != display['sha256']:
+        raise ValueError('対話の表示記録が確認記録と一致しません。')
+    raw = regular(root, path).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != display['sha256']:
+        raise ValueError('対話の表示記録が保存時から変わっています。')
+    view = json.loads(raw)
+    turns = view['utterances']
+    if (view.get('schema') != 'sequential-interview-v003'
+            or view.get('kind') != 'mechanical-display-projection'
+            or view.get('human_acceptance') is not False or len(turns) % 2):
+        raise ValueError('対話の表示形式を確認してください。')
+    questions = []
+    for i in range(0, len(turns), 2):
+        q, a = turns[i:i+2]
+        if (q['role'] != 'interviewer_ai' or a['role'] != 'respondent_ai'
+                or q['sequence'] != i+1 or a['sequence'] != i+2
+                or q['turn'] != i//2+1 or a['turn'] != i//2+1
+                or not isinstance(q['text'], str) or not isinstance(a['text'], str)):
+            raise ValueError('対話の順序と話者を確認してください。')
+        questions.append({'question': q['text'], 'answer': a['text'],
+                          'question_id': q['id'], 'answer_id': a['id']})
+    return questions
+
+
 def catalog(kit):
     people = []
     for case in CASES:
@@ -146,12 +206,21 @@ def catalog(kit):
             title = plain(heading.group(1)).split(' — ')[0] if heading else case
             purpose_section = re.search(r'<a id="emp-001"></a>(.*?)<a id="emp-002"></a>', agents, re.S)
             purpose = plain(re.sub(r'^#+[^\n]*\n', '', purpose_section.group(1), flags=re.M)) if purpose_section else 'AGENTS.mdの全文で仕事内容を確認してください。'
-            questions = []
-            for part in re.split(r'^## ', hearing, flags=re.M)[1:]:
-                q = re.search(r'\*\*問い：(.+?)\*\*', part)
-                if q:
-                    answer = part[q.end():].strip().split('\n\n', 1)[0]
-                    questions.append({'question': plain(q.group(1)), 'answer': plain(answer)})
+            sequential = data.get('traceability', {}).get('schema') == 'sequential-interview-v003'
+            if sequential:
+                questions = sequential_questions(root, data)
+            else:
+                questions = []
+                for part in re.split(r'^## ', hearing, flags=re.M)[1:]:
+                    natural_q = re.search(r'\*\*AI(?:（[^）]+）)?：\*\*\s*(.+)', part)
+                    natural_a = re.search(r'\*\*担当者役（[^）]+）：\*\*\s*(.+)', part)
+                    if natural_q and natural_a:
+                        questions.append({'question': natural_q.group(1).strip(), 'answer': natural_a.group(1).strip()})
+                        continue
+                    q = re.search(r'\*\*問い：(.+?)\*\*', part)
+                    if q:
+                        answer = part[q.end():].strip().split('\n\n', 1)[0]
+                        questions.append({'question': plain(q.group(1)), 'answer': plain(answer)})
             files = []
             problems = [] if purpose_section else ['AGENTS.md: 仕事内容の見出し（EMP-001）を抽出できません。全文を参照してください。']
             for group, names in groups.items():
@@ -178,7 +247,9 @@ def catalog(kit):
                         connections.append({'from': str(p.relative_to(root)), 'to': str(p.readlink())})
             people.append({'id': case, 'title': title, 'purpose': purpose, 'questions': questions,
                            'parameters': data['latest_run'].get('parameters', {}),
-                           'run_id': data['latest_run']['id'], 'human_acceptance': data.get('human_acceptance', False),
+                           'run_id': data['latest_run']['id'], 'primary_output': data['latest_run'].get('primary_output'), 'human_acceptance': data.get('human_acceptance', False),
+                           'request': data['latest_run'].get('business_request', ''),
+                           'simulation': True, 'sequential_interview': sequential,
                            'definition_version': data.get('definition_version'), 'files': files,
                            'connections': connections, 'problems': problems})
         except (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError) as exc:
@@ -226,8 +297,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_bytes(204, b'', 'image/x-icon')
             elif route in STATIC:
                 p = ASSETS / STATIC[route]
-                mime = {'.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript'}[p.suffix]
-                self.send_bytes(200, p.read_bytes(), mime + '; charset=utf-8')
+                mime = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.ttf':'font/ttf', '.txt':'text/plain; charset=utf-8'}[p.suffix]
+                self.send_bytes(200, p.read_bytes(), mime)
             elif route == '/api/catalog':
                 self.json_response(catalog(self.server.kit))
             elif route.startswith(('/source/', '/preview/', '/download/')):
@@ -235,13 +306,22 @@ class Handler(BaseHTTPRequestHandler):
                 p = source(self.server.kit, case, name)
                 body = p.read_bytes()
                 if kind == 'preview':
-                    _, _, outputs = manifest(self.server.kit, case)
-                    if name not in outputs or p.suffix != '.html':
-                        raise ValueError('HTML成果物だけをプレビューできます。')
-                    # Preserve report bytes. Let its local inline charts run,
-                    # but deny network APIs/subresources, top navigation, forms
-                    # and origin access. A report can still navigate itself.
-                    self.send_bytes(200, body, 'text/html; charset=utf-8', policy="sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'")
+                    _, data, outputs = manifest(self.server.kit, case)
+                    sequential=data.get('traceability',{}).get('schema')=='sequential-interview-v003'
+                    registered_text=(name in outputs or name in data.get('input_sha256',{}) or name in data.get('traceability',{}).get('files',{})) and p.suffix in {'.csv','.tsv','.md','.json','.txt'}
+                    if sequential and registered_text:
+                        # Relative report links keep their original bytes and
+                        # path, but input/text files never become executable HTML.
+                        self.send_bytes(200, body, 'text/plain; charset=utf-8')
+                    elif name in outputs and p.suffix == '.html':
+                        # Preserve report bytes and its sandboxed inline charts.
+                        self.send_bytes(200, body, 'text/html; charset=utf-8', policy="sandbox allow-scripts; default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'")
+                    elif sequential and name in outputs and p.suffix in {'.css','.js'}:
+                        # Only explicitly registered local report assets can execute.
+                        mime='text/css' if p.suffix=='.css' else 'text/javascript'
+                        self.send_bytes(200,body,mime+'; charset=utf-8')
+                    else:
+                        raise ValueError('登録済みの成果HTML・資料テキストだけを表示できます。')
                 elif kind == 'download':
                     self.send_bytes(200, body, 'application/octet-stream', filename=p.name)
                 else:

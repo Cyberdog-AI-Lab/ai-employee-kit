@@ -1,0 +1,30 @@
+{
+  "case": "case02",
+  "turn": 5,
+  "question_path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/interview/case02/turn-005-question.json",
+  "text": "1. 会議の日付順にメモを読み、同じ話が次の会議でどうなったかを追います。決まったことと、まだ相談中のことを分け、人ごとのやることをまとめます。担当や期限は元のメモと見比べます。変更が正式か分からない話や担当の空欄は企画責任者に聞き、まとめを自分でも確認して欠席者に渡します。\n2. 頼むときに、使うメモとどの会議までをまとめるかを伝えます。期限が過ぎているかも見たいときは、いつ時点で見たいかも伝えます。抜けていたら私に確認してください。",
+  "unknowns": [],
+  "question_sha256": "1920dde64df25826580c560f09ec9c3ad1ce5fd448f931924d1a508b3aaabd70",
+  "role": "AIによる架空の業務担当者",
+  "human_respondent": false,
+  "human_acceptance": false,
+  "scenario_sources": [
+    {
+      "kind": "coordinator_ai_authored_fictional_scenario",
+      "author": "調整役AI",
+      "description": "ユーザーが許可した架空例作成の範囲で、調整役AIが今回執筆しDispatchで渡した固定設定。実ユーザーがその文面を回答・提供したものではない。",
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/respondent/scenario.md",
+      "sha256": "2e07be27babeff86d87abbca31205b2e97857ae1718d62a959e6087fa780247e"
+    },
+    {
+      "kind": "respondent_ai_authored_fictional_workflow_supplement",
+      "author": "回答者役AI",
+      "path": "/Users/mac/Documents/Codex/2026-10-26/task-9/beginner-samples-20261104-v003/respondent/provenance-supplement-002.json",
+      "case": "case02",
+      "authority_message_id": "msg_112f8ca285fa",
+      "description": "調整役から伝達されたユーザーの明確化に基づき、今回質問された普段の作業の具体像を追加した模擬設定。実会社の事実・本人の回答・人の承認ではない。"
+    }
+  ],
+  "native_session_id": "01a1a6a2-c072-7000-a424-582da50182b8",
+  "created_at": "2026-11-04T13:17:18.768921+00:00"
+}

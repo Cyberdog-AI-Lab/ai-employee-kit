@@ -1,0 +1,144 @@
+{
+  "simulation": true,
+  "notice": "AIの聞き手と別sessionのAI模擬回答者による模擬ヒアリング。実際の人間との会話ではない。通常confirmed=0、人の検収false。",
+  "source_hashes": {
+    "answers.json": "0ae83ff4f4761aa5b46781e52ae4cbec80273bbe657809c70e7d59c51f256928",
+    "handoff.json": "e941634dd07cea181992ce53ee5b24f33cde82afc0f4da0318b4ac2c85a37f7c",
+    "dialogue.json": "6bbe4141804a952aa692acd931c2a15c53e7344eeb35114e11c6cb7596637a5a",
+    "interview.md": "b32a03485b0ccceb1d2c361533e2f86694d2915273ab3d6a8f85e4052242d67e",
+    "source-provenance.json": "8f6e3e9e82874184e1997e3eb7c235f8fce0962ec6a489e939a3d71a95e23efe",
+    "metadata-changes.json": "d6c5083a2cb63a8de879f501c201de1d61787c77a9b3f8ff902c746840fdb8cc",
+    "frozen-hashes.json": "7497a22798b88372af15703814b124f0821ee8172953243d8ed5bc2b80e47a48"
+  },
+  "source_originals": {
+    "answers.json": "records/frozen/answers.original.json",
+    "handoff.json": "records/frozen/handoff.original.json",
+    "dialogue.json": "records/frozen/dialogue.original.json",
+    "interview.md": "records/frozen/interview.original.txt",
+    "source-provenance.json": "records/frozen/source-provenance.original.json",
+    "metadata-changes.json": "records/frozen/metadata-changes.original.json",
+    "frozen-hashes.json": "records/frozen/frozen-hashes.original.json"
+  },
+  "turns_to_utterances": [
+    {
+      "source_turn_pointer": "/turns/0",
+      "turn": 1,
+      "question_id": "case02:question:001",
+      "question_id_derivation": "case02:question:+original turn padded3; original has case+turn, no scalar question_id",
+      "answer_id": "case02:answer:001",
+      "target_sequences": [
+        1,
+        2
+      ]
+    },
+    {
+      "source_turn_pointer": "/turns/1",
+      "turn": 2,
+      "question_id": "case02:question:002",
+      "question_id_derivation": "case02:question:+original turn padded3; original has case+turn, no scalar question_id",
+      "answer_id": "case02:answer:002",
+      "target_sequences": [
+        3,
+        4
+      ]
+    },
+    {
+      "source_turn_pointer": "/turns/2",
+      "turn": 3,
+      "question_id": "case02:question:003",
+      "question_id_derivation": "case02:question:+original turn padded3; original has case+turn, no scalar question_id",
+      "answer_id": "case02:answer:003",
+      "target_sequences": [
+        5,
+        6
+      ]
+    },
+    {
+      "source_turn_pointer": "/turns/3",
+      "turn": 4,
+      "question_id": "case02:question:004",
+      "question_id_derivation": "case02:question:+original turn padded3; original has case+turn, no scalar question_id",
+      "answer_id": "case02:answer:004",
+      "target_sequences": [
+        7,
+        8
+      ]
+    },
+    {
+      "source_turn_pointer": "/turns/4",
+      "turn": 5,
+      "question_id": "case02:question:005",
+      "question_id_derivation": "case02:question:+original turn padded3; original has case+turn, no scalar question_id",
+      "answer_id": "case02:answer:005",
+      "target_sequences": [
+        9,
+        10
+      ]
+    },
+    {
+      "source_turn_pointer": "/turns/5",
+      "turn": 6,
+      "question_id": "case02:question:006",
+      "question_id_derivation": "case02:question:+original turn padded3; original has case+turn, no scalar question_id",
+      "answer_id": "case02:answer:006",
+      "target_sequences": [
+        11,
+        12
+      ]
+    },
+    {
+      "source_turn_pointer": "/turns/6",
+      "turn": 7,
+      "question_id": "case02:question:007",
+      "question_id_derivation": "case02:question:+original turn padded3; original has case+turn, no scalar question_id",
+      "answer_id": "case02:answer:007",
+      "target_sequences": [
+        13,
+        14
+      ]
+    },
+    {
+      "source_turn_pointer": "/turns/7",
+      "turn": 8,
+      "question_id": "case02:question:008",
+      "question_id_derivation": "case02:question:+original turn padded3; original has case+turn, no scalar question_id",
+      "answer_id": "case02:answer:008",
+      "target_sequences": [
+        15,
+        16
+      ]
+    },
+    {
+      "source_turn_pointer": "/turns/8",
+      "turn": 9,
+      "question_id": "case02:question:009",
+      "question_id_derivation": "case02:question:+original turn padded3; original has case+turn, no scalar question_id",
+      "answer_id": "case02:answer:009",
+      "target_sequences": [
+        17,
+        18
+      ]
+    },
+    {
+      "source_turn_pointer": "/turns/9",
+      "turn": 10,
+      "question_id": "case02:question:010",
+      "question_id_derivation": "case02:question:+original turn padded3; original has case+turn, no scalar question_id",
+      "answer_id": "case02:answer:010",
+      "target_sequences": [
+        19,
+        20
+      ]
+    }
+  ],
+  "reverse_rule": "utterancesのsource_pointerで原turnsのtextに戻る。新dialogueのturns全体も原オブジェクトと一致。新answersのentries等の原キーも保持し、rowsは追加表示。bytes原本はsource_originalsに保存。",
+  "checks": {
+    "turn_count": 10,
+    "utterance_count": 20,
+    "text_order_id_and_source_preserved": true,
+    "original_dialogue_object_recoverable": true,
+    "original_answers_object_recoverable": true,
+    "all_case02_sources_resolve": true
+  },
+  "distribution_binding_rule": "原凍結をoriginalファイル群へ保存。変換後canonicalは別のpresentation凍結ファイルへbytes一致で結び、originalへの変換関係は本記録で明示。両者のhashを混同しない。"
+}
