@@ -27,6 +27,7 @@ Impeccableは[Apache License 2.0](https://github.com/pbakaus/impeccable/blob/mai
 
 - `ai-employee-interview`：少数ずつ質問し、既回答、提案、未決、矛盾を根拠付きの回答台帳にまとめる。
 - `ai-employee-generate`：回答から非実行草稿を作り、配置条件と許可を確認して別の仕事用フォルダに社員定義を置く。
+- `kit-update`：導入済みプロジェクトのキットを、前回版・現行の手修正・更新版を比較して更新する。
 - 生成される `AGENTS.md`：担当範囲、原本の保持、人の確認、操作の境界を記す。
 - 生成される業務Skill：具体的な手順、必要な入力、検査、停止・再開を記す。
 
@@ -60,6 +61,14 @@ work/
 4. Wを開いた新しい会話で、必要な実行条件を指定して仕事を依頼する。
 5. 成果物、根拠、自己検査、不明点を人が確認する。改善は旧版と差分を残して再検証する。
 
+## 導入済みプロジェクトを更新する
+
+この版のキットを開いた会話で、Codexでは `$kit-update`、Claude Codeでは `/kit-update` を使います。古いキットにこのSkillがまだ入っていない場合も、この版から更新先を指定できます。
+
+> `$kit-update` を使って、○○プロジェクトに取り込んだai-employee-kitを、このキットの版へ更新してください。プロジェクト固有の設定と手修正を保持し、競合する部分は変更案を示してください。
+
+[更新Skill](.claude/skills/kit-update/SKILL.md)は、前回導入版・現行・更新版を比較し、バックアップと更新記録を残して反映します。前回版が不明な箇所や競合は保留します。生成済みAI社員の定義も更新したい場合は、その範囲を伝えてください。社員定義の変更は `ai-employee-generate` へ引き継ぎ、業務の再実行とは分けて扱います。
+
 ## KITで作成したAI社員を試す
 
 [sample/](sample/README.md) の [sales/](sample/sales/README.md)、[minutes/](sample/minutes/README.md)、[reconciliation/](sample/reconciliation/README.md) が、それぞれ1人分の配布用社員フォルダです。各フォルダに正式なAGENTS.md、Codexが探索できる業務スキル、ヒアリング記録、架空入力、最新のHTML/JSON成果物、短い定義記録を揃えています。売上は追加回答を含む14往復、会議と請求照合は各10往復の模擬ヒアリングを保持し、社員定義を再生成して2026年11月5日に架空業務を実行しました。
@@ -83,6 +92,7 @@ work/
 | [ヒアリングQ&A](docs/interview-qa.md) | 質問対応・空の回答台帳・引継ぎ契約 |
 | [ヒアリングSkill](.claude/skills/ai-employee-interview/SKILL.md) | 少数ずつ聞き取る手順 |
 | [生成Skill](.claude/skills/ai-employee-generate/SKILL.md) | 草稿・候補の生成と許可された配置 |
+| [更新Skill](.claude/skills/kit-update/SKILL.md) | 導入済みキットの差分更新と手修正の保持 |
 | [検証記録](docs/validation.md) | 実際に確認した範囲と未検証事項 |
 | [両ツールの構成](docs/compatibility.md) | 正本、取り込み、相対リンク、コピー方式 |
 
