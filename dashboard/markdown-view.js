@@ -143,15 +143,15 @@ const MarkdownView = (() => {
     }else tokens(parsed);
     return fragment;
   }
-  function renderConversation(questions, document) {
+  function renderConversation(questions, document, respondent = '業務担当者') {
     const root=document.createDocumentFragment();
     const make=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el;};
     root.append(make('h1','仕事を聞く会話'));
-    root.append(make('p','聞き手AIと、架空の業務担当者を演じる別のAIが、実際にやり取りした模擬対話です。人の発言・承認・検収ではありません。'));
+    root.append(make('p','仕事の場面を再現した模擬インタビューです。業務担当者役の回答はAIが作成しました。'));
     root.append(make('p','本文と順序を変えずに表示しています。出所や整理の記録は「全文ソース」と「版・確認の記録」で確認できます。'));
     questions.forEach((q,i)=>{
       const article=make('section','');
-      for(const [label,text,id] of [['聞き手AI',q.question,q.question_id],['担当者役のAI（架空）',q.answer,q.answer_id]]){
+      for(const [label,text,id] of [['聞き手',q.question,q.question_id],[respondent,q.answer,q.answer_id]]){
         const heading=make('h2',`${i+1} · ${label}`);
         if(id)heading.setAttribute('data-md-anchor',id);
         const body=make('div',text);body.className='conversation-utterance';

@@ -2,17 +2,17 @@
   "schema_version": 2,
   "layout_version": "sample-layout-v003",
   "case": "minutes",
-  "definition_version": "impeccable-v004",
+  "definition_version": "handoff-review-20261120",
   "hearing_record": "interview.md",
   "definition_record": "records/definition.md",
   "current_definition_sha256": {
-    "AGENTS.md": "458a0eba702f473c15280f0b7f5ba00962ab7b773836056efe92decc1cc051ad",
+    "AGENTS.md": "d155bd3d5c90a0034cb1aff5168e149c135f6e9f2cc88806220572efe72fad86",
     "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
-    ".claude/skills/work-001/SKILL.md": "003570edd97c3d070f2d952454a0d7877e39f012a3dbe781d26d367c864b4ada",
+    ".claude/skills/work-001/SKILL.md": "b9dfad27f20b806e11c5a48bb3b99fa721bb2b5cd229b6624b0cb3fe9c492175",
     ".claude/skills/work-001/references/input-observation.md": "95f63a99820e33de70897bc8acb0f7d7558d65a90f70bbe7c161d06f9a67dc5a",
-    ".claude/skills/work-001/references/output-design.md": "194c33b4848cbe44a69e9aeaa0fa2151867bd33d34cf21f2f2b9a72b8d39f9f6",
-    "records/definition.md": "c5f10713109767437ed1c738e56b6913f9231d99a7f0b3da066baed4b8c15a1c",
-    "interview.md": "2a55d0273b19cc83ecfb7a8dc1213245ce7df339f9c15da9e986bdf6f23ff4df"
+    ".claude/skills/work-001/references/output-design.md": "83b9792f740a47fabdb88cd67f38d3c0a59c87a1cb2354067028b9fc913463fa",
+    "records/definition.md": "547b693aac91232169c41f5037031e5f2e5cc36c779ad0284caaea73708ac3d5",
+    "interview.md": "ed45c3c9c3cf48cfb07a63b75db20d8267ecd60993819646b2e6ca8b52cedd64"
   },
   "input_sha256": {
     "inputs/README.md": "dcaccefe3c0f0871ae2dcf35cb659b17e215e2bd63f33696de6ff8e6236f3959",
@@ -85,7 +85,7 @@
       "records/frozen/interview.original.txt": "interview.md"
     },
     "files": {
-      "records/definition.md": "c5f10713109767437ed1c738e56b6913f9231d99a7f0b3da066baed4b8c15a1c",
+      "records/definition.md": "547b693aac91232169c41f5037031e5f2e5cc36c779ad0284caaea73708ac3d5",
       "records/handoff.json": "cef7ffbbc4ff09b3ffe582a9b2788c0bb2507ffd07fd317a4ecfd492ef4ed3ca",
       "records/display-v003.json": "50c036694b30e1a084dd4c3a252a9f5969c7bf9caeb8ae3d40520347487de875",
       "records/output-correspondence.json": "5344a565bb507c986e2aed247e83371999cdbee06b1cf6285aacf877c522e33c",
@@ -158,7 +158,14 @@
       "records/runs/minutes-20261105T065542Z-8b77cf48/hash-after.json": "5530e39deab78c84975a8d3d86d3b04de44747d6992e58142731b76b6247d667",
       "records/runs/minutes-20261105T065542Z-8b77cf48/initial-observation.json": "dc3df152095774b1fa0bd84439460e8ab101b99fb129abd53588806866b0e1c2",
       "records/runs/minutes-20261105T065542Z-8b77cf48/business-execution.json": "c3d53e412d0c5fdceee812f83a0f3a69dfd9b612b9a78d734dab19b2e44c7c15",
-      "records/runs/minutes-20261105T065542Z-8b77cf48/command-index.json": "f247fbd91b960489b645b4b447c4752d304ef4871b938fad12fca4d7f67a1b5f"
+      "records/runs/minutes-20261105T065542Z-8b77cf48/command-index.json": "f247fbd91b960489b645b4b447c4752d304ef4871b938fad12fca4d7f67a1b5f",
+      "records/pre-review/AGENTS.md.txt": "458a0eba702f473c15280f0b7f5ba00962ab7b773836056efe92decc1cc051ad",
+      "records/pre-review/claude_skills_work-001_SKILL.md.txt": "003570edd97c3d070f2d952454a0d7877e39f012a3dbe781d26d367c864b4ada",
+      "records/pre-review/records_definition.md.txt": "c5f10713109767437ed1c738e56b6913f9231d99a7f0b3da066baed4b8c15a1c",
+      "records/pre-review/claude_skills_work-001_references_output-design.md.txt": "194c33b4848cbe44a69e9aeaa0fa2151867bd33d34cf21f2f2b9a72b8d39f9f6",
+      "records/generation-review.json": "274344a9b9baf40ce594dd004c65cbcbf516f63ab18de4308f3b24ea2fc69c92",
+      "records/interview-review.json": "bcc95445c3951d8c28a46f0e605ac8d00860514e60eeeef0a7b4a93c8ab0e1b5",
+      "records/handoff-review.json": "67eb0011b4cfbcbf5f37f1d29ed61e5bab8d7b90622672476e4f8fee1bc28cd9"
     },
     "regeneration": {
       "schema": "impeccable-regeneration-v004",
@@ -179,5 +186,23 @@
     "scope": "統合は新しいnative実行の保存成果をbyte同一でコピー。統合処理自体は社員業務を実行しない。旧成果は旧previewと検証済みbackupに保持。"
   },
   "human_acceptance": false,
-  "scope_conformance": false
+  "scope_conformance": false,
+  "definition_review": {
+    "generation": "records/generation-review.json",
+    "sha256": "274344a9b9baf40ce594dd004c65cbcbf516f63ab18de4308f3b24ea2fc69c92",
+    "interview": "records/interview-review.json",
+    "handoff": "records/handoff-review.json",
+    "presentation": "outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_handoff-2026-11-20-r3.html",
+    "presentation_sha256": "99dc20ca934ad6b87045ab6afa1279347d742bf0e00c17cf7a1dc13e37e1d18a",
+    "previous_presentations": [
+      {
+        "path": "outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_handoff-2026-11-20-r2.html",
+        "sha256": "03f3a5d04195afb376a885981cf7cedf37c21e8de1be1b99ac81b1b0e9a1b200"
+      },
+      {
+        "path": "outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_handoff-2026-11-20.html",
+        "sha256": "9ab70f9fd66c3ca4d8194d6cfe506543a162081841749a42b448d4f64142a38e"
+      }
+    ]
+  }
 }

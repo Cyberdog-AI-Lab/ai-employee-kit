@@ -2,6 +2,16 @@
 import hashlib,json,re,copy
 from pathlib import Path
 SCHEMA='impeccable-regeneration-v004'
+
+# SHA-256 of sample/<case>/records/regeneration-v004.json at this commit.
+# Each published record includes the exact source hashes used for generation.
+PUBLISHED_COMMIT = 'a104ae270a0d7530acecfb713903f81eb3ecf675'
+PUBLISHED_STAGE_SHA256 = {
+    'sales': '83babffbbc6ee8e00d06e77a1b883c687ca290db90e620ae52dcdfb0d7bd9faf',
+    'minutes': '0ee23deda6770498b7c5b0b2df464ff04c4a21d6d39e26e73eac261265c2c73e',
+    'reconciliation': 'c5481464f37ec87abe6e0120748a4ef4e658945b29504c8abc3c9572f2f39514',
+}
+
 def read(p):return json.loads(p.read_text())
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 
@@ -67,16 +77,21 @@ def check_ui_revision(root,case,data,execution,original,check,local):
     actual={n for n in before.keys()|after.keys() if before.get(n)!=after.get(n)}
     check('v004_ui_output_delta',actual==set(changed) and all(before.get(n)==e['before_sha256'] and after.get(n)==e['after_sha256'] for n,e in changed.items()) and all(after.get(n)==h for n,h in before.items() if Path(n).suffix in {'.json','.csv','.tsv','.md','.js'}))
 
-def check_trace(root,case,data,snap,check,local,sequential):
+def check_trace(root,case,data,snap,check,local,sequential,prior_files=None):
+    prior_files = prior_files or {}
     trace=data['traceability'];run=data['latest_run'];reg=trace['regeneration']
     check('v004_regeneration_schema',reg['schema']==SCHEMA and run['output_layout']=='native-delivery-v004' and reg['path']=='records/regeneration-v004.json')
     stage=read(local(root,root,reg['path']))
-    check('v004_stage_hash',sha(root/reg['path'])==reg['sha256'])
+    stage_hash = sha(root/reg['path'])
+    check('v004_stage_hash',stage_hash==reg['sha256'])
     baseline=read(local(root,root,reg['baseline']['path']))
     check('v004_baseline_hash',sha(root/reg['baseline']['path'])==reg['baseline']['sha256'])
     prior={name:v['sha256'] for name,v in baseline['definitions'].items()}
     check('v004_baseline_bytes',bool(prior) and all(v['path'].startswith('records/prior-definition/') and sha(local(root,root,v['path']))==v['sha256'] for v in baseline['definitions'].values()))
-    original_generation=sequential.check_interview(root,case,data,snap,check,local,prior_definition_sha256=prior)
+    def interview_source(scope, base, name):
+        historical = prior_files.get('interview.md', name) if name == 'interview.md' else name
+        return local(scope, base, historical)
+    original_generation=sequential.check_interview(root,case,data,snap,check,interview_source,prior_definition_sha256=prior)
     check('v004_prior_generation_binding',all(prior.get(k)==v for k,v in original_generation['definition_sha256'].items()) and all(prior.get(k)==v for k,v in stage['prior_definition_sha256'].items()))
     original_contract=read(root/trace['contract']);raw=original_contract['raw']
     check('v004_exact_frozen_handoff',stage['frozen_handoff']=={k:v for k,v in raw.items() if k!='generation'})
@@ -84,13 +99,22 @@ def check_trace(root,case,data,snap,check,local,sequential):
     expected={'AGENTS.md','CLAUDE.md','records/definition.md'}|{n for n in snap['files'] if n.startswith('.claude/skills/')}
     defs=stage['definition_sha256']
     check('v004_definition_coverage',set(defs)==expected==set(stage['output_mapping']))
-    check('generation_to_execution_definition',all(sha(local(root,root,n))==v==stage['output_mapping'][n]['sha256'] for n,v in defs.items()) and defs==run['executed_definition_sha256'])
+    check('generation_to_execution_definition',all(sha(local(root,root,prior_files.get(n,n)))==v==stage['output_mapping'][n]['sha256'] for n,v in defs.items()) and defs==run['executed_definition_sha256'])
     answers=read(root/raw['answers']['path']);rendered=read(root/'records/answers.json')
     entries=answers['entries'];rows=stage['rows'];source_rows=rendered['rows'] if case=='sales' else None
     check('v004_row_coverage',len(rows)==42 and [x['id'] for x in rows]==[x['id'] for x in entries])
     check('v004_rows_from_frozen_ledger',all(x['ledger_pointer']==f'/entries/{i}' and x['state']==e['status'] and x['base_value']==(source_rows[i]['value'] if source_rows else e.get('effective_summary')) and x['source_refs']==e.get('effective_source_ref',e.get('source_ref',[])) for i,(x,e) in enumerate(zip(rows,entries))))
     check('v004_parameter_children_unchanged',stage['runtime_parameters']==answers['runtime_parameters'])
-    check('v004_template_sources',all(sha(local(root.parent.parent,root.parent.parent,n))==v for n,v in stage['source_sha256'].items() if not n.startswith('.claude/skills/impeccable/')))
+    kit = root.parent.parent
+    sources = {name: digest for name, digest in stage['source_sha256'].items()
+               if not name.startswith('.claude/skills/impeccable/')}
+    changed_sources = [name for name, digest in sources.items()
+                       if sha(local(kit, kit, name)) != digest]
+    published_stage = stage_hash == PUBLISHED_STAGE_SHA256[case]
+    check('v004_template_sources', bool(sources) and (not changed_sources or published_stage), {
+        'different_in_current_kit': changed_sources,
+        'published_stage_commit': PUBLISHED_COMMIT if published_stage else None,
+    })
     check('v004_no_normal_acceptance',stage['normal_confirmed_count']==0 and stage['human_acceptance'] is False)
     execution=read(root/'records/execution.json');binding=execution['source_binding'];original=read(local(root,root,binding['path']))
     check('v004_runtime_source',binding['path']=='records/runtime-report.original.json' and binding['sha256']==sha(root/binding['path']) and binding['format']=='native-worker-v004-'+case)

@@ -107,6 +107,17 @@ def manifest(kit, case):
     if not isinstance(run_id, str) or not re.fullmatch(r'[A-Za-z0-9_+\-]+', run_id):
         raise ValueError('最新実行の識別子が不正です。')
     outputs = list(run['output_sha256'])
+    review = data.get('definition_review')
+    if review is not None:
+        previews = [review['presentation']]
+        if 'previous_presentations' in review:
+            previews.extend(entry['path'] for entry in review['previous_presentations'])
+        elif 'previous_presentation' in review:
+            previews.append(review['previous_presentation']['path'])
+        for preview in previews:
+            if preview in outputs or PurePosixPath(preview).suffix != '.html':
+                raise ValueError('試作の引継ぎ文書を確認してください。')
+            outputs.append(preview)
     regenerated = data.get('traceability',{}).get('regeneration',{}).get('schema')=='impeccable-regeneration-v004' and run.get('output_layout')=='native-delivery-v004'
     nested = data.get('traceability',{}).get('schema')=='sequential-interview-v003' and (run.get('output_layout')=='registered-subtree-v1' or regenerated)
     base = PurePosixPath('outputs') / run_id
@@ -192,6 +203,19 @@ def sequential_questions(root, data):
             raise ValueError('対話の順序と話者を確認してください。')
         questions.append({'question': q['text'], 'answer': a['text'],
                           'question_id': q['id'], 'answer_id': a['id']})
+    revision = data.get('definition_review')
+    if revision is not None:
+        path = revision['interview']
+        if path not in trace['files'] or not path.startswith('records/'):
+            raise ValueError('追加の対話が確認記録にありません。')
+        source = regular(root, path).read_bytes()
+        if hashlib.sha256(source).hexdigest() != trace['files'][path]:
+            raise ValueError('追加の対話が保存時から変わっています。')
+        extra = json.loads(source)
+        if (extra['base_display_sha256'] != display['sha256'] or extra['simulation'] is not True
+                or extra['human_acceptance'] is not False or extra['case'] != data['case']):
+            raise ValueError('追加の対話と元の会話の対応を確認してください。')
+        questions.append({k: extra[k] for k in ('question', 'answer', 'question_id', 'answer_id')})
     return questions
 
 
@@ -247,7 +271,7 @@ def catalog(kit):
                         connections.append({'from': str(p.relative_to(root)), 'to': str(p.readlink())})
             people.append({'id': case, 'title': title, 'purpose': purpose, 'questions': questions,
                            'parameters': data['latest_run'].get('parameters', {}),
-                           'run_id': data['latest_run']['id'], 'primary_output': data['latest_run'].get('primary_output'), 'human_acceptance': data.get('human_acceptance', False),
+                           'run_id': data['latest_run']['id'], 'primary_output': data.get('definition_review', {}).get('presentation', data['latest_run'].get('primary_output')), 'human_acceptance': data.get('human_acceptance', False),
                            'request': data['latest_run'].get('business_request', ''),
                            'simulation': True, 'sequential_interview': sequential,
                            'definition_version': data.get('definition_version'), 'files': files,

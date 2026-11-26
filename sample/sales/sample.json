@@ -2,17 +2,17 @@
   "schema_version": 2,
   "layout_version": "sample-layout-v003",
   "case": "sales",
-  "definition_version": "impeccable-v004",
+  "definition_version": "work-review-20261120",
   "hearing_record": "interview.md",
   "definition_record": "records/definition.md",
   "current_definition_sha256": {
-    "AGENTS.md": "f0351c712f8510dfea2f4dd3eb0633d422fa0d1f83055da2bb00b00b5ab13c77",
+    "AGENTS.md": "8eefa998e0ccdd1f94f14d299c0905b1f45354af8e6f4db4a47efdabc82475d8",
     "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
-    ".claude/skills/work-001/SKILL.md": "c5914e32e90b9719f55fad86ebc9ac33e2ddb778a764fc7fe7733e05670d73d8",
+    ".claude/skills/work-001/SKILL.md": "964f802a90de9f576bb33a89bf58822d6a42b3f1d0e21a49b3af9a3a536e546c",
     ".claude/skills/work-001/references/input-observation.md": "84371764b899734cf4b411a74cf6c11a4424165ea7635c5a41c3c3c1454ad3de",
-    ".claude/skills/work-001/references/output-design.md": "194c33b4848cbe44a69e9aeaa0fa2151867bd33d34cf21f2f2b9a72b8d39f9f6",
-    "records/definition.md": "94366ef552a38eb0112a6ca35fc172b1fb7a7ee2bd48b6adc8759c3da3cd5804",
-    "interview.md": "1bab2702fff55adf61270500460973ed3e6abe2b69a3e0f803c2eb98b94623fe"
+    ".claude/skills/work-001/references/output-design.md": "d01a0ba44d76af7bc9e73b6c9cdcc709f5350bba5b6da0557430ad8f56ed959f",
+    "records/definition.md": "dafeccc4c3083029c9cbacd35852049156043f782902d4c262a53f2adae8e661",
+    "interview.md": "c0dfba98a5fef4f40193ba8c3c51f4e1299163f28ceb3dc7a17add93f7a99e51"
   },
   "input_sha256": {
     "inputs/README.md": "013ebc1cb37518a002756d76e5a30db5692bc5f9413fd69ed51d6d10bdb3d92d",
@@ -97,7 +97,7 @@
       "records/frozen/interview.original.txt": "interview.md"
     },
     "files": {
-      "records/definition.md": "94366ef552a38eb0112a6ca35fc172b1fb7a7ee2bd48b6adc8759c3da3cd5804",
+      "records/definition.md": "dafeccc4c3083029c9cbacd35852049156043f782902d4c262a53f2adae8e661",
       "records/handoff.json": "f7f913ba4236836c9ddaee0a2ea2dd480d08ffb6eea881e08cb05b38a65d1413",
       "records/display-v003.json": "e79dc9bb1eed7f62f61165099564b654d937bfdd08957ff22f492a7fc4affebe",
       "records/rendering-decisions.json": "082d362e0ece721140a59944f96f9e3c117c1840950322f103618a6d5dcd5360",
@@ -189,7 +189,15 @@
       "records/runs/20261105T065047Z-0c7e1996/ui-selfcheck.json": "f0cfeedb46dfb40dfc51a879a34b5a910b1a3195571b7d5d1a93baf8de2ec824",
       "records/runs/20261105T065047Z-0c7e1996/correction-01.json": "850f5887916cf1ee977e09c23fbb2b00e192539cfc8852b84a7f18c551c754c6",
       "records/runs/20261105T065047Z-0c7e1996/hashes-after-final.json": "1d85d21ee1183777eda79f1e3eaedf5475e6bfd3f2ecc24f4746ed3007e1043c",
-      "records/runs/20261105T065047Z-0c7e1996/session-evidence.json": "c5eae3def566cbbcf891ab30e2bddd3342f3b7b123afb783539549b866b3c5c2"
+      "records/runs/20261105T065047Z-0c7e1996/session-evidence.json": "c5eae3def566cbbcf891ab30e2bddd3342f3b7b123afb783539549b866b3c5c2",
+      "records/pre-review/AGENTS.md.txt": "f0351c712f8510dfea2f4dd3eb0633d422fa0d1f83055da2bb00b00b5ab13c77",
+      "records/pre-review/claude_skills_work-001_SKILL.md.txt": "c5914e32e90b9719f55fad86ebc9ac33e2ddb778a764fc7fe7733e05670d73d8",
+      "records/pre-review/claude_skills_work-001_references_output-design.md.txt": "194c33b4848cbe44a69e9aeaa0fa2151867bd33d34cf21f2f2b9a72b8d39f9f6",
+      "records/pre-review/records_definition.md.txt": "94366ef552a38eb0112a6ca35fc172b1fb7a7ee2bd48b6adc8759c3da3cd5804",
+      "records/pre-review/interview.md.txt": "1bab2702fff55adf61270500460973ed3e6abe2b69a3e0f803c2eb98b94623fe",
+      "records/handoff-review.json": "1636ffa1ed27b18ce14abea6e4e58921c673a3a75fbceb373fb611454ac37501",
+      "records/interview-review.json": "d59bf29df15d69fd7595e4fb4b0af24c613d5f41ce3c25761ac793ec8d431a5d",
+      "records/generation-review.json": "74fa3fd62509fb96c2347a7a0e81235ce20b74c08a93ef54314130d9874ead90"
     },
     "regeneration": {
       "schema": "impeccable-regeneration-v004",
@@ -209,5 +217,13 @@
     "business_rerun": false,
     "scope": "統合は新しいnative実行の保存成果をbyte同一でコピー。統合処理自体は社員業務を実行しない。旧成果は旧previewと検証済みbackupに保持。"
   },
-  "human_acceptance": false
+  "human_acceptance": false,
+  "definition_review": {
+    "interview": "records/interview-review.json",
+    "handoff": "records/handoff-review.json",
+    "generation": "records/generation-review.json",
+    "sha256": "74fa3fd62509fb96c2347a7a0e81235ce20b74c08a93ef54314130d9874ead90",
+    "presentation": "outputs/20261105T065047Z-0c7e1996/store-review-2026-09-2026-11-20.html",
+    "presentation_sha256": "194442aee4f5b3caf83f32fa63a0b71721875d42c943d741daf214cbe1d4d91a"
+  }
 }

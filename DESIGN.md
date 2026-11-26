@@ -115,6 +115,8 @@ components:
 
 # Design System: AI社員の仕事案内 v004
 
+以下は11月5日時点の画面の記録。11月20日改訂のダッシュボードは、3件の仕事選択と、概要から成果までを縦に読む本文で構成する。資料と会話の詳細は本文内で展開する。[現行の閲覧手順](dashboard/README.md)
+
 ## Overview
 
 **Creative North Star: "迷わない仕事案内"**

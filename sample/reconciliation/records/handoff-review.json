@@ -1,0 +1,20 @@
+{
+  "case": "reconciliation",
+  "version": "work-review-20261120",
+  "simulation": true,
+  "human_acceptance": false,
+  "normal_confirmed_count": 0,
+  "base_handoff": "records/handoff.json",
+  "base_handoff_sha256": "c8c75cd8a92832651ce3ec8a19a781d818e918e1e8600fd2763fd973a82fc203",
+  "ledger_base_sha256": "31232a6eac40952a856e4e9e24ff38abea0b1dae7ffe629005b0d7435fe0e544",
+  "ledger_delta": "records/interview-review.json",
+  "ledger_delta_sha256": "a9e5a7cd44ce5e2a40877a8a4df14b23d93aaf3af4cb8fb0be66d8f585a9b04c",
+  "hearing_sha256": "24b2ff4e99d74e9cf9575fbf7c69d0168325de6d47428993243069abadd5c5b0",
+  "affected": [
+    "SKL-007",
+    "SKL-008"
+  ],
+  "source_question": "Q-S07",
+  "scope": "同一の架空資料・期間・基準日で今回の社員指示を試験配置・適用し、再処理と表示を行う。",
+  "inherited": "原台帳の42項目・実行パラメータ・未決・通常の確認状態を継承する。追加した模擬回答は出力と検証に補足する。"
+}

@@ -1,0 +1,39 @@
+{
+  "version": "handoff-review-20261120",
+  "case": "minutes",
+  "simulation": true,
+  "human_acceptance": false,
+  "normal_confirmed_count": 0,
+  "role": "販売会の事務担当",
+  "created_at": "2026-11-20T05:02:46.876288+00:00",
+  "author": "Codex（今回の試行で聞き手と販売会の事務担当役を記述）",
+  "base_display": "records/display-v003.json",
+  "base_display_sha256": "50c036694b30e1a084dd4c3a252a9f5969c7bf9caeb8ae3d40520347487de875",
+  "base_ledger": "records/answers.json",
+  "base_ledger_sha256": "5f9ae7f7220a70135e7d9e1dc7c4261da98ac0a2e40320b500016695a8c6b4b4",
+  "question_id": "case02:question:011",
+  "answer_id": "case02:answer:011",
+  "question": "欠席した人にまとめを渡す前、担当や期限が食い違う仕事があったら、どこを見て、どう確かめていますか？",
+  "answer": "まず、その人のやることを見ます。たとえば「担当が変わった」と書いてあっても、前の担当と何が違うのか分からないと、そのままでは渡せません。同じところで両方のメモを見比べられたら、私から企画責任者に「どちらで進めますか」と聞けます。決まっている仕事は、ほかの人にはそのまま伝えたいです。",
+  "updates": {
+    "SKL-007": {
+      "state": "proposed",
+      "value": "人別の作業から該当する食い違い、両方のメモ、事務担当が責任者に聞く問いを続けて読める。決まった仕事は個別に渡せる。",
+      "source_refs": [
+        "case02:answer:002",
+        "case02:answer:006",
+        "case02:answer:009",
+        "case02:answer:011"
+      ]
+    },
+    "SKL-008": {
+      "state": "proposed",
+      "value": "確認待ちの作業から二つの記述と確認先をたどれ、確定した作業は他の担当へ独立して引き渡せるか点検する。",
+      "source_refs": [
+        "case02:answer:006",
+        "case02:answer:009",
+        "case02:answer:011"
+      ]
+    }
+  }
+}

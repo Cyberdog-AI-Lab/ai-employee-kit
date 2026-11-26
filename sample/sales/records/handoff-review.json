@@ -1,0 +1,20 @@
+{
+  "case": "sales",
+  "version": "work-review-20261120",
+  "simulation": true,
+  "human_acceptance": false,
+  "normal_confirmed_count": 0,
+  "base_handoff": "records/handoff.json",
+  "base_handoff_sha256": "f7f913ba4236836c9ddaee0a2ea2dd480d08ffb6eea881e08cb05b38a65d1413",
+  "ledger_base_sha256": "c3f6bc233d147b6cf6677a7882af22254e37662e3a0eda0786412e4542ddd665",
+  "ledger_delta": "records/interview-review.json",
+  "ledger_delta_sha256": "d59bf29df15d69fd7595e4fb4b0af24c613d5f41ce3c25761ac793ec8d431a5d",
+  "hearing_sha256": "c0dfba98a5fef4f40193ba8c3c51f4e1299163f28ceb3dc7a17add93f7a99e51",
+  "affected": [
+    "SKL-007",
+    "SKL-008"
+  ],
+  "source_question": "Q-S07",
+  "scope": "同一の架空資料・期間・基準日で今回の社員指示を試験配置・適用し、再処理と表示を行う。",
+  "inherited": "原台帳の42項目・実行パラメータ・未決・通常の確認状態を継承する。追加した模擬回答は出力と検証に補足する。"
+}

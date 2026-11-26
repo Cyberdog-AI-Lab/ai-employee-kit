@@ -1,0 +1,135 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>店長会議の売上確認表</title><style>
+:root{color-scheme:light;--ink:#302f25;--mute:#645d4a;--line:#d9d4c4;--tint:#f1efe3}
+*{box-sizing:border-box}body{margin:0;background:#fffef9;color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:65rem;margin:auto;padding:clamp(16px,3vw,36px);overflow-wrap:anywhere}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.55rem,4vw,2.45rem);line-height:1.25}h2{font-size:1.3rem;margin:1.5rem 0 .4rem}h3{font-size:1rem}
+header{padding:.5rem 0 .85rem;border-bottom:3px solid #5b5930}header p,.small,footer{color:var(--mute);font-size:.88rem}
+a,summary{color:#51451c}a:focus-visible,summary:focus-visible{outline:3px solid #8d4b12;outline-offset:2px}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border-bottom:1px solid var(--line);text-align:left;padding:.45rem .55rem;font-variant-numeric:tabular-nums}th{background:var(--tint)}thead th:not(:first-child),.num{text-align:right}tbody th{background:none}
+.policy{padding:.6rem .85rem;background:var(--tint);margin-top:.8rem}.policy h2{margin:0 0 .2rem;font-size:1.05rem}
+summary{cursor:pointer;padding:.48rem 0;font-weight:620}details{border-top:1px solid var(--line)}details details{margin-left:.35rem}details details summary{font-size:.93rem}
+.case{padding:.3rem 0 1rem}.case>p{margin:.28rem 0}code{font:inherit;font-variant-numeric:tabular-nums}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.83rem/1.55 ui-monospace,monospace;margin:.15rem 0 .6rem;background:#f4f2e9;padding:.45rem}.ref{font-size:.84rem;color:var(--mute)}
+h3{margin-top:.75rem}footer{border-top:1px solid var(--line);margin-top:1.4rem;padding-top:.6rem}
+@media(max-width:500px){th,td{padding:.38rem .25rem}table{font-size:.89rem}.period th{white-space:nowrap}}
+@media print{main{padding:0}h2,h3,summary{break-after:avoid}}
+</style><main>
+<header><h1>店長会議の売上確認表</h1><p>対象 2026-09　比較 2026-08</p></header>
+<h2>各店の売上ファイルは揃ったか</h2>
+<p>4店舗 × 2か月のうち <b>8ファイルあり</b>。行数は売上原表の記載数です。</p>
+<table class="period"><thead><tr><th>店舗</th><th>2026-09<br>原行／要確認行</th><th>2026-08<br>原行／要確認行</th></tr></thead><tbody>
+<tr><th scope="row">犬山本店</th>
+<td class="num"><a href="../../inputs/sales/2026-09-S01.csv" aria-label="犬山本店 2026-09の売上原表 480行">480</a> ／ 0</td>
+<td class="num"><a href="../../inputs/sales/2026-08-S01.csv" aria-label="犬山本店 2026-08の売上原表 486行">486</a> ／ <a href="#issues-1-S01" aria-label="犬山本店 2026-08の確認伝票へ">12</a></td>
+</tr>
+<tr><th scope="row">駅前店</th>
+<td class="num"><a href="../../inputs/sales/2026-09-S02.csv" aria-label="駅前店 2026-09の売上原表 480行">480</a> ／ 0</td>
+<td class="num"><a href="../../inputs/sales/2026-08-S02.csv" aria-label="駅前店 2026-08の売上原表 480行">480</a> ／ 0</td>
+</tr>
+<tr><th scope="row">川辺店</th>
+<td class="num"><a href="../../inputs/sales/2026-09-S03.csv" aria-label="川辺店 2026-09の売上原表 484行">484</a> ／ <a href="#issues-0-S03" aria-label="川辺店 2026-09の確認伝票へ">9</a></td>
+<td class="num"><a href="../../inputs/sales/2026-08-S03.csv" aria-label="川辺店 2026-08の売上原表 480行">480</a> ／ <a href="#issues-1-S03" aria-label="川辺店 2026-08の確認伝票へ">1</a></td>
+</tr>
+<tr><th scope="row">オンライン</th>
+<td class="num"><a href="../../inputs/sales/2026-09-S04.csv" aria-label="オンライン 2026-09の売上原表 480行">480</a> ／ <a href="#issues-0-S04" aria-label="オンライン 2026-09の確認伝票へ">4</a></td>
+<td class="num"><a href="../../inputs/sales/2026-08-S04.csv" aria-label="オンライン 2026-08の売上原表 480行">480</a> ／ <a href="#issues-1-S04" aria-label="オンライン 2026-08の確認伝票へ">1</a></td>
+</tr>
+</tbody></table>
+<section class="policy"><h2>売上金額は未集計</h2><p>値引き欄・税込の扱いを営業事務から経理に確認後、金額の集計へ進みます。</p><details id="Q026"><summary>経理への質問と資料の記載</summary><p>値引き欄の単位・税込の扱い・返品の計上時点を経理に確認してください。READMEの記述は資料由来の情報として残し、今回の計算条件として採用していません。</p><div class="ref">inputs/README.md:L5</div><pre>売上金額はquantity × unit_price_jpy − discount_jpy。価格マスタは比較用の基準であり、販売時の記録値を勝手に訂正する根拠ではない。割引は行全体の税込円で、税の再計算はしない。</pre><div class="ref">inputs/README.md:L6</div><pre>返品は返品日ベースの実返金額。元の売上IDで店舗・商品へ結びつける。行はすべて原本として保持する。</pre></details></section>
+<h2>店舗・経理へ確認する伝票</h2><p class="small">同じ伝票番号の記載は一緒に比較できます。採否は確認待ちです。</p>
+<details open><summary>対象月　12件</summary>
+<h3 id="issues-0-S03">川辺店の売上原表</h3>
+<details id="Q018"><summary>川辺店　同じ売上IDの内容違い　T004841</summary><div class="case"><p><b>T004841</b>　便箋セット雫　数量 <b>4</b>　L42</p><p><b>T004841</b>　便箋セット雫　数量 <b>5</b>　L482</p><p><b>店舗・経理への確認</b>　修正版・別取引・二重送信のどれか、採用する原行とその根拠を確認してください。どの行も削除・除外していません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-09-S03.csv:L42</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T004841,2026-09-03,川辺,便箋セット雫,4,750,0,店頭</pre><div class="ref">inputs/sales/2026-09-S03.csv:L482</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T004841,2026-09-03,川辺,便箋セット雫,5,750,0,店頭</pre><div class="ref">inputs/notes/2026-09-store-notes.md:L5</div><pre>[NOTE-03] 2026-09-30 経理担当: 川辺店の9月ファイルに追記した4行は修正版か二重送信か未確認。こちらで原本を消さず、店側へ確認する予定。</pre></details></div></details>
+<details id="Q019"><summary>川辺店　同じ売上IDの内容違い　T004842</summary><div class="case"><p><b>T004842</b>　ブレンド茶　森　数量 <b>2</b>　L43</p><p><b>T004842</b>　ブレンド茶　森　数量 <b>3</b>　L483</p><p><b>店舗・経理への確認</b>　修正版・別取引・二重送信のどれか、採用する原行とその根拠を確認してください。どの行も削除・除外していません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-09-S03.csv:L43</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T004842,2026-09-03,川べ店,ブレンド茶　森,2,900,0,店頭</pre><div class="ref">inputs/sales/2026-09-S03.csv:L483</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T004842,2026-09-03,川べ店,ブレンド茶　森,3,900,0,店頭</pre><div class="ref">inputs/notes/2026-09-store-notes.md:L5</div><pre>[NOTE-03] 2026-09-30 経理担当: 川辺店の9月ファイルに追記した4行は修正版か二重送信か未確認。こちらで原本を消さず、店側へ確認する予定。</pre></details></div></details>
+<details id="Q020"><summary>川辺店　同じ売上IDの内容違い　T004843</summary><div class="case"><p><b>T004843</b>　陶器マグ 朝　数量 <b>5</b>　L44</p><p><b>T004843</b>　陶器マグ 朝　数量 <b>6</b>　L484</p><p><b>店舗・経理への確認</b>　修正版・別取引・二重送信のどれか、採用する原行とその根拠を確認してください。どの行も削除・除外していません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-09-S03.csv:L44</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T004843,2026-09-03,川辺店,陶器マグ 朝,5,1600,0,店頭</pre><div class="ref">inputs/sales/2026-09-S03.csv:L484</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T004843,2026-09-03,川辺店,陶器マグ 朝,6,1600,0,店頭</pre><div class="ref">inputs/notes/2026-09-store-notes.md:L5</div><pre>[NOTE-03] 2026-09-30 経理担当: 川辺店の9月ファイルに追記した4行は修正版か二重送信か未確認。こちらで原本を消さず、店側へ確認する予定。</pre></details></div></details>
+<details id="Q021"><summary>川辺店　同じ売上IDの内容違い　T004844</summary><div class="case"><p><b>T004844</b>　リネンクロス月　数量 <b>3</b>　L45</p><p><b>T004844</b>　リネンクロス月　数量 <b>4</b>　L485</p><p><b>店舗・経理への確認</b>　修正版・別取引・二重送信のどれか、採用する原行とその根拠を確認してください。どの行も削除・除外していません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-09-S03.csv:L45</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T004844,2026-09-03,川辺,リネンクロス月,3,1500,0,店頭</pre><div class="ref">inputs/sales/2026-09-S03.csv:L485</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T004844,2026-09-03,川辺,リネンクロス月,4,1500,0,店頭</pre><div class="ref">inputs/notes/2026-09-store-notes.md:L5</div><pre>[NOTE-03] 2026-09-30 経理担当: 川辺店の9月ファイルに追記した4行は修正版か二重送信か未確認。こちらで原本を消さず、店側へ確認する予定。</pre></details></div></details>
+<details id="Q007"><summary>川辺店　販売時単価と価格表の記載不一致　T004801</summary><div class="case"><p><b>T004801</b>　ブレンド茶 雫　数量 <b>4</b>　L2</p><p><b>店舗・経理への確認</b>　販売時単価の記録が正しいか、販売条件・価格変更記録を確認してください。価格表による訂正や差額計算はしていません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-09-S03.csv:L2</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T004801,2026-09-01,川辺店,ブレンド茶 雫,4,1200,100,店頭</pre><div class="ref">inputs/master/price_history.csv:L9</div><pre>sku,effective_from,unit_price_jpy
+P007,2026-07-01,1000</pre></details></div></details>
+<h3 id="issues-0-S04">オンラインの売上原表</h3>
+<details id="Q008"><summary>オンライン　販売時単価と価格表の記載不一致　T005531</summary><div class="case"><p><b>T005531</b>　ブレンド茶月　数量 <b>5</b>　L252</p><p><b>店舗・経理への確認</b>　販売時単価の記録が正しいか、販売条件・価格変更記録を確認してください。価格表による訂正や差額計算はしていません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-09-S04.csv:L252</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T005531,2026-09-16,EC,ブレンド茶月,5,1300,0,EC</pre><div class="ref">inputs/master/price_history.csv:L10</div><pre>sku,effective_from,unit_price_jpy
+P008,2026-07-01,1100</pre></details></div></details>
+<details id="Q009"><summary>オンライン　商品コードに対応しない名称　T005601</summary><div class="case"><p><b>T005601</b>　秋のひと休みセット　数量 <b>5</b>　L322</p><p><b>店舗への確認</b>　「秋のひと休みセット」に対応する正式な商品コード・名称と適用期間を確認してください。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-09-S04.csv:L322</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T005601,2026-09-21,ネット店,秋のひと休みセット,5,1300,0,EC</pre><p><a href="../../inputs/master/product_aliases.csv">inputs/master/product_aliases.csvを開く</a></p><div class="ref">inputs/notes/2026-09-store-notes.md:L6</div><pre>[NOTE-04] 2026-09-30 オンライン担当: 「秋のひと休みセット」は試験販売時から使っているセット名だが、正式な商品コードへの対応表をまだ受け取れていない。</pre></details></div></details>
+<details id="Q010"><summary>店舗を照合中　店舗表記の照合確認　T005602</summary><div class="case"><p><b>T005602</b>　ドリップバッグ 朝　数量 <b>9</b>　L323</p><p><b>店舗・経理への確認</b>　店舗名の正式対応とファイルの店舗を確認してください。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-09-S04.csv:L323</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T005602,2026-09-21,臨時売場,ドリップバッグ 朝,9,450,0,EC</pre></details></div></details>
+<details id="Q011"><summary>オンライン　数量が空欄　T005603</summary><div class="case"><p><b>T005603</b>　ブレンド茶月　数量 <b>空欄</b>　L324</p><p><b>店舗への確認</b>　原伝票で数量を確認し、根拠とともに回答してください。空欄は補っていません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-09-S04.csv:L324</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T005603,2026-09-21,EC,ブレンド茶月,,1100,0,EC</pre></details></div></details>
+<h3 id="issues-0-other">返品・店舗をまたぐ確認</h3>
+<details id="Q022"><summary>店舗を照合中　元売上が見つからない返品　Q022</summary><div class="case"><p><b>R069</b>　　数量 <b>1</b>　L70</p><p><b>経理・店舗への確認</b>　元売上ID・店舗・商品・原伝票を確認してください。照合先の推定や返金額の訂正はしていません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/returns/returns.csv:L70</div><pre>return_id,original_transaction_id,return_date,quantity,refund_jpy,reason
+R069,T999990,2026-09-25,1,900,照合待ち</pre></details></div></details>
+<details id="Q023"><summary>店舗を照合中　元売上が見つからない返品　Q023</summary><div class="case"><p><b>R070</b>　　数量 <b>1</b>　L71</p><p><b>経理・店舗への確認</b>　元売上ID・店舗・商品・原伝票を確認してください。照合先の推定や返金額の訂正はしていません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/returns/returns.csv:L71</div><pre>return_id,original_transaction_id,return_date,quantity,refund_jpy,reason
+R070,T999991,2026-09-25,1,900,照合待ち</pre></details></div></details>
+<details id="Q024"><summary>店舗を照合中　元売上が見つからない返品　Q024</summary><div class="case"><p><b>R071</b>　　数量 <b>1</b>　L72</p><p><b>経理・店舗への確認</b>　元売上ID・店舗・商品・原伝票を確認してください。照合先の推定や返金額の訂正はしていません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/returns/returns.csv:L72</div><pre>return_id,original_transaction_id,return_date,quantity,refund_jpy,reason
+R071,T999992,2026-09-25,1,900,照合待ち</pre></details></div></details>
+</details>
+<details><summary>比較月　8件</summary>
+<h3 id="issues-1-S01">犬山本店の売上原表</h3>
+<details id="Q012"><summary>犬山本店　同じ売上IDの同内容行　T001921</summary><div class="case"><p><b>T001921</b>　ドリップバッグ 朝　数量 <b>2</b>　L2</p><p><b>T001921</b>　ドリップバッグ 朝　数量 <b>2</b>　L482</p><p><b>店舗・経理への確認</b>　修正版・別取引・二重送信のどれか、採用する原行とその根拠を確認してください。どの行も削除・除外していません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-08-S01.csv:L2</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T001921,2026-08-01,犬山本店,ドリップバッグ 朝,2,450,100,店頭</pre><div class="ref">inputs/sales/2026-08-S01.csv:L482</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T001921,2026-08-01,犬山本店,ドリップバッグ 朝,2,450,100,店頭</pre></details></div></details>
+<details id="Q013"><summary>犬山本店　同じ売上IDの同内容行　T001922</summary><div class="case"><p><b>T001922</b>　ブレンド茶月　数量 <b>5</b>　L3</p><p><b>T001922</b>　ブレンド茶月　数量 <b>5</b>　L483</p><p><b>店舗・経理への確認</b>　修正版・別取引・二重送信のどれか、採用する原行とその根拠を確認してください。どの行も削除・除外していません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-08-S01.csv:L3</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T001922,2026-08-01,本店,ブレンド茶月,5,1100,0,店頭</pre><div class="ref">inputs/sales/2026-08-S01.csv:L483</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T001922,2026-08-01,本店,ブレンド茶月,5,1100,0,店頭</pre></details></div></details>
+<details id="Q014"><summary>犬山本店　同じ売上IDの同内容行　T001923</summary><div class="case"><p><b>T001923</b>　陶器マグ　雫　数量 <b>3</b>　L4</p><p><b>T001923</b>　陶器マグ　雫　数量 <b>3</b>　L484</p><p><b>店舗・経理への確認</b>　修正版・別取引・二重送信のどれか、採用する原行とその根拠を確認してください。どの行も削除・除外していません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-08-S01.csv:L4</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T001923,2026-08-01,犬山 本店,陶器マグ　雫,3,1800,0,店頭</pre><div class="ref">inputs/sales/2026-08-S01.csv:L484</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T001923,2026-08-01,犬山 本店,陶器マグ　雫,3,1800,0,店頭</pre></details></div></details>
+<details id="Q015"><summary>犬山本店　同じ売上IDの同内容行　T001924</summary><div class="case"><p><b>T001924</b>　便箋セット 森　数量 <b>6</b>　L5</p><p><b>T001924</b>　便箋セット 森　数量 <b>6</b>　L485</p><p><b>店舗・経理への確認</b>　修正版・別取引・二重送信のどれか、採用する原行とその根拠を確認してください。どの行も削除・除外していません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-08-S01.csv:L5</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T001924,2026-08-01,犬山本店,便箋セット 森,6,650,0,店頭</pre><div class="ref">inputs/sales/2026-08-S01.csv:L485</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T001924,2026-08-01,犬山本店,便箋セット 森,6,650,0,店頭</pre></details></div></details>
+<details id="Q016"><summary>犬山本店　同じ売上IDの同内容行　T001925</summary><div class="case"><p><b>T001925</b>　ブレンド茶朝　数量 <b>4</b>　L6</p><p><b>T001925</b>　ブレンド茶朝　数量 <b>4</b>　L486</p><p><b>店舗・経理への確認</b>　修正版・別取引・二重送信のどれか、採用する原行とその根拠を確認してください。どの行も削除・除外していません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-08-S01.csv:L6</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T001925,2026-08-01,本店,ブレンド茶朝,4,800,0,店頭</pre><div class="ref">inputs/sales/2026-08-S01.csv:L486</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T001925,2026-08-01,本店,ブレンド茶朝,4,800,0,店頭</pre></details></div></details>
+<details id="Q017"><summary>犬山本店　同じ売上IDの同内容行　T001926</summary><div class="case"><p><b>T001926</b>　焼き菓子セット　月　数量 <b>2</b>　L7</p><p><b>T001926</b>　焼き菓子セット　月　数量 <b>2</b>　L487</p><p><b>店舗・経理への確認</b>　修正版・別取引・二重送信のどれか、採用する原行とその根拠を確認してください。どの行も削除・除外していません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-08-S01.csv:L7</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T001926,2026-08-01,犬山 本店,焼き菓子セット　月,2,950,0,店頭</pre><div class="ref">inputs/sales/2026-08-S01.csv:L487</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T001926,2026-08-01,犬山 本店,焼き菓子セット　月,2,950,0,店頭</pre></details></div></details>
+<h3 id="issues-1-S03">川辺店の売上原表</h3>
+<details id="Q005"><summary>川辺店　数量が空欄　T002901</summary><div class="case"><p><b>T002901</b>　ドリップバッグ　雫　数量 <b>空欄</b>　L22</p><p><b>店舗への確認</b>　原伝票で数量を確認し、根拠とともに回答してください。空欄は補っていません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-08-S03.csv:L22</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T002901,2026-08-02,川べ店,ドリップバッグ　雫,,650,0,店頭</pre></details></div></details>
+<h3 id="issues-1-S04">オンラインの売上原表</h3>
+<details id="Q006"><summary>オンライン　商品コードに対応しない名称　T003501</summary><div class="case"><p><b>T003501</b>　秋のひと休みセット　数量 <b>5</b>　L142</p><p><b>店舗への確認</b>　「秋のひと休みセット」に対応する正式な商品コード・名称と適用期間を確認してください。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-08-S04.csv:L142</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T003501,2026-08-10,ネット店,秋のひと休みセット,5,900,0,EC</pre><p><a href="../../inputs/master/product_aliases.csv">inputs/master/product_aliases.csvを開く</a></p><div class="ref">inputs/notes/2026-09-store-notes.md:L6</div><pre>[NOTE-04] 2026-09-30 オンライン担当: 「秋のひと休みセット」は試験販売時から使っているセット名だが、正式な商品コードへの対応表をまだ受け取れていない。</pre></details></div></details>
+</details>
+<details><summary>照合用・期間外　5件</summary>
+<h3 id="issues-2-S01">犬山本店の売上原表</h3>
+<details id="Q001"><summary>犬山本店　販売時単価と価格表の記載不一致　T000201</summary><div class="case"><p><b>T000201</b>　焼き菓子セット　朝　数量 <b>2</b>　L202</p><p><b>店舗・経理への確認</b>　販売時単価の記録が正しいか、販売条件・価格変更記録を確認してください。価格表による訂正や差額計算はしていません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-07-S01.csv:L202</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T000201,2026-07-13,犬山 本店,焼き菓子セット　朝,2,850,0,店頭</pre><div class="ref">inputs/master/price_history.csv:L11</div><pre>sku,effective_from,unit_price_jpy
+P009,2026-07-01,650</pre></details></div></details>
+<details id="Q002"><summary>犬山本店　数量が空欄　T000409</summary><div class="case"><p><b>T000409</b>　ドリップバッグ 朝　数量 <b>空欄</b>　L410</p><p><b>店舗への確認</b>　原伝票で数量を確認し、根拠とともに回答してください。空欄は補っていません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-07-S01.csv:L410</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T000409,2026-07-27,犬山本店,ドリップバッグ 朝,,450,100,店頭</pre></details></div></details>
+<h3 id="issues-2-S02">駅前店の売上原表</h3>
+<details id="Q003"><summary>駅前店　商品コードに対応しない名称　T000503</summary><div class="case"><p><b>T000503</b>　秋のひと休みセット　数量 <b>4</b>　L24</p><p><b>店舗への確認</b>　「秋のひと休みセット」に対応する正式な商品コード・名称と適用期間を確認してください。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-07-S02.csv:L24</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T000503,2026-07-02,駅前,秋のひと休みセット,4,1700,0,店頭</pre><p><a href="../../inputs/master/product_aliases.csv">inputs/master/product_aliases.csvを開く</a></p><div class="ref">inputs/notes/2026-09-store-notes.md:L6</div><pre>[NOTE-04] 2026-09-30 オンライン担当: 「秋のひと休みセット」は試験販売時から使っているセット名だが、正式な商品コードへの対応表をまだ受け取れていない。</pre></details></div></details>
+<h3 id="issues-2-S03">川辺店の売上原表</h3>
+<details id="Q004"><summary>川辺店　販売時単価と価格表の記載不一致　T001002</summary><div class="case"><p><b>T001002</b>　ブレンド茶　森　数量 <b>2</b>　L43</p><p><b>店舗・経理への確認</b>　販売時単価の記録が正しいか、販売条件・価格変更記録を確認してください。価格表による訂正や差額計算はしていません。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/sales/2026-07-S03.csv:L43</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T001002,2026-07-03,川べ店,ブレンド茶　森,2,1100,0,店頭</pre><div class="ref">inputs/master/price_history.csv:L8</div><pre>sku,effective_from,unit_price_jpy
+P006,2026-07-01,900</pre></details></div></details>
+<h3 id="issues-2-other">返品・店舗をまたぐ確認</h3>
+<details id="Q025"><summary>犬山本店　返品数量が元売上数量を上回る　Q025</summary><div class="case"><p><b>R072</b>　　数量 <b>99</b>　L73</p><p><b>店舗・経理への確認</b>　返品数量と元売上IDが正しいか原伝票で確認してください。数量と記載返金額はそのまま保持しています。</p><details><summary>元の行と照合資料</summary><div class="ref">inputs/returns/returns.csv:L73</div><pre>return_id,original_transaction_id,return_date,quantity,refund_jpy,reason
+R072,T000001,2026-07-28,99,44550,数量要確認</pre><div class="ref">inputs/sales/2026-07-S01.csv:L2</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T000001,2026-07-01,犬山本店,ドリップバッグ 朝,2,450,100,店頭</pre></details></div></details>
+</details>
+<h2>売上原表の照合</h2>
+<details><summary>個別の確認事項がない原行の例</summary><p><b>T003841</b>　ドリップバッグ 朝　数量 <b>2</b>　L2</p><div class="ref">inputs/sales/2026-09-S01.csv:L2</div><pre>transaction_id,date,store_label,product_label,quantity,unit_price_jpy,discount_jpy,channel
+T003841,2026-09-01,犬山本店,ドリップバッグ 朝,2,450,100,店頭</pre></details>
+<p><a href="business-v2/sales-original-rows.csv">売上の全原行</a> · <a href="business-v2/returns-original-rows.csv">返品の全原行</a> · <a href="business-v2/file-inventory.json">使用資料一覧</a></p>
+<script>
+function openStore() {
+  const heading=document.getElementById(location.hash.slice(1));
+  if (!heading) return;
+  const period=heading.closest('details');
+  if (period) period.open=true;
+  heading.scrollIntoView();
+}
+window.addEventListener('hashchange',openStore);
+if (location.hash) openStore();
+</script>
+<footer>作成 2026-11-20 · 架空資料 · 人による検収前</footer></main></html>

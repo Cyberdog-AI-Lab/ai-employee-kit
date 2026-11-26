@@ -119,11 +119,12 @@ test('reference links, escaped pipes and raw inline HTML retain readable content
 
 test('sequential conversation shows every original byte as text, in order, without audit metadata',()=>{
  const questions=[{question:'いつもの仕事を教えてください。\nまず一つで大丈夫です。',answer:'会議の引継ぎです。\n<script>test</script>を含む記録もあります。',question_id:'case02:question:001',answer_id:'case02:answer:001'}, {question:'どこが分かりにくいですか？',answer:'未決のものを知りたいです。',question_id:'case02:question:002',answer_id:'case02:answer:002'}];
- const before=JSON.stringify(questions),root=MarkdownView.renderConversation(questions,document);
+ const before=JSON.stringify(questions),root=MarkdownView.renderConversation(questions,document,'販売会の事務担当');
  const bodies=all(root).filter(x=>x.className==='conversation-utterance');
  assert.deepEqual(bodies.map(x=>x.textContent),questions.flatMap(q=>[q.question,q.answer]));
  assert.equal(JSON.stringify(questions),before);
  assert.ok(!tags(root).includes('script'));assert.ok(!root.textContent.includes('case02:answer'));
  assert.ok(all(root).some(x=>x.attrs['data-md-anchor']==='case02:answer:002'));
- assert.ok(root.textContent.includes('人の発言・承認・検収ではありません'));
+ assert.ok(root.textContent.includes('模擬インタビュー'));
+ assert.deepEqual(all(root).filter(x=>x.tag==='h2').map(x=>x.textContent),['1 · 聞き手','1 · 販売会の事務担当','2 · 聞き手','2 · 販売会の事務担当']);
 });

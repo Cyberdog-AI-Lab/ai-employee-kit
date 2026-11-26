@@ -32,6 +32,7 @@ def load_module(name, path):
 copy = load_module('sample_copy', HERE / 'prepare_sample_workspace.py')
 layout = load_module('employee_layout', HERE / 'verify_employee_workspace.py')
 sequential = load_module('sequential_trace', HERE / 'verify_trace_v003.py')
+handoff_review = load_module('handoff_review', HERE / 'verify_handoff_review.py')
 regenerated = load_module('regenerated_trace', HERE / 'verify_regeneration_v004.py')
 
 
@@ -84,7 +85,10 @@ def check_current_trace(root, case, data, report, snap, check):
     if 'regeneration' in data['traceability']:
         if schema != sequential.SCHEMA:
             raise ValueError('Regeneration requires the exact sequential interview schema')
-        regenerated.check_trace(root,case,data,snap,check,local,sequential)
+        prior_files = {}
+        if 'definition_review' in data:
+            prior_files = handoff_review.check_review(root, data, check, local, read, sha)
+        regenerated.check_trace(root,case,data,snap,check,local,sequential,prior_files)
         return
     if schema == sequential.SCHEMA:
         generation = sequential.check_interview(root, case, data, snap, check, local)
@@ -248,7 +252,14 @@ def check_case(root, case):
         output_paths = [local(root, root, name) for name in run['output_sha256']]
         check('only_latest_output', set((root / 'outputs').iterdir()) == {run_dir})
         if 'regeneration' in data.get('traceability',{}):
-            report_path=regenerated.check_outputs(root,run,check,local)
+            presentation_run = run
+            if 'definition_review' in data:
+                review = data['definition_review']
+                presentation_run = dict(run, output_sha256={**run['output_sha256'],
+                                        review['presentation']: review['presentation_sha256']})
+                for previous in handoff_review.previous_presentations(review):
+                    presentation_run['output_sha256'][previous['path']] = previous['sha256']
+            report_path=regenerated.check_outputs(root,presentation_run,check,local)
         elif data.get('traceability',{}).get('schema')==sequential.SCHEMA and run.get('output_layout')=='registered-subtree-v1':
             report_path=check_nested_outputs(root,run,check)
         else:

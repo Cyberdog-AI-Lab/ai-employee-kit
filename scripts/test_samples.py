@@ -129,6 +129,22 @@ def main():
         run('independent_check_count_cannot_be_invented', lambda w: change_json(w / 'sample.json', lambda d: d['latest_run']['independent_verification'].update(checks=999999)), 'current_independent_result_binding')
         run('unlisted_record_cannot_disappear_from_audit', lambda w: (w / 'records/unlisted.json').write_text('{}'), 'current_evidence_coverage')
 
+    if 'definition_review' in metadata:
+        review = metadata['definition_review']
+        run('added_reply_remains_a_simulation',
+            lambda w: change_json(w / review['interview'], lambda d: d.update(human_acceptance=True)),
+            'review_trial_scope')
+        run('trial_keeps_the_original_words',
+            lambda w: (w / 'interview.md').write_text('短い要約に置換しました。'),
+            'review_transcript_in_order')
+        run('trial_uses_the_recorded_business_result',
+            lambda w: change_json(w / review['generation'],
+                                  lambda d: d['presentation'].update(source_sha256='0' * 64)),
+            'review_presentation_bound')
+        run('trial_html_has_its_own_integrity_check',
+            lambda w: (w / review['presentation']).write_text('<p>変更</p>'),
+            'review_presentation_bound')
+
     if regenerated:
         # Detailed v004 raw-dialogue, child-reference and UI-projection negative
         # cases are in test_regeneration_v004.py; retain shared envelope tests here.

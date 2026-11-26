@@ -7,6 +7,7 @@ def main():
  for case in v.CASES:
   raw=v.read(source/'sample'/case/'records/trace-v003.json')['raw']
   tests=[('valid',None,None,None),
+   ('altered_generation_source', 'records/regeneration-v004.json',lambda d:d['source_sha256'].update({'docs/interview-qa.md':'0'*64}),'v004_template_sources'),
    ('stage_source', 'records/regeneration-v004.json',lambda d:d['rows'][0].update(source_refs=['case99:answer:999']),'v004_rows_from_frozen_ledger'),
    ('stage_definition','records/regeneration-v004.json',lambda d:d['definition_sha256'].update({'AGENTS.md':'0'*64}),'generation_to_execution_definition'),
    ('stage_hash','sample.json',lambda d:d['traceability']['regeneration'].update(sha256='0'*64),'v004_stage_hash'),
