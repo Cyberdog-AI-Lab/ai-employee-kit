@@ -12,9 +12,12 @@ import re
 import stat
 from urllib.parse import quote, unquote, urlsplit
 
-CASES = ('sales', 'minutes', 'reconciliation')
+CASES = ('sales', 'minutes', 'reconciliation', 'bento-orders')
+PAPER_TYPES = {'.pdf': 'application/pdf', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'}
 ASSETS = Path(__file__).resolve().parent
 STATIC = {'/': 'index.html', '/index.html': 'index.html', '/app.js': 'app.js', '/source-pages.js': 'source-pages.js', '/styles.css': 'styles.css', '/markdown-view.js': 'markdown-view.js', '/vendor/markdown-it.min.js': 'vendor/markdown-it.min.js'}
+# The single planning document shown from the comparison table (not the docs folder).
+STATIC['/docs/small-business-sample-proposals.md'] = '../docs/small-business-sample-proposals.md'
 STATIC.update({'/assets/NotoSansJP.ttf':'assets/NotoSansJP.ttf', '/assets/NotoSansJP-OFL.txt':'assets/NotoSansJP-OFL.txt'})
 TEXT_TYPES = {'.md', '.markdown', '.json', '.csv', '.tsv', '.txt', '.xml', '.log', '.yaml', '.yml', '.toml', '.py', '.js', '.css', '.html', '.svg'}
 
@@ -133,6 +136,18 @@ def manifest(kit, case):
         raise ValueError('最新レポートが成果一覧にありません。')
     if 'primary_output' in run and (run['primary_output'] not in outputs or PurePosixPath(run['primary_output']).suffix!='.html'):
         raise ValueError('主要成果が登録済みHTMLではありません。')
+    intro = data.get('introductory_run')
+    if intro is not None:
+        old_id = intro['id']
+        if not isinstance(old_id, str) or not re.fullmatch(r'[A-Za-z0-9_-]+', old_id) or old_id == run_id:
+            raise ValueError('導入例の実行名を確認してください。')
+        for name, digest in intro['output_sha256'].items():
+            path = PurePosixPath(name)
+            if (str(path) != name or path.parent != PurePosixPath('outputs', old_id)
+                    or path.suffix not in {'.html', '.json'} or not re.fullmatch(r'[0-9a-f]{64}', digest)):
+                raise ValueError('導入例の成果の場所を確認してください。')
+            bounded(root, name)
+            outputs.append(name)
     return root, data, outputs
 
 
@@ -145,6 +160,10 @@ def allowed_files(kit, case):
         'outputs': outputs,
         'reference': ['README.md', 'records/definition.md', 'sample.json', 'bundle-manifest.json'],
     }
+    if 'input_labels' in data:
+        available = set(groups['inputs'])
+        ordered = [name for name in data['input_labels'] if name in available]
+        groups['inputs'] = ordered + sorted(available.difference(ordered))
     # Current evidence is explicitly named in the employee manifest. Do not turn
     # records/ into an unrestricted file browser or expose external audit paths.
     trace = data.get('traceability', {}).get('files', {})
@@ -237,9 +256,12 @@ def catalog(kit):
                 questions = []
                 for part in re.split(r'^## ', hearing, flags=re.M)[1:]:
                     natural_q = re.search(r'\*\*AI(?:（[^）]+）)?：\*\*\s*(.+)', part)
-                    natural_a = re.search(r'\*\*担当者役（[^）]+）：\*\*\s*(.+)', part)
+                    natural_a = re.search(r'\*\*担当者役（([^）]+)）：\*\*\s*(.+)', part)
                     if natural_q and natural_a:
-                        questions.append({'question': natural_q.group(1).strip(), 'answer': natural_a.group(1).strip()})
+                        turn = {'question': natural_q.group(1).strip(), 'answer': natural_a.group(2).strip()}
+                        if not natural_a.group(1).startswith(case + '-'):
+                            turn['respondent'] = natural_a.group(1)
+                        questions.append(turn)
                         continue
                     q = re.search(r'\*\*問い：(.+?)\*\*', part)
                     if q:
@@ -252,12 +274,22 @@ def catalog(kit):
                     try:
                         p = regular(root, name)
                         info = p.stat()
+                        paper = (group == 'inputs' and name in data.get('input_sha256', {})
+                                 and p.suffix.lower() in PAPER_TYPES)
+                        linked = (data['latest_run'].get('layout') == 'linked-order-slips'
+                                  and name in data['latest_run']['output_sha256'] and p.suffix == '.html')
+                        label = data.get('input_labels', {}).get(name)
+                        intro = data.get('introductory_run', {})
+                        if name in intro.get('output_sha256', {}):
+                            label = f"{intro['label']} ／ {p.name}"
                         files.append({'path': name, 'group': group, 'name': p.name,
+                                      'label': label, 'paper_type': PAPER_TYPES[p.suffix.lower()] if paper else None,
+                                      'links_to_papers': linked,
                                       'size': info.st_size, 'modified': info.st_mtime,
                                       'text': p.suffix.lower() in TEXT_TYPES,
                                       'source_url': endpoint('source', case, name),
                                       'download_url': endpoint('download', case, name),
-                                      'preview_url': endpoint('preview', case, name) if group == 'outputs' and p.suffix == '.html' else None})
+                                      'preview_url': endpoint('preview', case, name) if paper or (group == 'outputs' and p.suffix == '.html') else None})
                     except (OSError, ValueError, RuntimeError) as exc:
                         problems.append(f'{name}: {public_error(exc)}')
             connections = []
@@ -321,7 +353,7 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_bytes(204, b'', 'image/x-icon')
             elif route in STATIC:
                 p = ASSETS / STATIC[route]
-                mime = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.ttf':'font/ttf', '.txt':'text/plain; charset=utf-8'}[p.suffix]
+                mime = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.ttf':'font/ttf', '.txt':'text/plain; charset=utf-8', '.md':'text/plain; charset=utf-8'}[p.suffix]
                 self.send_bytes(200, p.read_bytes(), mime)
             elif route == '/api/catalog':
                 self.json_response(catalog(self.server.kit))
@@ -331,9 +363,21 @@ class Handler(BaseHTTPRequestHandler):
                 body = p.read_bytes()
                 if kind == 'preview':
                     _, data, outputs = manifest(self.server.kit, case)
+                    historic = data.get('introductory_run', {}).get('output_sha256', {})
+                    if name in historic and hashlib.sha256(body).hexdigest() != historic[name]:
+                        raise ValueError('導入例の成果が登録時の内容と一致しません。')
                     sequential=data.get('traceability',{}).get('schema')=='sequential-interview-v003'
                     registered_text=(name in outputs or name in data.get('input_sha256',{}) or name in data.get('traceability',{}).get('files',{})) and p.suffix in {'.csv','.tsv','.md','.json','.txt'}
-                    if sequential and registered_text:
+                    if name.startswith('inputs/') and name in data.get('input_sha256', {}) and p.suffix.lower() in PAPER_TYPES:
+                        if hashlib.sha256(body).hexdigest() != data['input_sha256'][name]:
+                            raise ValueError('原票が登録時の内容と一致しません。')
+                        self.send_bytes(200, body, PAPER_TYPES[p.suffix.lower()])
+                    elif (data['latest_run'].get('layout') == 'linked-order-slips' and p.suffix == '.html'
+                          and name in data['latest_run']['output_sha256']):
+                        if hashlib.sha256(body).hexdigest() != data['latest_run']['output_sha256'][name]:
+                            raise ValueError('帳票が登録時の内容と一致しません。')
+                        self.send_bytes(200, body, 'text/html; charset=utf-8', policy="sandbox allow-popups allow-popups-to-escape-sandbox; default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'")
+                    elif sequential and registered_text:
                         # Relative report links keep their original bytes and
                         # path, but input/text files never become executable HTML.
                         self.send_bytes(200, body, 'text/plain; charset=utf-8')

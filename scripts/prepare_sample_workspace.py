@@ -13,6 +13,8 @@ import os
 import shutil
 import stat
 
+CASES = ('sales', 'minutes', 'reconciliation', 'bento-orders')
+
 
 def snapshot(root):
     root = Path(root).resolve()
@@ -61,7 +63,7 @@ def snapshot(root):
 
 def prepare(case, destination, kit=None):
     kit = Path(kit or Path(__file__).resolve().parents[1]).resolve()
-    if case not in ('sales', 'minutes', 'reconciliation'):
+    if case not in CASES:
         raise ValueError('Unknown sample')
     source = kit / 'sample' / case
     lexical = Path(destination).expanduser().absolute()
@@ -109,7 +111,7 @@ def prepare(case, destination, kit=None):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('case', choices=['sales', 'minutes', 'reconciliation'])
+    parser.add_argument('case', choices=CASES)
     parser.add_argument('destination', type=Path)
     args = parser.parse_args()
     try:

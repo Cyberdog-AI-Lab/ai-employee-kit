@@ -15,16 +15,93 @@
 <body>
   <a class="skip" href="#main">本文へ移動</a>
   <header class="masthead">
-    <h1>AI社員の仕事サンプル</h1>
+    <h1><a href="#compare" class="home">AI社員の仕事サンプル</a></h1>
     <button id="present" class="quiet" aria-pressed="false">文字を大きく</button>
   </header>
   <div class="layout">
     <aside class="chooser">
+      <a class="back" href="#compare">← 3業務の比較に戻る</a>
       <fieldset><legend>サンプルを選ぶ</legend><div id="employees"></div></fieldset>
     </aside>
     <main id="main" tabindex="-1">
       <p id="loading" role="status">サンプルを読み込み中です…</p>
       <p id="notice" role="status" hidden></p>
+      <section id="compare" aria-labelledby="compare-title" hidden>
+        <header class="compare-head">
+          <h2 id="compare-title">3つの現場で、AI社員に何を任せるか</h2>
+          <p><span class="wide-only">縦に1つの仕事の流れ、横に同じ項目の違い。</span><span class="narrow-only">項目ごとに3つの現場を並べています。</span>数字・宛先は架空です。</p>
+        </header>
+        <table class="matrix">
+          <caption class="visually-hidden">業種3つ×項目4つの比較表</caption>
+          <colgroup><col class="axis"><col><col><col></colgroup>
+          <thead>
+            <tr>
+              <td class="corner"></td>
+              <th scope="col" class="biz bento"><span class="biz-name">お弁当屋の受注係</span><span class="state live">動く見本あり</span><span class="biz-sub">近所の工場・会社に昼食を届ける店</span></th>
+              <th scope="col" class="biz metal"><span class="biz-name">町工場の見積受付係</span><span class="state plan">企画の見本</span><span class="biz-sub">注文に合わせて金属部品を加工する工場</span></th>
+              <th scope="col" class="biz water"><span class="biz-name">水道設備の請求準備係</span><span class="state plan">企画の見本</span><span class="biz-sub">集合住宅の蛇口や水回りを修理する会社</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="row-now">
+              <th scope="row"><span class="axis-no">1</span><span class="axis-name">現在の業務</span></th>
+              <td class="bento" data-biz="お弁当屋・受注係（動く見本あり）"><p class="scene">近くの工場や事務所に昼食を届ける店。翌日分の注文FAXが10社から届く。A工場から「日替わり、12個を15個に」と電話。みなと印刷からは同じ品の変更が二度入る。</p><p class="hand">店主は電話脇のメモ4枚を受付順にFAXと突き合わせ、厨房用に品ごとの仕込み数、配達用に届け先ごとの積込数を数え直して、両方の紙を書き直す。受渡場所が空欄のB社には、出発前に確認する。</p><p class="src"><a href="#bento-orders/interview?file=interview.md&amp;mode=read">ヒアリング結果を読む</a><span>店主・受付係との模擬対話</span></p></td>
+              <td class="metal" data-biz="町工場・見積受付係（企画の見本）"><p class="scene">注文ごとに金属板を加工し、機械に取り付ける金具を作る工場。以前K-17を頼んだ得意先から、新しい図面付きで「前と同じ金具を今度は50個」と見積依頼のメール。受注はまだ決まっていない。</p><p class="hand">図面が変わっていれば見積の条件も変わるので、社長は前回実際に作った確定図面と見積Excelを引き出して今回の図面と見比べる。図番は同じでも板厚は1.6→2.0mm、仕上げ欄は空欄。値付けの前に「めっきは前回と同じでよいですか」と得意先に聞く。</p><p class="src plan"><a href="#proposal?s=2">企画書：依頼の場面と照合</a><span>企画書の記述・実物の資料なし</span></p></td>
+              <td class="water" data-biz="水道設備・請求準備係（企画の見本）"><p class="scene">集合住宅の水回りを修理する会社。月末、職人の日報を見ると、201号室では混合栓の交換に加えて、止水栓2個も交換している。</p><p class="hand">そのまま全部請求すると、工事代に含まれる分や請求済みの分まで二重に取りかねない。事務員は当初の見積・追加注文書・請求控えと照らし、別料金で未請求の混合栓を今月の請求下書きへ。止水栓は工事代に含まれるか職長に聞いてから金額を入れる。</p><p class="src plan"><a href="#proposal?s=3">企画書：依頼の場面と照合</a><span>企画書の記述・実物の資料なし</span></p></td>
+            </tr>
+            <tr class="row-ai">
+              <th scope="row"><span class="axis-no">2</span><span class="axis-name">AIに任せたい<wbr>仕事</span></th>
+              <td class="bento" data-biz="お弁当屋・受注係（動く見本あり）"><p class="lead">10社の注文を品別に読み、電話で変わった品だけを受付順に差し替えて仕込み数と積込数を出す。受渡場所の空欄など不明点も拾う。</p><p class="human">変更後の数は店主が確かめ、空欄の受渡場所は配達担当が先方に聞く。</p><p class="src"><a href="#bento-orders/definition?file=AGENTS.md">社員の定義</a><span>AGENTS.md</span>　<a href="#bento-orders/definition?file=.claude/skills/work-001/SKILL.md">受注の手順</a><span>SKILL.md</span></p></td>
+              <td class="metal" data-biz="町工場・見積受付係（企画の見本）"><p class="lead">前回と今回の図面・見積を並べ、図番・改訂・材質・板厚・寸法・仕上げの差と数量の変化を拾い、得意先への質問文を下書きする。</p><p class="human">質問は受付が得意先に送り、作れるかと値段は社長が決める。</p><p class="src plan"><a href="#proposal?s=2&amp;part=after">企画書：AIと人の分担</a><span>企画書の記述・実物の資料なし</span></p></td>
+              <td class="water" data-biz="水道設備・請求準備係（企画の見本）"><p class="lead">日報・追加注文書・見積・請求控えを部屋・作業・数量で照らし、別料金で未請求と確かめられた分だけを明細にする。</p><p class="human">工事代に含むか判断できない分は根拠を添えて事務員に戻し、職長への確認は事務員が行う。</p><p class="src plan"><a href="#proposal?s=3&amp;part=after">企画書：AIと人の分担</a><span>企画書の記述・実物の資料なし</span></p></td>
+            </tr>
+            <tr class="row-in">
+              <th scope="row"><span class="axis-no">3</span><span class="axis-name">インプット</span></th>
+              <td class="bento" data-biz="お弁当屋・受注係（動く見本あり）">
+                <details class="pick"><summary><span class="doc">注文FAX</span><b class="num">10社・10枚</b><span class="open-hint">選んで開く</span></summary><ul class="chips"><li><a href="preview/bento-orders/inputs/06-wakaba.pdf" title="若葉物流の注文FAX（8:37受信・PDF）">若葉物流<span class="t">8:37</span></a></li><li><a href="preview/bento-orders/inputs/10-komachi.pdf" title="小町製本の注文FAX（8:42受信・PDF）">小町製本<span class="t">8:42</span></a></li><li><a href="preview/bento-orders/inputs/04-minato.pdf" title="みなと印刷の注文FAX（8:45受信・PDF）">みなと印刷<span class="t">8:45</span></a></li><li><a href="preview/bento-orders/inputs/07-aoha.pdf" title="青葉鋳造の注文FAX（8:50受信・PDF）">青葉鋳造<span class="t">8:50</span></a></li><li><a href="preview/bento-orders/inputs/01-a-factory-order.pdf" title="A工場の注文FAX（8:54受信・PDF）">A工場<span class="t">8:54</span></a></li><li><a href="preview/bento-orders/inputs/05-harano.pdf" title="原野設計の注文FAX（9:05受信・PDF）">原野設計<span class="t">9:05</span></a></li><li><a href="preview/bento-orders/inputs/08-izumi.pdf" title="泉測量の注文FAX（9:08受信・PDF）">泉測量<span class="t">9:08</span></a></li><li><a href="preview/bento-orders/inputs/09-shiratori.pdf" title="白鳥会計の注文FAX（9:12受信・PDF）">白鳥会計<span class="t">9:12</span></a></li><li><a href="preview/bento-orders/inputs/02-b-company-order.pdf" title="B社の注文FAX（9:16受信・PDF）">B社<span class="t">9:16</span></a></li><li><a href="preview/bento-orders/inputs/11-hibari.pdf" title="ひばり通信の注文FAX（9:23受信・PDF）">ひばり通信<span class="t">9:23</span></a></li></ul></details>
+                <details class="pick"><summary><span class="doc">電話メモ</span>手書き写真<b class="num">4枚</b>。みなと印刷は<b class="num">18→22→20個</b><span class="open-hint">選んで開く</span></summary><ul class="chips memo"><li><a href="preview/bento-orders/inputs/12-print-call.jpg" title="みなと印刷からの電話メモ（9:55・写真）"><span class="t">9:55</span>みなと印刷　日替わり 18→22</a></li><li><a href="preview/bento-orders/inputs/03-phone-memo.png" title="A工場からの電話メモ（10:40・写真）"><span class="t">10:40</span>A工場　日替わり 12→15</a></li><li><a href="preview/bento-orders/inputs/13-design-call.jpg" title="原野設計からの電話メモ（11:00・写真）"><span class="t">11:00</span>原野設計　幕の内 11→8</a></li><li><a href="preview/bento-orders/inputs/14-print-recall.jpg" title="みなと印刷からの電話メモ（11:15・写真）"><span class="t">11:15</span>みなと印刷　日替わり 22→20</a></li></ul></details></td>
+              <td class="metal" data-biz="町工場・見積受付係（企画の見本）"><ul class="docs">
+                <li><span class="doc">今回</span>メール「K-17を<b class="num">50個</b>」＋図面B版（<b class="num">2.0mm</b>・仕上げ欄空欄）</li>
+                <li><span class="doc">前回</span>確定図面A版（<b class="num">1.6mm</b>）＋見積Excel（<b class="num">20個</b>・亜鉛めっき）</li></ul><p class="src plan"><a href="#proposal?s=input">企画書：資料をそろえる手間</a><span>企画書の記述・実物の資料なし</span></p></td>
+              <td class="water" data-biz="水道設備・請求準備係（企画の見本）"><ul class="docs">
+                <li><span class="doc">現場</span>手書き日報の写真・紙の追加注文書の写し</li>
+                <li><span class="doc">事務所</span>当初の見積書・今月の請求書（Excel）・以前の請求控え</li></ul><p class="src plan"><a href="#proposal?s=input">企画書：資料をそろえる手間</a><span>企画書の記述・実物の資料なし</span></p></td>
+            </tr>
+            <tr class="row-out">
+              <th scope="row"><span class="axis-no">4</span><span class="axis-name">アウトプット</span></th>
+              <td class="bento" data-biz="お弁当屋・受注係（動く見本あり）"><ul class="outs">
+                <li><span class="to">厨房へ</span><a class="what" href="preview/bento-orders/outputs/fleet-change/report.html#:~:text=%E5%8E%A8%E6%88%BF%E7%A5%A8,-%E6%97%A5%E6%9B%BF%E3%82%8F%E3%82%8A%E5%BC%81%E5%BD%93">仕込み表</a> 日替わり<b class="num">84</b>・幕の内<b class="num">56</b>＝計<b class="num big">140食</b></li>
+                <li><span class="to">配達担当へ</span><a class="what" href="preview/bento-orders/outputs/fleet-change/report.html#:~:text=%E7%A9%8D%E8%BE%BC%E7%A5%A8,-%E5%B1%8A%E3%81%91%E5%85%88">積込票</a> 届け先<b class="num">10社</b>、積込計<b class="num big">140食</b></li></ul>
+                <p class="check"><span class="badge">要確認</span>B社の受渡場所が空欄。出発前に確認</p><p class="src first">比べる：<a href="preview/bento-orders/outputs/fleet-change/fax-only.html">電話変更前の初回票</a><span>FAXだけで作った票・138食</span></p></td>
+              <td class="metal" data-biz="町工場・見積受付係（企画の見本）"><ul class="outs">
+                <li><span class="to">社長へ</span><span class="what">比較表</span> A版→B版・板厚<b class="num">1.6→2.0mm</b>・<b class="num">20→50個</b></li>
+                <li><span class="to">先方へ</span><span class="what">質問案</span>「仕上げ欄が空欄です。前回と同じ亜鉛めっきでよろしいでしょうか」</li></ul>
+                <p class="check"><span class="badge">要確認</span>仕上げは取引先の回答待ち。値付けは社長。前回の確定図面が見つからなければ「図面差分は未確認」と書く</p><p class="src plan"><a href="#proposal?s=2&amp;part=out">企画書：社長への比較と質問案</a><span>企画書の記述・実物の資料なし</span></p></td>
+              <td class="water" data-biz="水道設備・請求準備係（企画の見本）"><ul class="outs">
+                <li><span class="to">事務員へ</span><span class="what">請求明細</span> 201号室 混合栓交換1台 税別<b class="num big">18,000円</b><span class="basis">追加注文書2号と日報で完了、請求控えに記載なし</span></li>
+                <li><span class="to">職長へ</span><span class="what">確認メモ</span>「止水栓2個は混合栓の代金に含みますか」</li></ul>
+                <p class="check"><span class="badge">要確認</span>止水栓2個は職長の回答まで金額を保留</p><p class="src plan"><a href="#proposal?s=3&amp;part=out">企画書：請求明細と確認先</a><span>企画書の記述・実物の資料なし</span></p></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="compare-note">町工場と水道設備は企画の見本です。AI社員・原票・成果物はまだなく、表の内容は企画の記述です。取引先・数量・金額はすべて架空です。</p>
+        <nav class="samples" aria-labelledby="samples-title">
+          <h3 id="samples-title">動く見本を開く</h3>
+          <ul>
+            <li><a href="#bento-orders">お弁当の受注</a></li>
+            <li><a href="#sales">店舗売上の整理</a></li>
+            <li><a href="#minutes">会議の引継ぎ</a></li>
+            <li><a href="#reconciliation">請求と入金の照合</a></li>
+          </ul>
+        </nav>
+      </section>
+      <section id="proposal" aria-labelledby="proposal-title" hidden>
+        <a class="back" href="#compare">← 3業務の比較に戻る</a>
+        <h2 id="proposal-title" class="plan-title">企画書：小規模事業者向け AI社員の業務例</h2>
+        <p class="plan-note">町工場と水道設備は企画段階です。AI社員・原票・成果物はまだありません。以下は企画書の原文です。</p>
+        <p id="proposal-status" role="status"></p>
+        <div id="proposal-body" class="markdown-body"></div>
+      </section>
       <article id="employee" hidden>
         <header class="case-header" id="overview">
           <h2 id="title"></h2>

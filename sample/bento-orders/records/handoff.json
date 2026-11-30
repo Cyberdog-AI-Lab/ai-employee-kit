@@ -1,0 +1,24 @@
+{
+  "version": "1.1",
+  "skill_key": "001",
+  "files": {
+    "interview.md": "4f3c778f0b3d3c7ed6ff134b72514ef2197571a8114245a145581f98eb72a3c8",
+    "dialogue.json": "266659a9c0a929f1c870f262737034402cad43c158c5885186af04b94f430239",
+    "answers.json": "6809a64c817d8167a88b55c4e86b201569388335dde1e93428154e0a7f0100ae"
+  },
+  "open": [
+    "通常利用の回答確定・実店舗での検収は未実施。"
+  ],
+  "scope": {
+    "role": "オーナーからの委任依頼",
+    "scope": "オーナー依頼の拡張版。架空の10社のFAXと4件の電話変更を使う試験配置・実行・再発行・サンプル同梱。",
+    "human_acceptance": false,
+    "normal_production_confirmation": false
+  },
+  "drafts": {
+    "employee-agents.draft.md": "AGENTS.md",
+    "employee-skill.draft.md": ".claude/skills/work-001/SKILL.md",
+    "claude.draft.md": "CLAUDE.md",
+    "definition.draft.md": "records/definition.md"
+  }
+}

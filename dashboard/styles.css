@@ -68,6 +68,7 @@ summary::marker { color: var(--accent); }
 .result h4 { font-size: 1.15rem; }
 #report iframe,.file-preview iframe { display: block; width: 100%; height: 72vh; min-height: 24rem; max-height: 54rem; border: 1px solid var(--line); background: white; }
 #report { margin-top: .8rem; }
+.paper-photo { display: block; max-width: 100%; max-height: 60vh; margin: auto; }
 .report-link { display: block; width: fit-content; margin: 0 0 .55rem auto; font-size: .84rem; }
 .reader-body { padding: 1rem; border: 1px solid var(--line); background: #fff; margin-top: .6rem; min-width: 0; }
 .file-choice { display: grid; gap: .3rem; font-size: .85rem; font-weight: 600; }
@@ -104,3 +105,105 @@ footer { border-top: 1px solid var(--line); padding: 1rem 0 2rem; }
   .reader-body { padding: .65rem; }
   #report iframe,.file-preview iframe { min-height: 18rem; }
 }
+
+/* 3業務の比較（標準の入口） */
+:root { --bento: #a1452a; --metal: #2e5b84; --water: #1b6a5f; --warn-bg: #fbeccb; --warn-ink: #6a4300; --warn-line: #c08a2a; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.masthead h1 a { color: inherit; text-decoration: none; }
+.masthead h1 a:hover { color: var(--accent); }
+.back { display: inline-block; font-size: .85rem; font-weight: 650; margin-bottom: 1.1rem; }
+body[data-view=compare] .chooser { display: none; }
+body[data-view=compare] .layout { grid-template-columns: minmax(0,1fr); padding-top: .55rem; }
+body[data-view=compare] .masthead { padding: .45rem 0; }
+.compare-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; }
+.compare-head h2 { font-size: clamp(1.3rem,2.2vw,1.6rem); line-height: 1.35; letter-spacing: -.03em; }
+.narrow-only { display: none; }
+.compare-head p { color: var(--muted); font-size: .86rem; }
+.matrix { width: 100%; margin-top: .45rem; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: .86rem; line-height: 1.6; }
+.matrix col.axis { width: 7.2rem; }
+.matrix th, .matrix td { text-align: left; vertical-align: top; padding: .6rem .85rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.matrix td + td, .matrix th + td, .matrix thead th + th, .matrix .corner + th { border-left: 1px solid var(--line); }
+.matrix thead th { position: sticky; top: 0; z-index: 2; background: #fff; border-top: 5px solid var(--c); border-bottom: 2px solid var(--ink); font-weight: 400; padding-top: .45rem; padding-bottom: .45rem; }
+.matrix .corner { background: var(--paper); border-bottom: 2px solid var(--ink); }
+.bento { --c: var(--bento); } .metal { --c: var(--metal); } .water { --c: var(--water); }
+.biz .tag { display: block; color: var(--c); font-size: .8rem; font-weight: 750; letter-spacing: .02em; }
+.biz-name { font-size: 1.06rem; font-weight: 780; line-height: 1.4; color: var(--c); margin-right: .5rem; }
+.biz-sub { display: block; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+.state { display: inline-block; vertical-align: .12em; padding: 0 .45rem; border-radius: 1rem; font-size: .74rem; font-weight: 700; }
+.state.live { background: #dcebdf; color: #1d4d2b; }
+.state.plan { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.matrix tbody th { background: var(--tint); font-size: .95rem; font-weight: 760; line-height: 1.4; }
+.axis-name { display: block; margin-top: .25rem; }
+.matrix tbody th { padding-left: .7rem; padding-right: .5rem; }
+.axis-no { display: inline-grid; place-items: center; width: 1.45rem; height: 1.45rem; margin-right: .4rem; border-radius: 50%; background: var(--ink); color: #fff; font-size: .78rem; vertical-align: .08em; }
+.matrix tbody td { background: #fff; }
+.matrix ul { list-style: none; margin: 0; padding: 0; }
+.lead { font-weight: 650; line-height: 1.55; }
+.facts { margin-top: .5rem !important; color: #2c4a53; font-size: .84rem; }
+.facts li + li { margin-top: .2rem; }
+.facts .k { display: inline-block; min-width: 3.6em; margin-right: .4rem; color: var(--muted); font-size: .74rem; font-weight: 700; }
+.facts.dots li { position: relative; padding-left: .95rem; }
+.facts.dots li::before { content: ''; position: absolute; left: .1rem; top: .62em; width: .38rem; height: .38rem; border-radius: 50%; background: var(--c); }
+.docs li + li, .outs li + li { margin-top: .3rem; }
+.docs li { padding-left: .6rem; border-left: 3px solid var(--line); line-height: 1.55; }
+.doc { font-weight: 760; margin-right: .45rem; }
+.num { white-space: nowrap; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); background: linear-gradient(transparent 62%, #f3dcc4 62%); padding: 0 .08em; }
+.num.big { font-size: 1.18em; }
+.outs li { line-height: 1.6; }
+.to { display: inline-block; margin-right: .4rem; padding: 0 .4rem; line-height: 1.6; border-radius: .2rem; background: var(--c); color: #fff; font-size: .74rem; font-weight: 750; white-space: nowrap; }
+.what { font-weight: 760; }
+.check { margin-top: .45rem !important; padding: .25rem .5rem; background: var(--warn-bg); border-left: 3px solid var(--warn-line); color: var(--warn-ink); font-size: .82rem; line-height: 1.5; }
+.badge { display: inline-block; margin-right: .4rem; padding: 0 .35rem; border: 1px solid var(--warn-line); border-radius: .2rem; background: #fff; font-size: .72rem; font-weight: 800; }
+.compare-note { margin-top: .9rem; color: var(--muted); font-size: .8rem; }
+.samples { margin: 1.6rem 0 1rem; padding-top: 1.1rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1.4rem; }
+.samples h3 { font-size: .9rem; }
+.samples ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; }
+.samples a { display: inline-block; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: .25rem; background: #fff; font-size: .88rem; font-weight: 650; text-decoration: none; }
+.samples a:hover { border-color: var(--accent); }
+@media(max-width: 760px) {
+  .matrix, .matrix tbody, .matrix tr, .matrix td, .matrix tbody th { display: block; width: 100%; }
+  .matrix thead, .matrix colgroup { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .matrix { margin-top: .9rem; }
+  .matrix tbody tr { margin-bottom: 1.1rem; }
+  .matrix tbody th { position: sticky; top: 0; z-index: 1; border-bottom: 2px solid var(--ink); padding: .6rem .8rem; }
+  .wide-only { display: none; } .narrow-only { display: inline; }
+  .axis-name { display: inline; margin: 0; }
+  .matrix td, .matrix td + td, .matrix th + td { border-left: 4px solid var(--c); border-bottom: 1px solid var(--line); padding: .7rem .85rem; }
+  .matrix td::before { content: attr(data-biz); display: block; margin-bottom: .25rem; color: var(--c); font-size: .76rem; font-weight: 800; }
+}
+.scene { line-height: 1.55; }
+.matrix td p, .matrix td li { text-wrap: pretty; }
+.hand { margin-top: .3rem !important; line-height: 1.55; color: #2c4a53; }
+.row-now .scene { font-weight: 650; }
+.human { margin-top: .35rem !important; padding-top: .3rem; border-top: 1px dashed var(--line); color: var(--muted); font-size: .84rem; line-height: 1.55; }
+@media(min-width: 761px) { body:has([data-view]) { } body[data-view=compare] { padding: 0 clamp(16px,2.5vw,40px); } }
+/* 各行から実物を開くリンク */
+.src { margin-top: .45rem !important; font-size: .82rem; line-height: 1.6; }
+.src a { font-weight: 700; }
+.src span { color: var(--muted); margin-left: .35rem; font-size: .76rem; }
+.src.first { margin-top: .5rem !important; }
+a.what { font-weight: 760; color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.basis { display: block; color: var(--muted); font-size: .78rem; }
+.pick + .pick { margin-top: .35rem; }
+.pick { margin-top: 0; }
+.pick summary { width: auto; font-weight: 500; font-size: inherit; padding-left: .1rem; }
+.pick summary .doc { margin-right: .4rem; }
+.pick[open] summary { margin-bottom: .3rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .25rem; margin: 0; padding: 0 0 0 .9rem !important; list-style: none; }
+.chips a { display: inline-block; padding: .1rem .45rem; border: 1px solid var(--line); border-radius: .2rem; background: #fff; font-size: .8rem; font-weight: 650; text-decoration: none; line-height: 1.6; }
+.chips a:hover { border-color: var(--accent); }
+.chips .t { margin-left: .3rem; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.chips.memo .t { margin: 0 .35rem 0 0; }
+@media(max-width: 760px) { .chips a { padding: .3rem .55rem; } }
+.open-hint { margin-left: .45rem; color: var(--accent); font-size: .76rem; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
+
+/* 企画書（町工場・水道設備の企画記述） */
+body[data-view=proposal] .chooser { display: none; }
+body[data-view=proposal] .layout { grid-template-columns: minmax(0,1fr); padding-top: .9rem; }
+#proposal { max-width: 48rem; }
+.plan-title { font-size: 1.35rem; line-height: 1.4; }
+.plan-note { margin: .4rem 0 .8rem; padding: .45rem .7rem; border: 1px dashed var(--line); color: var(--muted); font-size: .86rem; }
+#proposal .markdown-body { max-height: none; overflow: visible; padding: 0; border-top: 0; }
+#proposal .markdown-body blockquote { margin: .8rem 0; padding: .2rem .9rem; border-left: 3px solid var(--line); background: #fff; }
+.plan-hit { outline: 3px solid var(--warn-line); outline-offset: 4px; scroll-margin-top: 1rem; }
+.src.plan a { font-weight: 650; }

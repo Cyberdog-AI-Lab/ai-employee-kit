@@ -1,0 +1,413 @@
+{
+  "orders": [
+    {
+      "source": "inputs/01-a-factory-order.pdf",
+      "page": 1,
+      "customer": "A工場",
+      "item": "日替わり弁当",
+      "qty": 12,
+      "original": 12,
+      "place": "本館受付",
+      "received": "2026-11-17 08:54",
+      "delivery_time": null
+    },
+    {
+      "source": "inputs/02-b-company-order.pdf",
+      "page": 1,
+      "customer": "B社",
+      "item": "幕の内弁当",
+      "qty": 8,
+      "original": 8,
+      "place": null,
+      "received": "2026-11-17 09:16",
+      "delivery_time": null
+    },
+    {
+      "source": "inputs/04-minato.pdf",
+      "page": 1,
+      "customer": "みなと印刷",
+      "item": "日替わり弁当",
+      "qty": 18,
+      "original": 18,
+      "place": "工場南口",
+      "received": "2026-11-17 08:45",
+      "delivery_time": "11:30"
+    },
+    {
+      "source": "inputs/04-minato.pdf",
+      "page": 1,
+      "customer": "みなと印刷",
+      "item": "幕の内弁当",
+      "qty": 5,
+      "original": 5,
+      "place": "工場南口",
+      "received": "2026-11-17 08:45",
+      "delivery_time": "11:30"
+    },
+    {
+      "source": "inputs/05-harano.pdf",
+      "page": 1,
+      "customer": "原野設計",
+      "item": "幕の内弁当",
+      "qty": 11,
+      "original": 11,
+      "place": "2階受付",
+      "received": "2026-11-17 09:05",
+      "delivery_time": "11:45"
+    },
+    {
+      "source": "inputs/06-wakaba.pdf",
+      "page": 1,
+      "customer": "若葉物流",
+      "item": "日替わり弁当",
+      "qty": 9,
+      "original": 9,
+      "place": "配車事務室",
+      "received": "2026-11-17 08:37",
+      "delivery_time": "11:20"
+    },
+    {
+      "source": "inputs/06-wakaba.pdf",
+      "page": 1,
+      "customer": "若葉物流",
+      "item": "幕の内弁当",
+      "qty": 4,
+      "original": 4,
+      "place": "配車事務室",
+      "received": "2026-11-17 08:37",
+      "delivery_time": "11:20"
+    },
+    {
+      "source": "inputs/07-aoha.pdf",
+      "page": 1,
+      "customer": "青葉鋳造",
+      "item": "日替わり弁当",
+      "qty": 16,
+      "original": 16,
+      "place": "西棟食堂",
+      "received": "2026-11-17 08:50",
+      "delivery_time": "11:35"
+    },
+    {
+      "source": "inputs/08-izumi.pdf",
+      "page": 1,
+      "customer": "泉測量",
+      "item": "日替わり弁当",
+      "qty": 7,
+      "original": 7,
+      "place": "本社受付",
+      "received": "2026-11-17 09:08",
+      "delivery_time": "11:40"
+    },
+    {
+      "source": "inputs/08-izumi.pdf",
+      "page": 1,
+      "customer": "泉測量",
+      "item": "幕の内弁当",
+      "qty": 6,
+      "original": 6,
+      "place": "本社受付",
+      "received": "2026-11-17 09:08",
+      "delivery_time": "11:40"
+    },
+    {
+      "source": "inputs/09-shiratori.pdf",
+      "page": 1,
+      "customer": "白鳥会計",
+      "item": "幕の内弁当",
+      "qty": 13,
+      "original": 13,
+      "place": "3階事務室",
+      "received": "2026-11-17 09:12",
+      "delivery_time": "11:50"
+    },
+    {
+      "source": "inputs/10-komachi.pdf",
+      "page": 1,
+      "customer": "小町製本",
+      "item": "日替わり弁当",
+      "qty": 11,
+      "original": 11,
+      "place": "製本棟入口",
+      "received": "2026-11-17 08:42",
+      "delivery_time": "11:25"
+    },
+    {
+      "source": "inputs/10-komachi.pdf",
+      "page": 1,
+      "customer": "小町製本",
+      "item": "幕の内弁当",
+      "qty": 3,
+      "original": 3,
+      "place": "製本棟入口",
+      "received": "2026-11-17 08:42",
+      "delivery_time": "11:25"
+    },
+    {
+      "source": "inputs/11-hibari.pdf",
+      "page": 1,
+      "customer": "ひばり通信",
+      "item": "日替わり弁当",
+      "qty": 6,
+      "original": 6,
+      "place": "東館受付",
+      "received": "2026-11-17 09:23",
+      "delivery_time": "11:55"
+    },
+    {
+      "source": "inputs/11-hibari.pdf",
+      "page": 1,
+      "customer": "ひばり通信",
+      "item": "幕の内弁当",
+      "qty": 9,
+      "original": 9,
+      "place": "東館受付",
+      "received": "2026-11-17 09:23",
+      "delivery_time": "11:55"
+    }
+  ],
+  "kitchen": {
+    "日替わり弁当": 79,
+    "幕の内弁当": 59
+  },
+  "kitchen_total": 138,
+  "load_total": 138,
+  "changes": [],
+  "holds": [],
+  "excluded": [],
+  "readings": [
+    {
+      "source": "inputs/01-a-factory-order.pdf",
+      "page": 1,
+      "kind": "fax",
+      "customer": "A工場",
+      "delivery": "2026-11-18",
+      "received": "2026-11-17 08:54",
+      "place": "本館受付",
+      "delivery_time": null,
+      "written_total": 12,
+      "lines": [
+        {
+          "item": "日替わり弁当",
+          "qty": 12
+        }
+      ],
+      "note": "納品希望時刻は記載なし。"
+    },
+    {
+      "source": "inputs/02-b-company-order.pdf",
+      "page": 1,
+      "kind": "fax",
+      "customer": "B社",
+      "delivery": "2026-11-18",
+      "received": "2026-11-17 09:16",
+      "place": null,
+      "delivery_time": null,
+      "written_total": 8,
+      "lines": [
+        {
+          "item": "幕の内弁当",
+          "qty": 8
+        }
+      ],
+      "note": "受渡場所は空欄。納品希望時刻は記載なし。"
+    },
+    {
+      "source": "inputs/04-minato.pdf",
+      "page": 1,
+      "kind": "fax",
+      "customer": "みなと印刷",
+      "delivery": "2026-11-18",
+      "received": "2026-11-17 08:45",
+      "place": "工場南口",
+      "delivery_time": "11:30",
+      "written_total": 23,
+      "lines": [
+        {
+          "item": "日替わり弁当",
+          "qty": 18
+        },
+        {
+          "item": "幕の内弁当",
+          "qty": 5
+        }
+      ]
+    },
+    {
+      "source": "inputs/05-harano.pdf",
+      "page": 1,
+      "kind": "fax",
+      "customer": "原野設計",
+      "delivery": "2026-11-18",
+      "received": "2026-11-17 09:05",
+      "place": "2階受付",
+      "delivery_time": "11:45",
+      "written_total": 11,
+      "lines": [
+        {
+          "item": "幕の内弁当",
+          "qty": 11
+        }
+      ],
+      "note": "お届け日欄は「11月18日（水）」。受信日2026年11月17日、曜日、依頼の納品日から2026年と照合。"
+    },
+    {
+      "source": "inputs/06-wakaba.pdf",
+      "page": 1,
+      "kind": "fax",
+      "customer": "若葉物流",
+      "delivery": "2026-11-18",
+      "received": "2026-11-17 08:37",
+      "place": "配車事務室",
+      "delivery_time": "11:20",
+      "written_total": 13,
+      "lines": [
+        {
+          "item": "日替わり弁当",
+          "qty": 9
+        },
+        {
+          "item": "幕の内弁当",
+          "qty": 4
+        }
+      ]
+    },
+    {
+      "source": "inputs/07-aoha.pdf",
+      "page": 1,
+      "kind": "fax",
+      "customer": "青葉鋳造",
+      "delivery": "2026-11-18",
+      "received": "2026-11-17 08:50",
+      "place": "西棟食堂",
+      "delivery_time": "11:35",
+      "written_total": 16,
+      "lines": [
+        {
+          "item": "日替わり弁当",
+          "qty": 16
+        }
+      ]
+    },
+    {
+      "source": "inputs/08-izumi.pdf",
+      "page": 1,
+      "kind": "fax",
+      "customer": "泉測量",
+      "delivery": "2026-11-18",
+      "received": "2026-11-17 09:08",
+      "place": "本社受付",
+      "delivery_time": "11:40",
+      "written_total": 13,
+      "lines": [
+        {
+          "item": "日替わり弁当",
+          "qty": 7
+        },
+        {
+          "item": "幕の内弁当",
+          "qty": 6
+        }
+      ],
+      "note": "お届け日欄は「11月18日（水）」。受信日2026年11月17日、曜日、依頼の納品日から2026年と照合。"
+    },
+    {
+      "source": "inputs/09-shiratori.pdf",
+      "page": 1,
+      "kind": "fax",
+      "customer": "白鳥会計",
+      "delivery": "2026-11-18",
+      "received": "2026-11-17 09:12",
+      "place": "3階事務室",
+      "delivery_time": "11:50",
+      "written_total": 13,
+      "lines": [
+        {
+          "item": "幕の内弁当",
+          "qty": 13
+        }
+      ]
+    },
+    {
+      "source": "inputs/10-komachi.pdf",
+      "page": 1,
+      "kind": "fax",
+      "customer": "小町製本",
+      "delivery": "2026-11-18",
+      "received": "2026-11-17 08:42",
+      "place": "製本棟入口",
+      "delivery_time": "11:25",
+      "written_total": 14,
+      "lines": [
+        {
+          "item": "日替わり弁当",
+          "qty": 11
+        },
+        {
+          "item": "幕の内弁当",
+          "qty": 3
+        }
+      ]
+    },
+    {
+      "source": "inputs/11-hibari.pdf",
+      "page": 1,
+      "kind": "fax",
+      "customer": "ひばり通信",
+      "delivery": "2026-11-18",
+      "received": "2026-11-17 09:23",
+      "place": "東館受付",
+      "delivery_time": "11:55",
+      "written_total": 15,
+      "lines": [
+        {
+          "item": "日替わり弁当",
+          "qty": 6
+        },
+        {
+          "item": "幕の内弁当",
+          "qty": 9
+        }
+      ],
+      "note": "お届け日欄は「11月18日（水）」。受信日2026年11月17日、曜日、依頼の納品日から2026年と照合。"
+    }
+  ],
+  "run_id": "fleet-fax",
+  "parameters": {
+    "delivery_date": "2026-11-18",
+    "sources": [
+      "inputs/01-a-factory-order.pdf",
+      "inputs/02-b-company-order.pdf",
+      "inputs/04-minato.pdf",
+      "inputs/05-harano.pdf",
+      "inputs/06-wakaba.pdf",
+      "inputs/07-aoha.pdf",
+      "inputs/08-izumi.pdf",
+      "inputs/09-shiratori.pdf",
+      "inputs/10-komachi.pdf",
+      "inputs/11-hibari.pdf"
+    ]
+  },
+  "definition_sha256": {
+    "AGENTS.md": "5bc816177c57ace8525caa782507384d2d25dc4ff5b16be8f96ce5f060592d05",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "ac620af7df7fa24ec9e67773a8d921e981040b5d9d071c76f501b94a197fd193",
+    ".claude/skills/work-001/references/reading.md": "7dc5fb0d20063b07005493fc84320e55fbd2bb772ba2d5583acf6bf8df8cee8c",
+    "scripts/papers.py": "444ad76fd502abcdc6f039b79bed519cbe1f4820106112acc2ba02f958212866",
+    "scripts/slips.py": "3aa858440f723f97d9071c72bda2717045c60e40aa3997f6b16039d9e305e56f",
+    "scripts/slips_view.py": "bad4b2a49963a3c605f859e96dd193ffdddce88ecd90e830887ecc48ec165447"
+  },
+  "input_sha256": {
+    "inputs/01-a-factory-order.pdf": "81200b2dcbed7502f3dbd143043572312b518ad01d28263786583c0e86520fe5",
+    "inputs/02-b-company-order.pdf": "6ade3b7e772b73eba55cdb0df341103a5fb42b355544e3e209024d91ecd1ae34",
+    "inputs/04-minato.pdf": "4158b38380d8409054f7f36045343e78c46dd934d2799d7209bd3eee20e19fdf",
+    "inputs/05-harano.pdf": "943708bf74270f09c73225f30b19c970628d727ceec0d4425b8035f78851da33",
+    "inputs/06-wakaba.pdf": "9b42eb077a3ac720337a67e65b8d4eab2be71c57ef39de13342971a12d9ab822",
+    "inputs/07-aoha.pdf": "2ef6c676c9f4a1c0f4508d2dbf0d8a6487e922255cdd207aeba6996400b8cb5c",
+    "inputs/08-izumi.pdf": "6ed2361a783b45c2b8fb14ab7df0170e3792784fd0f2183ea5933bcd754eb06f",
+    "inputs/09-shiratori.pdf": "293f53ab2dbc1b3859c5dc5cc3b1b9b499a293458d3ec9a0d89837799398a0a0",
+    "inputs/10-komachi.pdf": "70c63ea726ff9a8afbcffc7d656479d76a312a4ea6d23a8d4ebae11d0c6d9643",
+    "inputs/11-hibari.pdf": "df9cc8d2c9eed3c9390651dff95f4c49a3968f5d92d156ef0096fee50bf0f89f"
+  },
+  "human_acceptance": false
+}

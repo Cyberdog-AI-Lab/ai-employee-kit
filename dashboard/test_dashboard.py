@@ -69,6 +69,32 @@ class DashboardTests(unittest.TestCase):
 
     def test_summary_preserves_literal_parameter_placeholders(self):
         self.assertEqual(serve.plain('`outputs/<新しいrun-id>/`'), 'outputs/<新しいrun-id>/')
+
+    def test_paper_preview_uses_registered_bytes_and_a_script_free_report(self):
+        root = self.root / 'sample/bento-orders'
+        meta = root / 'sample.json'
+        before = meta.read_bytes()
+        paper = root / 'inputs/order.pdf'
+        paper.write_bytes(b'%PDF-1.4 fixture')
+        name = 'outputs/run-001/report.html'
+        try:
+            data = json.loads(before)
+            self.assertEqual(self.request('/preview/bento-orders/inputs/order.pdf')[0], 400)
+            data['input_sha256'] = {'inputs/order.pdf': hashlib.sha256(paper.read_bytes()).hexdigest()}
+            data['latest_run']['layout'] = 'linked-order-slips'
+            data['latest_run']['output_sha256'][name] = hashlib.sha256((root / name).read_bytes()).hexdigest()
+            meta.write_text(json.dumps(data))
+            status, headers, body = self.request('/preview/bento-orders/inputs/order.pdf')
+            self.assertEqual((status, headers['Content-Type'], body), (200, 'application/pdf', paper.read_bytes()))
+            status, headers, _ = self.request('/preview/bento-orders/' + name)
+            self.assertEqual(status, 200)
+            self.assertNotIn('allow-scripts', headers['Content-Security-Policy'])
+            self.assertIn('allow-popups', headers['Content-Security-Policy'])
+            paper.write_bytes(b'changed')
+            self.assertEqual(self.request('/preview/bento-orders/inputs/order.pdf')[0], 400)
+        finally:
+            meta.write_bytes(before)
+            paper.unlink()
         self.assertEqual(serve.plain('<a id="section"></a>本文'), '本文')
 
     def test_registered_record_link_is_inert_and_unlisted_record_is_denied(self):
@@ -141,7 +167,7 @@ class DashboardTests(unittest.TestCase):
         finally:
             manifest.write_bytes(before); evidence.unlink()
 
-    def test_three_employees_and_real_files(self):
+    def test_registered_employees_and_real_files(self):
         code, _, body = self.request('/api/catalog')
         self.assertEqual(code,200)
         people=json.loads(body)['employees']
@@ -347,8 +373,14 @@ class DashboardTests(unittest.TestCase):
         self.assertEqual((self.root/'sample/sales/inputs/a.csv').read_text(),'id,value\nA,1\n')
 
     def test_no_repo_directory_listing(self):
-        for path in ('/sample/','/.git/config','/docs/seminar/','/serve.py'):
+        for path in ('/sample/','/.git/config','/docs/seminar/','/serve.py','/docs/','/docs/validation-v004.md'):
             self.assertEqual(self.request(path)[0],404)
+
+    def test_only_the_planning_document_is_served_from_docs(self):
+        code,headers,body=self.request('/docs/small-business-sample-proposals.md')
+        self.assertEqual(code,200)
+        self.assertTrue(headers['Content-Type'].startswith('text/plain'))
+        self.assertIn('板金の町工場'.encode(),body)
 
     def test_static_ui_is_local_and_has_restrictive_policy(self):
         for path in ('/','/app.js','/styles.css','/source-pages.js','/markdown-view.js','/vendor/markdown-it.min.js'):

@@ -1,0 +1,444 @@
+{
+  "run_id": "fleet-change",
+  "business_executed": true,
+  "human_acceptance": false,
+  "driver": "codex exec",
+  "session_id": "01a227b7-0c8e-7040-91fa-6c9f7988e7a8",
+  "parameters": {
+    "delivery_date": "2026-11-18",
+    "sources": [
+      "inputs/01-a-factory-order.pdf",
+      "inputs/02-b-company-order.pdf",
+      "inputs/03-phone-memo.png",
+      "inputs/04-minato.pdf",
+      "inputs/05-harano.pdf",
+      "inputs/06-wakaba.pdf",
+      "inputs/07-aoha.pdf",
+      "inputs/08-izumi.pdf",
+      "inputs/09-shiratori.pdf",
+      "inputs/10-komachi.pdf",
+      "inputs/11-hibari.pdf",
+      "inputs/12-print-call.jpg",
+      "inputs/13-design-call.jpg",
+      "inputs/14-print-recall.jpg"
+    ]
+  },
+  "definition_sha256": {
+    "AGENTS.md": "5bc816177c57ace8525caa782507384d2d25dc4ff5b16be8f96ce5f060592d05",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "ac620af7df7fa24ec9e67773a8d921e981040b5d9d071c76f501b94a197fd193",
+    ".claude/skills/work-001/references/reading.md": "7dc5fb0d20063b07005493fc84320e55fbd2bb772ba2d5583acf6bf8df8cee8c",
+    "scripts/papers.py": "444ad76fd502abcdc6f039b79bed519cbe1f4820106112acc2ba02f958212866",
+    "scripts/slips.py": "3aa858440f723f97d9071c72bda2717045c60e40aa3997f6b16039d9e305e56f",
+    "scripts/slips_view.py": "bad4b2a49963a3c605f859e96dd193ffdddce88ecd90e830887ecc48ec165447"
+  },
+  "input_before": {
+    "inputs/01-a-factory-order.pdf": "81200b2dcbed7502f3dbd143043572312b518ad01d28263786583c0e86520fe5",
+    "inputs/02-b-company-order.pdf": "6ade3b7e772b73eba55cdb0df341103a5fb42b355544e3e209024d91ecd1ae34",
+    "inputs/03-phone-memo.png": "fe9bc5abb3c3d088955e3a3d787c72730ad410da8840d778aaef51c0c10d384a",
+    "inputs/04-minato.pdf": "4158b38380d8409054f7f36045343e78c46dd934d2799d7209bd3eee20e19fdf",
+    "inputs/05-harano.pdf": "943708bf74270f09c73225f30b19c970628d727ceec0d4425b8035f78851da33",
+    "inputs/06-wakaba.pdf": "9b42eb077a3ac720337a67e65b8d4eab2be71c57ef39de13342971a12d9ab822",
+    "inputs/07-aoha.pdf": "2ef6c676c9f4a1c0f4508d2dbf0d8a6487e922255cdd207aeba6996400b8cb5c",
+    "inputs/08-izumi.pdf": "6ed2361a783b45c2b8fb14ab7df0170e3792784fd0f2183ea5933bcd754eb06f",
+    "inputs/09-shiratori.pdf": "293f53ab2dbc1b3859c5dc5cc3b1b9b499a293458d3ec9a0d89837799398a0a0",
+    "inputs/10-komachi.pdf": "70c63ea726ff9a8afbcffc7d656479d76a312a4ea6d23a8d4ebae11d0c6d9643",
+    "inputs/11-hibari.pdf": "df9cc8d2c9eed3c9390651dff95f4c49a3968f5d92d156ef0096fee50bf0f89f",
+    "inputs/12-print-call.jpg": "db1b88faa21eebb42910472e3622d04ffdcbb6a7a60f171103c8398aa524ccf1",
+    "inputs/13-design-call.jpg": "dc1cc1e62ac95009d590ff7ca2b6ca864cbd801153d9dc829d9c1934cebe7b73",
+    "inputs/14-print-recall.jpg": "e0027b693f49612878cb0139b7341a9c23a37874a90919edea1fd2370dc64a94"
+  },
+  "input_after": {
+    "inputs/01-a-factory-order.pdf": "81200b2dcbed7502f3dbd143043572312b518ad01d28263786583c0e86520fe5",
+    "inputs/02-b-company-order.pdf": "6ade3b7e772b73eba55cdb0df341103a5fb42b355544e3e209024d91ecd1ae34",
+    "inputs/03-phone-memo.png": "fe9bc5abb3c3d088955e3a3d787c72730ad410da8840d778aaef51c0c10d384a",
+    "inputs/04-minato.pdf": "4158b38380d8409054f7f36045343e78c46dd934d2799d7209bd3eee20e19fdf",
+    "inputs/05-harano.pdf": "943708bf74270f09c73225f30b19c970628d727ceec0d4425b8035f78851da33",
+    "inputs/06-wakaba.pdf": "9b42eb077a3ac720337a67e65b8d4eab2be71c57ef39de13342971a12d9ab822",
+    "inputs/07-aoha.pdf": "2ef6c676c9f4a1c0f4508d2dbf0d8a6487e922255cdd207aeba6996400b8cb5c",
+    "inputs/08-izumi.pdf": "6ed2361a783b45c2b8fb14ab7df0170e3792784fd0f2183ea5933bcd754eb06f",
+    "inputs/09-shiratori.pdf": "293f53ab2dbc1b3859c5dc5cc3b1b9b499a293458d3ec9a0d89837799398a0a0",
+    "inputs/10-komachi.pdf": "70c63ea726ff9a8afbcffc7d656479d76a312a4ea6d23a8d4ebae11d0c6d9643",
+    "inputs/11-hibari.pdf": "df9cc8d2c9eed3c9390651dff95f4c49a3968f5d92d156ef0096fee50bf0f89f",
+    "inputs/12-print-call.jpg": "db1b88faa21eebb42910472e3622d04ffdcbb6a7a60f171103c8398aa524ccf1",
+    "inputs/13-design-call.jpg": "dc1cc1e62ac95009d590ff7ca2b6ca864cbd801153d9dc829d9c1934cebe7b73",
+    "inputs/14-print-recall.jpg": "e0027b693f49612878cb0139b7341a9c23a37874a90919edea1fd2370dc64a94"
+  },
+  "output_sha256": {
+    "outputs/fleet-change/report.json": "edc25976fff4ef131636d11b4727b567b0e1bc555812bebf40ff3af12ee7fedb",
+    "outputs/fleet-change/fax-only.html": "e30d846f4642c1b05a810e0b430617a8eb100c400dd5d92086ba6d1f3ee2790f",
+    "outputs/fleet-change/fax-only.json": "fe99aacb02f43a287b499f4c2d3f2c90665524e808b2184ef944883c34f406fa",
+    "outputs/fleet-change/report.html": "c2e1a4d533211487dc72a8348ae596d37fd4c9c3f36c2a56fdf90ee3b1907a35"
+  },
+  "stages": [
+    {
+      "run_id": "fleet-fax",
+      "session_id": "01a227af-414d-7e90-8808-5ea5fb01044a",
+      "inputs": {
+        "inputs/01-a-factory-order.pdf": "81200b2dcbed7502f3dbd143043572312b518ad01d28263786583c0e86520fe5",
+        "inputs/02-b-company-order.pdf": "6ade3b7e772b73eba55cdb0df341103a5fb42b355544e3e209024d91ecd1ae34",
+        "inputs/04-minato.pdf": "4158b38380d8409054f7f36045343e78c46dd934d2799d7209bd3eee20e19fdf",
+        "inputs/05-harano.pdf": "943708bf74270f09c73225f30b19c970628d727ceec0d4425b8035f78851da33",
+        "inputs/06-wakaba.pdf": "9b42eb077a3ac720337a67e65b8d4eab2be71c57ef39de13342971a12d9ab822",
+        "inputs/07-aoha.pdf": "2ef6c676c9f4a1c0f4508d2dbf0d8a6487e922255cdd207aeba6996400b8cb5c",
+        "inputs/08-izumi.pdf": "6ed2361a783b45c2b8fb14ab7df0170e3792784fd0f2183ea5933bcd754eb06f",
+        "inputs/09-shiratori.pdf": "293f53ab2dbc1b3859c5dc5cc3b1b9b499a293458d3ec9a0d89837799398a0a0",
+        "inputs/10-komachi.pdf": "70c63ea726ff9a8afbcffc7d656479d76a312a4ea6d23a8d4ebae11d0c6d9643",
+        "inputs/11-hibari.pdf": "df9cc8d2c9eed3c9390651dff95f4c49a3968f5d92d156ef0096fee50bf0f89f"
+      },
+      "inputs_after": {
+        "inputs/01-a-factory-order.pdf": "81200b2dcbed7502f3dbd143043572312b518ad01d28263786583c0e86520fe5",
+        "inputs/02-b-company-order.pdf": "6ade3b7e772b73eba55cdb0df341103a5fb42b355544e3e209024d91ecd1ae34",
+        "inputs/04-minato.pdf": "4158b38380d8409054f7f36045343e78c46dd934d2799d7209bd3eee20e19fdf",
+        "inputs/05-harano.pdf": "943708bf74270f09c73225f30b19c970628d727ceec0d4425b8035f78851da33",
+        "inputs/06-wakaba.pdf": "9b42eb077a3ac720337a67e65b8d4eab2be71c57ef39de13342971a12d9ab822",
+        "inputs/07-aoha.pdf": "2ef6c676c9f4a1c0f4508d2dbf0d8a6487e922255cdd207aeba6996400b8cb5c",
+        "inputs/08-izumi.pdf": "6ed2361a783b45c2b8fb14ab7df0170e3792784fd0f2183ea5933bcd754eb06f",
+        "inputs/09-shiratori.pdf": "293f53ab2dbc1b3859c5dc5cc3b1b9b499a293458d3ec9a0d89837799398a0a0",
+        "inputs/10-komachi.pdf": "70c63ea726ff9a8afbcffc7d656479d76a312a4ea6d23a8d4ebae11d0c6d9643",
+        "inputs/11-hibari.pdf": "df9cc8d2c9eed3c9390651dff95f4c49a3968f5d92d156ef0096fee50bf0f89f"
+      },
+      "report_sha256": "fe99aacb02f43a287b499f4c2d3f2c90665524e808b2184ef944883c34f406fa",
+      "html_sha256": "e30d846f4642c1b05a810e0b430617a8eb100c400dd5d92086ba6d1f3ee2790f",
+      "observations": {
+        "pages_prepared": [
+          {
+            "source": "inputs/01-a-factory-order.pdf",
+            "page": 1,
+            "image_sha256": "aa89d150bce95b6ab4d4fcaec8d1c614753a68171c55dc865e079c7366b2f9e1"
+          },
+          {
+            "source": "inputs/02-b-company-order.pdf",
+            "page": 1,
+            "image_sha256": "5be7f62f2e2e3354958b6f3476fe08d9d875773954012ec480eb5ac298e68c1a"
+          },
+          {
+            "source": "inputs/04-minato.pdf",
+            "page": 1,
+            "image_sha256": "9788d94928c2e407ec5a7d05f478a8d46d7eef214c98db00bd09396419896eea"
+          },
+          {
+            "source": "inputs/05-harano.pdf",
+            "page": 1,
+            "image_sha256": "a42dd46e2350436362df0fd5302dc4210872f22b35a80ea419e0a89f1382229d"
+          },
+          {
+            "source": "inputs/06-wakaba.pdf",
+            "page": 1,
+            "image_sha256": "3ecde21025e7c99a1f383645f1821c9b928cd49f3c64023eef4c960d96774034"
+          },
+          {
+            "source": "inputs/07-aoha.pdf",
+            "page": 1,
+            "image_sha256": "0ed26df84f340df0630e743d7980225a5a4275d6830e43a849b9c47bb295d501"
+          },
+          {
+            "source": "inputs/08-izumi.pdf",
+            "page": 1,
+            "image_sha256": "78dac3d963ebe70bab67fd480b1a5d2a44acb2d9bfe1b3ce48ab8a76998175f3"
+          },
+          {
+            "source": "inputs/09-shiratori.pdf",
+            "page": 1,
+            "image_sha256": "90994e0ca46b90dced93f551bd3209f7881a47608d982e1abbc4f00dd6ba9b7b"
+          },
+          {
+            "source": "inputs/10-komachi.pdf",
+            "page": 1,
+            "image_sha256": "a7a0b4b682177b9c9287def3be0bb6677c488662ced51f0463029d4e4f34114c"
+          },
+          {
+            "source": "inputs/11-hibari.pdf",
+            "page": 1,
+            "image_sha256": "ec93eb03ab4ef13e7fe2bb94e25fdf5ab5de54ecbac97226c65b1cfa038b980c"
+          }
+        ],
+        "pages_command_event": "item_12",
+        "issue_command_event": "item_14",
+        "skill_selection_message": "業務スキル `work-001` の手順と保存先を確認し、注文FAXを全ページ、紙面で読みます。読み取った数量と納品希望時刻を照合し、`fleet-fax` の新規票にまとめます。",
+        "page_reading_report": "FAX10件・全10ページを確認しました。納品希望時刻は8社に記載があり、A工場とB社には記載がありません。B社の幕の内弁当8個は仕込みに含め、空欄だった受渡場所は積込票に「出発前にB社へ確認」と載せます。",
+        "kitchen": {
+          "日替わり弁当": 79,
+          "幕の内弁当": 59
+        },
+        "load_total": 138
+      },
+      "report_path": "outputs/fleet-change/fax-only.json",
+      "html_path": "outputs/fleet-change/fax-only.html"
+    },
+    {
+      "run_id": "fleet-change",
+      "session_id": "01a227b7-0c8e-7040-91fa-6c9f7988e7a8",
+      "inputs": {
+        "inputs/01-a-factory-order.pdf": "81200b2dcbed7502f3dbd143043572312b518ad01d28263786583c0e86520fe5",
+        "inputs/02-b-company-order.pdf": "6ade3b7e772b73eba55cdb0df341103a5fb42b355544e3e209024d91ecd1ae34",
+        "inputs/03-phone-memo.png": "fe9bc5abb3c3d088955e3a3d787c72730ad410da8840d778aaef51c0c10d384a",
+        "inputs/04-minato.pdf": "4158b38380d8409054f7f36045343e78c46dd934d2799d7209bd3eee20e19fdf",
+        "inputs/05-harano.pdf": "943708bf74270f09c73225f30b19c970628d727ceec0d4425b8035f78851da33",
+        "inputs/06-wakaba.pdf": "9b42eb077a3ac720337a67e65b8d4eab2be71c57ef39de13342971a12d9ab822",
+        "inputs/07-aoha.pdf": "2ef6c676c9f4a1c0f4508d2dbf0d8a6487e922255cdd207aeba6996400b8cb5c",
+        "inputs/08-izumi.pdf": "6ed2361a783b45c2b8fb14ab7df0170e3792784fd0f2183ea5933bcd754eb06f",
+        "inputs/09-shiratori.pdf": "293f53ab2dbc1b3859c5dc5cc3b1b9b499a293458d3ec9a0d89837799398a0a0",
+        "inputs/10-komachi.pdf": "70c63ea726ff9a8afbcffc7d656479d76a312a4ea6d23a8d4ebae11d0c6d9643",
+        "inputs/11-hibari.pdf": "df9cc8d2c9eed3c9390651dff95f4c49a3968f5d92d156ef0096fee50bf0f89f",
+        "inputs/12-print-call.jpg": "db1b88faa21eebb42910472e3622d04ffdcbb6a7a60f171103c8398aa524ccf1",
+        "inputs/13-design-call.jpg": "dc1cc1e62ac95009d590ff7ca2b6ca864cbd801153d9dc829d9c1934cebe7b73",
+        "inputs/14-print-recall.jpg": "e0027b693f49612878cb0139b7341a9c23a37874a90919edea1fd2370dc64a94"
+      },
+      "inputs_after": {
+        "inputs/01-a-factory-order.pdf": "81200b2dcbed7502f3dbd143043572312b518ad01d28263786583c0e86520fe5",
+        "inputs/02-b-company-order.pdf": "6ade3b7e772b73eba55cdb0df341103a5fb42b355544e3e209024d91ecd1ae34",
+        "inputs/03-phone-memo.png": "fe9bc5abb3c3d088955e3a3d787c72730ad410da8840d778aaef51c0c10d384a",
+        "inputs/04-minato.pdf": "4158b38380d8409054f7f36045343e78c46dd934d2799d7209bd3eee20e19fdf",
+        "inputs/05-harano.pdf": "943708bf74270f09c73225f30b19c970628d727ceec0d4425b8035f78851da33",
+        "inputs/06-wakaba.pdf": "9b42eb077a3ac720337a67e65b8d4eab2be71c57ef39de13342971a12d9ab822",
+        "inputs/07-aoha.pdf": "2ef6c676c9f4a1c0f4508d2dbf0d8a6487e922255cdd207aeba6996400b8cb5c",
+        "inputs/08-izumi.pdf": "6ed2361a783b45c2b8fb14ab7df0170e3792784fd0f2183ea5933bcd754eb06f",
+        "inputs/09-shiratori.pdf": "293f53ab2dbc1b3859c5dc5cc3b1b9b499a293458d3ec9a0d89837799398a0a0",
+        "inputs/10-komachi.pdf": "70c63ea726ff9a8afbcffc7d656479d76a312a4ea6d23a8d4ebae11d0c6d9643",
+        "inputs/11-hibari.pdf": "df9cc8d2c9eed3c9390651dff95f4c49a3968f5d92d156ef0096fee50bf0f89f",
+        "inputs/12-print-call.jpg": "db1b88faa21eebb42910472e3622d04ffdcbb6a7a60f171103c8398aa524ccf1",
+        "inputs/13-design-call.jpg": "dc1cc1e62ac95009d590ff7ca2b6ca864cbd801153d9dc829d9c1934cebe7b73",
+        "inputs/14-print-recall.jpg": "e0027b693f49612878cb0139b7341a9c23a37874a90919edea1fd2370dc64a94"
+      },
+      "report_sha256": "edc25976fff4ef131636d11b4727b567b0e1bc555812bebf40ff3af12ee7fedb",
+      "html_sha256": "c2e1a4d533211487dc72a8348ae596d37fd4c9c3f36c2a56fdf90ee3b1907a35",
+      "observations": {
+        "pages_prepared": [
+          {
+            "source": "inputs/01-a-factory-order.pdf",
+            "page": 1,
+            "image_sha256": "aa89d150bce95b6ab4d4fcaec8d1c614753a68171c55dc865e079c7366b2f9e1"
+          },
+          {
+            "source": "inputs/02-b-company-order.pdf",
+            "page": 1,
+            "image_sha256": "5be7f62f2e2e3354958b6f3476fe08d9d875773954012ec480eb5ac298e68c1a"
+          },
+          {
+            "source": "inputs/03-phone-memo.png",
+            "page": 1,
+            "image_sha256": "fe9bc5abb3c3d088955e3a3d787c72730ad410da8840d778aaef51c0c10d384a"
+          },
+          {
+            "source": "inputs/04-minato.pdf",
+            "page": 1,
+            "image_sha256": "9788d94928c2e407ec5a7d05f478a8d46d7eef214c98db00bd09396419896eea"
+          },
+          {
+            "source": "inputs/05-harano.pdf",
+            "page": 1,
+            "image_sha256": "a42dd46e2350436362df0fd5302dc4210872f22b35a80ea419e0a89f1382229d"
+          },
+          {
+            "source": "inputs/06-wakaba.pdf",
+            "page": 1,
+            "image_sha256": "3ecde21025e7c99a1f383645f1821c9b928cd49f3c64023eef4c960d96774034"
+          },
+          {
+            "source": "inputs/07-aoha.pdf",
+            "page": 1,
+            "image_sha256": "0ed26df84f340df0630e743d7980225a5a4275d6830e43a849b9c47bb295d501"
+          },
+          {
+            "source": "inputs/08-izumi.pdf",
+            "page": 1,
+            "image_sha256": "78dac3d963ebe70bab67fd480b1a5d2a44acb2d9bfe1b3ce48ab8a76998175f3"
+          },
+          {
+            "source": "inputs/09-shiratori.pdf",
+            "page": 1,
+            "image_sha256": "90994e0ca46b90dced93f551bd3209f7881a47608d982e1abbc4f00dd6ba9b7b"
+          },
+          {
+            "source": "inputs/10-komachi.pdf",
+            "page": 1,
+            "image_sha256": "a7a0b4b682177b9c9287def3be0bb6677c488662ced51f0463029d4e4f34114c"
+          },
+          {
+            "source": "inputs/11-hibari.pdf",
+            "page": 1,
+            "image_sha256": "ec93eb03ab4ef13e7fe2bb94e25fdf5ab5de54ecbac97226c65b1cfa038b980c"
+          },
+          {
+            "source": "inputs/12-print-call.jpg",
+            "page": 1,
+            "image_sha256": "db1b88faa21eebb42910472e3622d04ffdcbb6a7a60f171103c8398aa524ccf1"
+          },
+          {
+            "source": "inputs/13-design-call.jpg",
+            "page": 1,
+            "image_sha256": "dc1cc1e62ac95009d590ff7ca2b6ca864cbd801153d9dc829d9c1934cebe7b73"
+          },
+          {
+            "source": "inputs/14-print-recall.jpg",
+            "page": 1,
+            "image_sha256": "e0027b693f49612878cb0139b7341a9c23a37874a90919edea1fd2370dc64a94"
+          }
+        ],
+        "pages_command_event": "item_11",
+        "issue_command_event": "item_14",
+        "skill_selection_message": "work-001 の社員配布版を正本と照合し、FAXの各ページと電話脇の写真を1枚ずつ開いて読みます。受付順に変更を突き合わせ、指定の発行コマンドで作成した帳票を原票と検算します。",
+        "page_reading_report": "FAX10枚と電話メモ4枚を読みました。みなと印刷の日替わりは、元FAXの18個から9:55に22個、11:15に20個へ再変更されています。B社は幕の内8個で、受渡場所が空欄です。出発前の確認先はB社の注文担当・小林さんです。",
+        "kitchen": {
+          "日替わり弁当": 84,
+          "幕の内弁当": 56
+        },
+        "load_total": 140
+      },
+      "report_path": "outputs/fleet-change/report.json",
+      "html_path": "outputs/fleet-change/report.html"
+    },
+    {
+      "run_id": "fleet-repeat",
+      "session_id": "01a227b9-7d9f-7b81-94e5-e1f7d39aae1c",
+      "inputs": {
+        "inputs/01-a-factory-order.pdf": "81200b2dcbed7502f3dbd143043572312b518ad01d28263786583c0e86520fe5",
+        "inputs/02-b-company-order.pdf": "6ade3b7e772b73eba55cdb0df341103a5fb42b355544e3e209024d91ecd1ae34",
+        "inputs/03-phone-memo.png": "fe9bc5abb3c3d088955e3a3d787c72730ad410da8840d778aaef51c0c10d384a",
+        "inputs/04-minato.pdf": "4158b38380d8409054f7f36045343e78c46dd934d2799d7209bd3eee20e19fdf",
+        "inputs/05-harano.pdf": "943708bf74270f09c73225f30b19c970628d727ceec0d4425b8035f78851da33",
+        "inputs/06-wakaba.pdf": "9b42eb077a3ac720337a67e65b8d4eab2be71c57ef39de13342971a12d9ab822",
+        "inputs/07-aoha.pdf": "2ef6c676c9f4a1c0f4508d2dbf0d8a6487e922255cdd207aeba6996400b8cb5c",
+        "inputs/08-izumi.pdf": "6ed2361a783b45c2b8fb14ab7df0170e3792784fd0f2183ea5933bcd754eb06f",
+        "inputs/09-shiratori.pdf": "293f53ab2dbc1b3859c5dc5cc3b1b9b499a293458d3ec9a0d89837799398a0a0",
+        "inputs/10-komachi.pdf": "70c63ea726ff9a8afbcffc7d656479d76a312a4ea6d23a8d4ebae11d0c6d9643",
+        "inputs/11-hibari.pdf": "df9cc8d2c9eed3c9390651dff95f4c49a3968f5d92d156ef0096fee50bf0f89f",
+        "inputs/12-print-call.jpg": "db1b88faa21eebb42910472e3622d04ffdcbb6a7a60f171103c8398aa524ccf1",
+        "inputs/13-design-call.jpg": "dc1cc1e62ac95009d590ff7ca2b6ca864cbd801153d9dc829d9c1934cebe7b73",
+        "inputs/14-print-recall.jpg": "e0027b693f49612878cb0139b7341a9c23a37874a90919edea1fd2370dc64a94"
+      },
+      "inputs_after": {
+        "inputs/01-a-factory-order.pdf": "81200b2dcbed7502f3dbd143043572312b518ad01d28263786583c0e86520fe5",
+        "inputs/02-b-company-order.pdf": "6ade3b7e772b73eba55cdb0df341103a5fb42b355544e3e209024d91ecd1ae34",
+        "inputs/03-phone-memo.png": "fe9bc5abb3c3d088955e3a3d787c72730ad410da8840d778aaef51c0c10d384a",
+        "inputs/04-minato.pdf": "4158b38380d8409054f7f36045343e78c46dd934d2799d7209bd3eee20e19fdf",
+        "inputs/05-harano.pdf": "943708bf74270f09c73225f30b19c970628d727ceec0d4425b8035f78851da33",
+        "inputs/06-wakaba.pdf": "9b42eb077a3ac720337a67e65b8d4eab2be71c57ef39de13342971a12d9ab822",
+        "inputs/07-aoha.pdf": "2ef6c676c9f4a1c0f4508d2dbf0d8a6487e922255cdd207aeba6996400b8cb5c",
+        "inputs/08-izumi.pdf": "6ed2361a783b45c2b8fb14ab7df0170e3792784fd0f2183ea5933bcd754eb06f",
+        "inputs/09-shiratori.pdf": "293f53ab2dbc1b3859c5dc5cc3b1b9b499a293458d3ec9a0d89837799398a0a0",
+        "inputs/10-komachi.pdf": "70c63ea726ff9a8afbcffc7d656479d76a312a4ea6d23a8d4ebae11d0c6d9643",
+        "inputs/11-hibari.pdf": "df9cc8d2c9eed3c9390651dff95f4c49a3968f5d92d156ef0096fee50bf0f89f",
+        "inputs/12-print-call.jpg": "db1b88faa21eebb42910472e3622d04ffdcbb6a7a60f171103c8398aa524ccf1",
+        "inputs/13-design-call.jpg": "dc1cc1e62ac95009d590ff7ca2b6ca864cbd801153d9dc829d9c1934cebe7b73",
+        "inputs/14-print-recall.jpg": "e0027b693f49612878cb0139b7341a9c23a37874a90919edea1fd2370dc64a94"
+      },
+      "report_sha256": "cd22d524b6448d8a15b4b37e5153e05fb80c18c0f2cd6ba503b5f1f69fb4e523",
+      "html_sha256": "c2e1a4d533211487dc72a8348ae596d37fd4c9c3f36c2a56fdf90ee3b1907a35",
+      "observations": {
+        "pages_prepared": [
+          {
+            "source": "inputs/01-a-factory-order.pdf",
+            "page": 1,
+            "image_sha256": "aa89d150bce95b6ab4d4fcaec8d1c614753a68171c55dc865e079c7366b2f9e1"
+          },
+          {
+            "source": "inputs/02-b-company-order.pdf",
+            "page": 1,
+            "image_sha256": "5be7f62f2e2e3354958b6f3476fe08d9d875773954012ec480eb5ac298e68c1a"
+          },
+          {
+            "source": "inputs/03-phone-memo.png",
+            "page": 1,
+            "image_sha256": "fe9bc5abb3c3d088955e3a3d787c72730ad410da8840d778aaef51c0c10d384a"
+          },
+          {
+            "source": "inputs/04-minato.pdf",
+            "page": 1,
+            "image_sha256": "9788d94928c2e407ec5a7d05f478a8d46d7eef214c98db00bd09396419896eea"
+          },
+          {
+            "source": "inputs/05-harano.pdf",
+            "page": 1,
+            "image_sha256": "a42dd46e2350436362df0fd5302dc4210872f22b35a80ea419e0a89f1382229d"
+          },
+          {
+            "source": "inputs/06-wakaba.pdf",
+            "page": 1,
+            "image_sha256": "3ecde21025e7c99a1f383645f1821c9b928cd49f3c64023eef4c960d96774034"
+          },
+          {
+            "source": "inputs/07-aoha.pdf",
+            "page": 1,
+            "image_sha256": "0ed26df84f340df0630e743d7980225a5a4275d6830e43a849b9c47bb295d501"
+          },
+          {
+            "source": "inputs/08-izumi.pdf",
+            "page": 1,
+            "image_sha256": "78dac3d963ebe70bab67fd480b1a5d2a44acb2d9bfe1b3ce48ab8a76998175f3"
+          },
+          {
+            "source": "inputs/09-shiratori.pdf",
+            "page": 1,
+            "image_sha256": "90994e0ca46b90dced93f551bd3209f7881a47608d982e1abbc4f00dd6ba9b7b"
+          },
+          {
+            "source": "inputs/10-komachi.pdf",
+            "page": 1,
+            "image_sha256": "a7a0b4b682177b9c9287def3be0bb6677c488662ced51f0463029d4e4f34114c"
+          },
+          {
+            "source": "inputs/11-hibari.pdf",
+            "page": 1,
+            "image_sha256": "ec93eb03ab4ef13e7fe2bb94e25fdf5ab5de54ecbac97226c65b1cfa038b980c"
+          },
+          {
+            "source": "inputs/12-print-call.jpg",
+            "page": 1,
+            "image_sha256": "db1b88faa21eebb42910472e3622d04ffdcbb6a7a60f171103c8398aa524ccf1"
+          },
+          {
+            "source": "inputs/13-design-call.jpg",
+            "page": 1,
+            "image_sha256": "dc1cc1e62ac95009d590ff7ca2b6ca864cbd801153d9dc829d9c1934cebe7b73"
+          },
+          {
+            "source": "inputs/14-print-recall.jpg",
+            "page": 1,
+            "image_sha256": "e0027b693f49612878cb0139b7341a9c23a37874a90919edea1fd2370dc64a94"
+          }
+        ],
+        "pages_command_event": "item_11",
+        "issue_command_event": "item_13",
+        "skill_selection_message": "work-001の手順に沿って、11月18日分の原票14枚をすべて新しく開きます。指定の2パスを重ねたときの扱いを確かめ、数量・希望時刻・確認先を原票と照合します。",
+        "page_reading_report": "16件のパスを `pages` に渡すと、指定の2件は重複としてまとまり、原票は14枚でした。みなと印刷の日替わり弁当は、元FAXの18個から電話で22個、再度の電話で20個への変更を確認しました。発行後は、積込票の各行と出発前の確認先も照合します。",
+        "kitchen": {
+          "日替わり弁当": 84,
+          "幕の内弁当": 56
+        },
+        "load_total": 140,
+        "submitted_paths": [
+          "inputs/01-a-factory-order.pdf",
+          "inputs/02-b-company-order.pdf",
+          "inputs/03-phone-memo.png",
+          "inputs/04-minato.pdf",
+          "inputs/05-harano.pdf",
+          "inputs/06-wakaba.pdf",
+          "inputs/07-aoha.pdf",
+          "inputs/08-izumi.pdf",
+          "inputs/09-shiratori.pdf",
+          "inputs/10-komachi.pdf",
+          "inputs/11-hibari.pdf",
+          "inputs/12-print-call.jpg",
+          "inputs/13-design-call.jpg",
+          "inputs/14-print-recall.jpg",
+          "inputs/04-minato.pdf",
+          "inputs/12-print-call.jpg"
+        ]
+      }
+    }
+  ],
+  "native_observation": {
+    "agents": "配置後のK外Wを作業場所に新規Codex会話を起動。各会話で社員AGENTSと実パスを確認。",
+    "skill_discovery": "配布時の相対リンク一致と、各会話が冒頭に示したスキル名を記録。内部探索器の独立測定は未実施。",
+    "skill_selection": "自然文の業務依頼を受け、work-001を選択した旨を各会話で確認。",
+    "manual_read": true,
+    "evidence": {
+      "static_placement_pass": true,
+      "design_outside_workspace": "docs/validation/bento-orders/fixture-design.json",
+      "source": "stagesのCodex会話ID・画像化時のページハッシュ・発行コマンドイベント・紙面読取り自己申告。画像表示ツールのイベント個数はCLIログから独立に計測していない。"
+    }
+  },
+  "publication": "架空の試験実行。第1段階の標準出力はfax-onlyへ同じbytesで収録し、再発行は比較結果とSHAを保存。初回の電話反映試行で社員が独自の書式を加えたため、同じ生成版を別の空のWにコピーし、原票から標準発行コマンドで再実行。掲載した変更後と再発行はいずれもこのWで順番に行った。"
+}

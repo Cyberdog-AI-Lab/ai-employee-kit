@@ -19,7 +19,6 @@ from urllib.parse import unquote
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
-CASES = ('sales', 'minutes', 'reconciliation')
 
 
 def load_module(name, path):
@@ -30,6 +29,7 @@ def load_module(name, path):
 
 
 copy = load_module('sample_copy', HERE / 'prepare_sample_workspace.py')
+CASES = copy.CASES
 layout = load_module('employee_layout', HERE / 'verify_employee_workspace.py')
 sequential = load_module('sequential_trace', HERE / 'verify_trace_v003.py')
 handoff_review = load_module('handoff_review', HERE / 'verify_handoff_review.py')
@@ -95,7 +95,7 @@ def check_current_trace(root, case, data, report, snap, check):
         execution = read(root / 'records/execution.json')
         verification = read(root / 'records/verification.json')
         sequential.check_record_bindings(root, execution, verification, check, local)
-    elif schema is None:
+    elif schema in (None, 'paper-intake-v1'):
         generation = read(root / 'records/generation.json')
         dialogue = read(root / 'records/dialogue.json')
         answers = read(root / 'records/answers.json')
@@ -166,15 +166,36 @@ def check_current_trace(root, case, data, report, snap, check):
     check('generation_to_execution_definition', bool(generation['definition_sha256']) and all(
           run['executed_definition_sha256'].get(name) == digest == sha(local(root, root, name))
           for name, digest in generation['definition_sha256'].items()))
+    if schema == 'paper-intake-v1':
+        stages = execution['stages']
+        first, changed, repeat = stages
+        first_report = read(local(root, root, first['report_path']))
+        check('paper_intake_stages', first_report['run_id'] == first['run_id']
+              and first_report['input_sha256'] == first['inputs']
+              and first['inputs'].items() < changed['inputs'].items()
+              and changed['inputs'] == repeat['inputs'] == report['input_sha256']
+              and all(stage['inputs'] == stage['inputs_after'] for stage in stages)
+              and first_report['definition_sha256'] == report['definition_sha256']
+              and changed['run_id'] == run['id'] and len({s['run_id'] for s in stages}) == 3
+              and all(run['output_sha256'].get(s['report_path']) == s['report_sha256']
+                      and run['output_sha256'].get(s['html_path']) == s['html_sha256'] for s in stages[:2])
+              and changed['html_sha256'] == repeat['html_sha256'])
+        check('paper_runtime_bound', all(sha(local(root, root, p)) == h
+              for p, h in run['executed_definition_sha256'].items())
+              and {**generation['definition_sha256'], **generation['runtime_sha256']} == run['executed_definition_sha256'])
+        identity_verified = (execution['driver'] == 'codex exec' and execution['session_id'] == changed['session_id']
+                             and all(s.get('session_id') and s.get('observations') for s in stages))
+    else:
+        identity_verified = (execution['model'] == 'gpt-6-astra' and execution['effort'] == 'xhigh'
+                             and all(isinstance(execution[k], str) and execution[k] for k in ('session_id', 'task_id', 'dispatch_id')))
     check('new_execution_provenance', execution['run_id'] == run['id']
           and execution['business_executed'] is True and execution['human_acceptance'] is False
-          and execution['model'] == 'gpt-6-astra' and execution['effort'] == 'xhigh'
-          and all(isinstance(execution[k], str) and execution[k] for k in ('session_id', 'task_id', 'dispatch_id'))
+          and identity_verified
           and execution['parameters'] == run['parameters']
           and execution['definition_sha256'] == run['executed_definition_sha256']
           and execution['output_sha256'] == run['output_sha256'])
-    check('execution_input_preservation', generation['input_sha256'] == data['input_sha256']
-          == execution['input_before'] == execution['input_after'])
+    check('execution_input_preservation', data['input_sha256'] == execution['input_before'] == execution['input_after']
+          and (schema == 'paper-intake-v1' or generation['input_sha256'] == data['input_sha256']))
     check('native_observations_are_separate', isinstance(execution['native_observation'], dict)
           and {'agents', 'skill_discovery', 'skill_selection', 'manual_read', 'evidence'} <= set(execution['native_observation'])
           and bool(execution['native_observation']['evidence']))
@@ -250,7 +271,23 @@ def check_case(root, case):
         run_dir = root / 'outputs' / run['id']
         check('latest_run_directly_inside_employee', run_dir.is_dir() and run_dir.parent == root / 'outputs')
         output_paths = [local(root, root, name) for name in run['output_sha256']]
-        check('only_latest_output', set((root / 'outputs').iterdir()) == {run_dir})
+        output_dirs = {run_dir}
+        intro = data.get('introductory_run')
+        if intro is not None:
+            intro_id = intro['id']
+            if not re.fullmatch(r'[A-Za-z0-9_-]+', intro_id) or intro_id == run['id']:
+                raise ValueError('導入例の実行名が不正です。')
+            old = root / 'outputs' / intro_id
+            entries = intro['output_sha256']
+            declared = {local(root, root, name) for name in entries}
+            check('introductory_output', old.is_dir() and not old.is_symlink() and bool(entries)
+                  and all(name == str(Path('outputs') / intro_id / Path(name).name) for name in entries)
+                  and declared == set(old.iterdir())
+                  and all(p.parent == old and p.is_file() and p.suffix in {'.html', '.json'}
+                          for p in declared)
+                  and all(sha(local(root, root, n)) == digest for n, digest in entries.items()))
+            output_dirs.add(old)
+        check('only_latest_output', set((root / 'outputs').iterdir()) == output_dirs)
         if 'regeneration' in data.get('traceability',{}):
             presentation_run = run
             if 'definition_review' in data:

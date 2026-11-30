@@ -1,0 +1,118 @@
+{
+  "orders": [
+    {
+      "source": "inputs/01-a-factory-order.pdf",
+      "page": 1,
+      "customer": "A工場",
+      "item": "日替わり弁当",
+      "qty": 15,
+      "original": 12,
+      "place": "本館受付",
+      "received": "2026-11-17 08:54"
+    },
+    {
+      "source": "inputs/02-b-company-order.pdf",
+      "page": 1,
+      "customer": "B社",
+      "item": "幕の内弁当",
+      "qty": 8,
+      "original": 8,
+      "place": null,
+      "received": "2026-11-17 09:16"
+    }
+  ],
+  "kitchen": {
+    "日替わり弁当": 15,
+    "幕の内弁当": 8
+  },
+  "kitchen_total": 23,
+  "load_total": 23,
+  "changes": [
+    {
+      "customer": "A工場",
+      "item": "日替わり弁当",
+      "fax": "inputs/01-a-factory-order.pdf",
+      "fax_page": 1,
+      "memo": "inputs/03-phone-memo.png",
+      "page": 1,
+      "received": "2026-11-17 10:40",
+      "before": 12,
+      "after": 15,
+      "delta": 3
+    }
+  ],
+  "holds": [],
+  "excluded": [],
+  "readings": [
+    {
+      "source": "inputs/01-a-factory-order.pdf",
+      "page": 1,
+      "kind": "fax",
+      "customer": "A工場",
+      "delivery": "2026-11-18",
+      "received": "2026-11-17 08:54",
+      "place": "本館受付",
+      "written_total": 12,
+      "lines": [
+        {
+          "item": "日替わり弁当",
+          "qty": 12
+        }
+      ],
+      "note": "幕の内弁当の注文数欄は空欄。"
+    },
+    {
+      "source": "inputs/02-b-company-order.pdf",
+      "page": 1,
+      "kind": "fax",
+      "customer": "B社",
+      "delivery": "2026-11-18",
+      "received": "2026-11-17 09:16",
+      "place": null,
+      "written_total": 8,
+      "lines": [
+        {
+          "item": "幕の内弁当",
+          "qty": 8
+        }
+      ],
+      "note": "受渡場所と日替わり弁当の注文数欄は空欄。"
+    },
+    {
+      "source": "inputs/03-phone-memo.png",
+      "page": 1,
+      "kind": "change",
+      "customer": "A工場",
+      "delivery": "2026-11-18",
+      "received": "2026-11-17 10:40",
+      "item": "日替わり",
+      "before": 12,
+      "after": 15,
+      "note": "「11/17 10:40 電話」「A工場さんから」「あした11/18の日替わり」「12個→15個に変更」。年は省略されているが、月日と「あした」がA工場FAXの受信日・納品日および依頼の納品日と一致するため2026年と読んだ。"
+    }
+  ],
+  "run_id": "nov18-change",
+  "parameters": {
+    "delivery_date": "2026-11-18",
+    "sources": [
+      "inputs/01-a-factory-order.pdf",
+      "inputs/02-b-company-order.pdf",
+      "inputs/03-phone-memo.png"
+    ]
+  },
+  "definition_sha256": {
+    "AGENTS.md": "d81cd35cb5b19f5fae8d51fa0cb6c65b7efcbd949f839b52f5ae90039913ef6f",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "d2ac94cede01199cc51e1fde04926a18b94d0ca9e4262bf62a8028b819ff8c79",
+    ".claude/skills/work-001/references/reading.md": "f60487fa7cc71244f61e1aadb7c375163c41b8825cfb44316bd8a1aa70de5dec",
+    "scripts/papers.py": "444ad76fd502abcdc6f039b79bed519cbe1f4820106112acc2ba02f958212866",
+    "scripts/slips.py": "3b73be691626af0bfab41f08e7a39aced8d347b70a47029c04b34c0928353e0f",
+    "scripts/slips_view.py": "6b4a67c879c69b0f96c0ec0d9588833b080d81f89439cedd0e9fcc2b393575b4"
+  },
+  "input_sha256": {
+    "inputs/01-a-factory-order.pdf": "81200b2dcbed7502f3dbd143043572312b518ad01d28263786583c0e86520fe5",
+    "inputs/02-b-company-order.pdf": "6ade3b7e772b73eba55cdb0df341103a5fb42b355544e3e209024d91ecd1ae34",
+    "inputs/03-phone-memo.png": "fe9bc5abb3c3d088955e3a3d787c72730ad410da8840d778aaef51c0c10d384a"
+  },
+  "human_acceptance": false
+}

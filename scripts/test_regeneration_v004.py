@@ -4,7 +4,7 @@ import tempfile,shutil,json,importlib.util,argparse
 s=importlib.util.spec_from_file_location('samples',Path(__file__).with_name('verify_samples.py'));v=importlib.util.module_from_spec(s);s.loader.exec_module(v)
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path);args=ap.parse_args();source=Path(__file__).resolve().parents[1];results=[]
- for case in v.CASES:
+ for case in v.regenerated.PUBLISHED_STAGE_SHA256:
   raw=v.read(source/'sample'/case/'records/trace-v003.json')['raw']
   tests=[('valid',None,None,None),
    ('altered_generation_source', 'records/regeneration-v004.json',lambda d:d['source_sha256'].update({'docs/interview-qa.md':'0'*64}),'v004_template_sources'),

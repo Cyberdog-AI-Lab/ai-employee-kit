@@ -2,6 +2,14 @@
 
 const $ = id => document.getElementById(id);
 const guides = {
+  'bento-orders': {
+    name: 'お弁当の受注', purpose: 'こよみ弁当の受付で、前日のFAXと電話メモから、翌日いくつ作り、どの会社に何を届けるかをまとめます。',
+    role: 'こよみ弁当', task: '指定された原票を読み、注文変更を一度だけ反映して厨房票と積込票を作る。', decision: '数量の変更は店主が照合し、受渡場所の空欄は配達担当が出発前に先方へ聞く。',
+    materials: '11月18日納品の注文FAXが10社から各1枚。11月17日の電話変更は手書きメモ4枚です。',
+    steps: ['FAXの納品日・会社・品名・注文数・受渡場所を読む。','受付時刻順に元のFAXと直前の数量を照らし、該当する品だけを変更する。','厨房と積込の合計を突き合わせ、未確認の場所には確認先を添える。'],
+    result: '11月18日の厨房票・積込票', outcome: 'FAX時点の138食から4件の変更で140食に。厨房と10社の積込みが一致し、配達前の確認はB社の受渡場所1件です。',
+    earlier: {name: 'fax-only.html', label: '変更前の票を見る（10社のFAXのみ）'}
+  },
   sales: {
     name: '店舗売上の整理', purpose: '月の売上をまとめる前に、各店舗の資料を並べ、数字を確定するために何を聞くべきか整理します。',
     role: '営業事務', task: '資料の揃い方を確かめ、確認が必要な行を拾う。', decision: '店舗へ問い合わせ、数量・価格や返品の扱いを決める。',
@@ -64,7 +72,7 @@ function showChoices() {
 
 function makeTurn(turn, role) {
   const pair = node('dl', undefined, 'turn');
-  for (const [label, text, id] of [['聞き手',turn.question,turn.question_id],[role,turn.answer,turn.answer_id]]) {
+  for (const [label, text, id] of [['聞き手',turn.question,turn.question_id],[turn.respondent || role,turn.answer,turn.answer_id]]) {
     const speaker = node('dt', label);
     if (id) speaker.dataset.mdAnchor = id;
     pair.append(speaker, node('dd', text));
@@ -78,17 +86,27 @@ async function preview(target, file, signal, title) {
     target.append(node('p', 'このサンプルの成果物を読み込めません。'));
     return;
   }
-  const link = node('a', '広い画面で読む（別タブ）', 'report-link');
+  const link = node('a', file.paper_type ? '原票を開く（別タブ）' : '広い画面で読む（別タブ）', 'report-link');
   link.href = file.preview_url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   target.append(link);
+  if (file.paper_type) {
+    if (file.paper_type.startsWith('image/')) {
+      const img = node('img');
+      img.alt = file.label || file.name;
+      img.src = file.preview_url;
+      img.className = 'paper-photo';
+      target.append(img);
+    }
+    return;
+  }
   try {
     await fetchOK(file.preview_url, {method:'HEAD',signal});
     if (signal.aborted) return;
     const frame = node('iframe');
     frame.title = title;
-    frame.setAttribute('sandbox','allow-scripts');
+    frame.setAttribute('sandbox', file.links_to_papers ? 'allow-popups allow-popups-to-escape-sandbox' : 'allow-scripts');
     frame.referrerPolicy = 'no-referrer';
     frame.loading = 'lazy';
     frame.src = file.preview_url;
@@ -115,7 +133,7 @@ function makeReader(host, caption, files, person, sampleSignal) {
     select.add(placeholder);
     find('.reader-tools').hidden = true;
   }
-  files.forEach(file => select.add(new Option(file.path, file.path)));
+  files.forEach(file => select.add(new Option(file.label || file.path, file.path)));
   if (!chooseFirst) select.value = '';
   host.append(details);
   let chosen, mode, request, text = '', pages = [], page = 0, hit = null;
@@ -203,10 +221,66 @@ function makeReader(host, caption, files, person, sampleSignal) {
   }};
 }
 
+// The plain entry (no hash, or #compare) shows the 3-business comparison.
+// Sample hashes keep opening the same sections as before.
+function showView(name) {
+  document.body.dataset.view = name;
+  $('compare').hidden = name !== 'compare';
+  $('proposal').hidden = name !== 'proposal';
+  if (name !== 'sample') {
+    $('employee').hidden = true;
+    notice('');
+  }
+}
+function showCompare() {
+  sampleLoad?.abort();
+  current = undefined;
+  readers = {};
+  for (const radio of $('employees').querySelectorAll('input')) radio.checked = false;
+  showView('compare');
+  document.title = '3業務の比較 | AI社員の仕事サンプル';
+}
+
+let proposalText;
+// Static map from comparison cells to the planning document: s = section, part = block in it.
+async function showProposal(query) {
+  sampleLoad?.abort();
+  current = undefined;
+  readers = {};
+  showView('proposal');
+  document.title = '企画書 | AI社員の仕事サンプル';
+  const params = new URLSearchParams(query);
+  const body = $('proposal-body');
+  try {
+    if (proposalText === undefined) {
+      proposalText = await (await fetchOK('/docs/small-business-sample-proposals.md')).text();
+      body.replaceChildren(MarkdownView.render(proposalText,{employee:'compare',path:'docs/small-business-sample-proposals.md',files:[],connections:[]},document,markdownit));
+    }
+    $('proposal-status').textContent = '';
+  } catch (err) {
+    $('proposal-status').textContent = '企画書を読み込めません。再読込してください。';
+    return;
+  }
+  const s = params.get('s');
+  const heading = [...body.querySelectorAll('h2')].find(h => s === 'input' ? h.textContent.startsWith('入力') : h.textContent.startsWith(s + '\u3000'));
+  let target = heading || body;
+  if (heading && params.get('part')) {
+    let el = heading.nextElementSibling, blocks = [];
+    while (el && el.tagName !== 'H2') { blocks.push(el); el = el.nextElementSibling; }
+    const out = blocks.findIndex(b => b.matches('blockquote, table, .md-table-scroll'));
+    target = params.get('part') === 'out' ? blocks[out] || heading : blocks[out + 1] || heading;
+  }
+  body.querySelectorAll('.plan-hit').forEach(el => el.classList.remove('plan-hit'));
+  if (target !== body) target.classList.add('plan-hit');
+  target.scrollIntoView({block:'start'});
+}
+
 function showSample(person) {
   sampleLoad?.abort();
   sampleLoad = new AbortController();
   current = person;
+  showView('sample');
+  document.title = `${guides[person.id]?.name || person.title} | AI社員の仕事サンプル`;
   readers = {};
   for (const radio of $('employees').querySelectorAll('input')) radio.checked = radio.value === person.id;
   $('employee').hidden = Boolean(person.error);
@@ -228,7 +302,21 @@ function showSample(person) {
   $('result-title').textContent = guide.result;
   $('result-description').textContent = guide.outcome;
   const group = name => person.files.filter(f => f.group === name);
+  const earlier = group('outputs').find(f => f.path === `outputs/${person.run_id}/${guide.earlier?.name}` && f.preview_url);
+  if (earlier) {
+    const link = node('a', guide.earlier.label);
+    link.href = earlier.preview_url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    $('result-description').append(' ', link);
+  }
   const primary = group('outputs').find(f => f.path === person.primary_output && f.preview_url) || group('outputs').find(f => f.preview_url);
+  if (earlier && primary) {
+    const save = node('a', '変更後の票を保存して印刷');
+    save.href = primary.download_url;
+    save.download = primary.name;
+    $('result-description').append(' ／ ', save);
+  }
   preview($('report'),primary,sampleLoad.signal,guide.result);
   readers.inputs = makeReader($('input-files'),'渡した資料の原文を読む',group('inputs'),person,sampleLoad.signal);
   readers.definition = makeReader($('definition-files'),'社員の役割・手順の原文を読む',group('definition'),person,sampleLoad.signal);
@@ -241,9 +329,11 @@ function showSample(person) {
 // Existing bookmarks and relative links in saved Markdown resolve into the
 // corresponding section of this same document.
 function readRoute() {
-  if (!employees.length) return;
   const [path, query] = location.hash.slice(1).split('?');
-  if (path === 'main') { if (!current) showSample(employees[0]); $('main').focus(); return; }
+  if (path === '' || path === 'compare') { showCompare(); if (path) window.scrollTo({top:0}); return; }
+  if (path === 'proposal') { showProposal(query); return; }
+  if (path === 'main') { if (!document.body.dataset.view) showCompare(); $('main').focus(); return; }
+  if (!employees.length) return;
   const [id, section] = path.split('/');
   const person = employees.find(item => item.id === id) || employees[0];
   if (person !== current) showSample(person);
@@ -258,19 +348,22 @@ function readRoute() {
     target.hidden = false;
     readers.reference ||= makeReader(target,'リンク先の検証資料を読む',person.files.filter(f => f.group === section),person,sampleLoad.signal);
   }
-  if (section === 'interview' && file && params.get('mode') === 'source') {
+  // mode=read opens the hearing file itself as rendered Markdown; source keeps the raw view.
+  const fileMode = params.get('mode');
+  const interviewFile = section === 'interview' && file && (fileMode === 'source' || fileMode === 'read');
+  if (interviewFile) {
     readers.interview ||= makeReader($('interview-file'),'ヒアリングの原文を読む',[file],person,sampleLoad.signal);
   }
   if (section === 'outputs' && file && file.path === person.primary_output && params.get('mode') !== 'source') {
     target = $('outputs');
-  } else if (section === 'interview' && anchor && params.get('mode') !== 'source') {
+  } else if (section === 'interview' && anchor && !interviewFile) {
     const speaker = [...target.querySelectorAll('[data-md-anchor]')].find(el => el.dataset.mdAnchor === anchor);
     if (speaker?.closest('details')) $('more-turns').open = true;
     target = speaker || target;
-  } else if (section === 'interview' && params.get('mode') !== 'source' && current.questions.length > 1) {
+  } else if (section === 'interview' && !interviewFile && current.questions.length > 1) {
     $('more-turns').open = true;
   } else if ((file || section === 'reference') && readers[section]) {
-    target = readers[section].open(file,params.get('mode'),anchor);
+    target = readers[section].open(file,fileMode === 'read' ? null : fileMode,anchor);
   }
   target.scrollIntoView({block:'start'});
 }
@@ -278,7 +371,7 @@ function readRoute() {
 async function loadCatalog() {
   catalogLoad?.abort();
   catalogLoad = new AbortController();
-  $('refresh').disabled = true; $('loading').hidden = Boolean(current);
+  $('refresh').disabled = true; $('loading').hidden = Boolean(current) || document.body.dataset.view === 'compare';
   try {
     const data = await (await fetchOK('/api/catalog',{signal:catalogLoad.signal})).json();
     employees = data.employees; showChoices(); readRoute();
@@ -294,4 +387,5 @@ $('present').onclick = () => {
 };
 try { if (localStorage.getItem('employee-showcase-projection') === 'true') $('present').click(); } catch (_) { /* Optional preference. */ }
 window.addEventListener('hashchange',readRoute);
+readRoute();
 loadCatalog();

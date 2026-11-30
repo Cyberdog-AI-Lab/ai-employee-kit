@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-11-29T14:21:44+00:00",
+  "template_version": "0.1.7-draft",
+  "method": "ai-employee-interviewで模擬追加回答、ai-employee-generateで42項目台帳と正本テンプレートから再生成。新しいDの非実行名から、新しいWへ試験配置。",
+  "kit_base_commit": "0cf7860c7ee09e54d25096de2ecdb559f2b17606",
+  "kit_sources": {
+    "AGENTS.md": "7b14fd2853c2ebf64e32a3fa5a2ca25527ebf9ca5162b07c13eb4dc85718e810",
+    "docs/interview-qa.md": "e8455a82941ed81eef37b56d7043bacf7ecfebb136cbc5a9dca715094505db5f",
+    "formats/employee-format-spec.md": "0ad601180748a62074775bd3f2d8c67e9c7730dac859c1b58abac40137607bcc",
+    "formats/employee-agents.template.md": "33f01d0ebeabfdf68d8a0be2480f97c68d31aa499d78de6e46054fe7afea043a",
+    "formats/employee-skill.template.md": "be26344f949561ea3dbcb18900869857cb588499eb82ac09829143f06a332659",
+    ".claude/skills/ai-employee-interview/SKILL.md": "2f9259752383be4a117a82159a23060dc07ca8e718cb561f62e10475b12da4a8",
+    ".claude/skills/ai-employee-generate/SKILL.md": "10066eef7b31116e6795fae5ccb27c2b9a5741f02fa953dd8e074ade4561f24e"
+  },
+  "definition_sha256": {
+    "AGENTS.md": "5bc816177c57ace8525caa782507384d2d25dc4ff5b16be8f96ce5f060592d05",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "ac620af7df7fa24ec9e67773a8d921e981040b5d9d071c76f501b94a197fd193",
+    ".claude/skills/work-001/references/reading.md": "7dc5fb0d20063b07005493fc84320e55fbd2bb772ba2d5583acf6bf8df8cee8c"
+  },
+  "runtime_sha256": {
+    "scripts/papers.py": "444ad76fd502abcdc6f039b79bed519cbe1f4820106112acc2ba02f958212866",
+    "scripts/slips.py": "3aa858440f723f97d9071c72bda2717045c60e40aa3997f6b16039d9e305e56f",
+    "scripts/slips_view.py": "bad4b2a49963a3c605f859e96dd193ffdddce88ecd90e830887ecc48ec165447"
+  },
+  "dialogue_sha256": "266659a9c0a929f1c870f262737034402cad43c158c5885186af04b94f430239",
+  "answers_sha256": "6809a64c817d8167a88b55c4e86b201569388335dde1e93428154e0a7f0100ae",
+  "handoff_sha256": "92379c6965f2f167cfbb83c8f3813f30b9a3640eb9e90f7298b5b50fe1dc2585",
+  "normal_confirmed_count": 0,
+  "human_acceptance": false,
+  "design": "KのImpeccableは未導入。配色・比較表・印刷書式は生成担当が設計。追加導入は不要。",
+  "placement": "K外の別々の空のD/Wを利用。草稿の稼働名・自動発見は無効。相対リンク方式。",
+  "test_permission": {
+    "role": "オーナーからの委任依頼",
+    "scope": "オーナー依頼の拡張版。架空の10社のFAXと4件の電話変更を使う試験配置・実行・再発行・サンプル同梱。",
+    "human_acceptance": false,
+    "normal_production_confirmation": false
+  },
+  "prior_revision": {
+    "version": "1.0",
+    "new_version": "1.1",
+    "generated_and_preedit_sha256": {
+      "AGENTS.md": "d81cd35cb5b19f5fae8d51fa0cb6c65b7efcbd949f839b52f5ae90039913ef6f",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      ".claude/skills/work-001/SKILL.md": "d2ac94cede01199cc51e1fde04926a18b94d0ca9e4262bf62a8028b819ff8c79",
+      ".claude/skills/work-001/references/reading.md": "f60487fa7cc71244f61e1aadb7c375163c41b8825cfb44316bd8a1aa70de5dec",
+      "scripts/papers.py": "444ad76fd502abcdc6f039b79bed519cbe1f4820106112acc2ba02f958212866",
+      "scripts/slips.py": "3b73be691626af0bfab41f08e7a39aced8d347b70a47029c04b34c0928353e0f",
+      "scripts/slips_view.py": "6b4a67c879c69b0f96c0ec0d9588833b080d81f89439cedd0e9fcc2b393575b4"
+    },
+    "generated_equals_preedit": true,
+    "prior_manifest_sha256": "2b16124ea6721bcbac3ffeb6fc0311fa11ecd820516363c1ba64d79e07e668dd",
+    "changed_answer_ids": [
+      "EMP-006",
+      "EMP-013",
+      "SKL-006",
+      "SKL-007",
+      "SKL-008",
+      "GEN-006",
+      "EMP-010",
+      "SKL-011"
+    ],
+    "reason": "同じ品への再変更、二品を頼む会社の積込行、希望時刻、折り畳んだ原票照合。"
+  }
+}

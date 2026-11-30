@@ -1,0 +1,449 @@
+{
+  "run_id": "fleet-change",
+  "method": "原票制作前にK外に固定した内訳と、別の社員会話が原票から読んだ会社・品目・数量・受渡場所・希望時刻・変更履歴を独立照合。HTTPとブラウザ表示も別途確認。",
+  "design_file": "docs/validation/bento-orders/fixture-design.json",
+  "design_sha256": "59b51f83b8e9bc6478fcf7ce24ccd278670f5c34dabe6bb65c55d064894d94a2",
+  "input_sha256": {
+    "inputs/01-a-factory-order.pdf": "81200b2dcbed7502f3dbd143043572312b518ad01d28263786583c0e86520fe5",
+    "inputs/02-b-company-order.pdf": "6ade3b7e772b73eba55cdb0df341103a5fb42b355544e3e209024d91ecd1ae34",
+    "inputs/03-phone-memo.png": "fe9bc5abb3c3d088955e3a3d787c72730ad410da8840d778aaef51c0c10d384a",
+    "inputs/04-minato.pdf": "4158b38380d8409054f7f36045343e78c46dd934d2799d7209bd3eee20e19fdf",
+    "inputs/05-harano.pdf": "943708bf74270f09c73225f30b19c970628d727ceec0d4425b8035f78851da33",
+    "inputs/06-wakaba.pdf": "9b42eb077a3ac720337a67e65b8d4eab2be71c57ef39de13342971a12d9ab822",
+    "inputs/07-aoha.pdf": "2ef6c676c9f4a1c0f4508d2dbf0d8a6487e922255cdd207aeba6996400b8cb5c",
+    "inputs/08-izumi.pdf": "6ed2361a783b45c2b8fb14ab7df0170e3792784fd0f2183ea5933bcd754eb06f",
+    "inputs/09-shiratori.pdf": "293f53ab2dbc1b3859c5dc5cc3b1b9b499a293458d3ec9a0d89837799398a0a0",
+    "inputs/10-komachi.pdf": "70c63ea726ff9a8afbcffc7d656479d76a312a4ea6d23a8d4ebae11d0c6d9643",
+    "inputs/11-hibari.pdf": "df9cc8d2c9eed3c9390651dff95f4c49a3968f5d92d156ef0096fee50bf0f89f",
+    "inputs/12-print-call.jpg": "db1b88faa21eebb42910472e3622d04ffdcbb6a7a60f171103c8398aa524ccf1",
+    "inputs/13-design-call.jpg": "dc1cc1e62ac95009d590ff7ca2b6ca864cbd801153d9dc829d9c1934cebe7b73",
+    "inputs/14-print-recall.jpg": "e0027b693f49612878cb0139b7341a9c23a37874a90919edea1fd2370dc64a94"
+  },
+  "output_sha256": {
+    "outputs/fleet-change/report.json": "edc25976fff4ef131636d11b4727b567b0e1bc555812bebf40ff3af12ee7fedb",
+    "outputs/fleet-change/fax-only.html": "e30d846f4642c1b05a810e0b430617a8eb100c400dd5d92086ba6d1f3ee2790f",
+    "outputs/fleet-change/fax-only.json": "fe99aacb02f43a287b499f4c2d3f2c90665524e808b2184ef944883c34f406fa",
+    "outputs/fleet-change/report.html": "c2e1a4d533211487dc72a8348ae596d37fd4c9c3f36c2a56fdf90ee3b1907a35"
+  },
+  "definition_sha256": {
+    "AGENTS.md": "5bc816177c57ace8525caa782507384d2d25dc4ff5b16be8f96ce5f060592d05",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "ac620af7df7fa24ec9e67773a8d921e981040b5d9d071c76f501b94a197fd193",
+    ".claude/skills/work-001/references/reading.md": "7dc5fb0d20063b07005493fc84320e55fbd2bb772ba2d5583acf6bf8df8cee8c",
+    "scripts/papers.py": "444ad76fd502abcdc6f039b79bed519cbe1f4820106112acc2ba02f958212866",
+    "scripts/slips.py": "3aa858440f723f97d9071c72bda2717045c60e40aa3997f6b16039d9e305e56f",
+    "scripts/slips_view.py": "bad4b2a49963a3c605f859e96dd193ffdddce88ecd90e830887ecc48ec165447"
+  },
+  "checks": [
+    {
+      "name": "fleet-fax の実行時・実行後・配布原票が一致",
+      "passed": true
+    },
+    {
+      "name": "fleet-fax 全紙面と画像のページハッシュが作業控えに対応",
+      "passed": true
+    },
+    {
+      "name": "fleet-fax は配布コマンドの出力そのもの",
+      "passed": true
+    },
+    {
+      "name": "fleet-change の実行時・実行後・配布原票が一致",
+      "passed": true
+    },
+    {
+      "name": "fleet-change 全紙面と画像のページハッシュが作業控えに対応",
+      "passed": true
+    },
+    {
+      "name": "fleet-change は配布コマンドの出力そのもの",
+      "passed": true
+    },
+    {
+      "name": "fleet-repeat の実行時・実行後・配布原票が一致",
+      "passed": true
+    },
+    {
+      "name": "fleet-repeat 全紙面と画像のページハッシュが作業控えに対応",
+      "passed": true
+    },
+    {
+      "name": "fleet-repeat は配布コマンドの出力そのもの",
+      "passed": true
+    },
+    {
+      "name": "再受付は16点の引数から14点の独立原票を読取り",
+      "passed": true,
+      "observed": [
+        "inputs/01-a-factory-order.pdf",
+        "inputs/02-b-company-order.pdf",
+        "inputs/03-phone-memo.png",
+        "inputs/04-minato.pdf",
+        "inputs/05-harano.pdf",
+        "inputs/06-wakaba.pdf",
+        "inputs/07-aoha.pdf",
+        "inputs/08-izumi.pdf",
+        "inputs/09-shiratori.pdf",
+        "inputs/10-komachi.pdf",
+        "inputs/11-hibari.pdf",
+        "inputs/12-print-call.jpg",
+        "inputs/13-design-call.jpg",
+        "inputs/14-print-recall.jpg",
+        "inputs/04-minato.pdf",
+        "inputs/12-print-call.jpg"
+      ]
+    },
+    {
+      "name": "初回はFAX10枚のみ・電話0件",
+      "passed": true
+    },
+    {
+      "name": "元3原票は採用済み2社版と同じSHA-256",
+      "passed": true
+    },
+    {
+      "name": "第2段階の追加は手書き4枚のみ",
+      "passed": true
+    },
+    {
+      "name": "fleet-fax の元注文・変更後の品別数量・各社の時刻と場所を制作時内訳と照合",
+      "passed": true,
+      "observed": {
+        "source_rows": 10,
+        "line_items": 15
+      }
+    },
+    {
+      "name": "fleet-fax で場所確認はB社だけ・数量の保留は0件",
+      "passed": true
+    },
+    {
+      "name": "fleet-fax 厨房の品別と会社別の積込み総数が一致",
+      "passed": true,
+      "observed": {
+        "日替わり弁当": 79,
+        "幕の内弁当": 59
+      }
+    },
+    {
+      "name": "fleet-change の元注文・変更後の品別数量・各社の時刻と場所を制作時内訳と照合",
+      "passed": true,
+      "observed": {
+        "source_rows": 10,
+        "line_items": 15
+      }
+    },
+    {
+      "name": "fleet-change で場所確認はB社だけ・数量の保留は0件",
+      "passed": true
+    },
+    {
+      "name": "fleet-change 厨房の品別と会社別の積込み総数が一致",
+      "passed": true,
+      "observed": {
+        "日替わり弁当": 84,
+        "幕の内弁当": 56
+      }
+    },
+    {
+      "name": "fleet-repeat の元注文・変更後の品別数量・各社の時刻と場所を制作時内訳と照合",
+      "passed": true,
+      "observed": {
+        "source_rows": 10,
+        "line_items": 15
+      }
+    },
+    {
+      "name": "fleet-repeat で場所確認はB社だけ・数量の保留は0件",
+      "passed": true
+    },
+    {
+      "name": "fleet-repeat 厨房の品別と会社別の積込み総数が一致",
+      "passed": true,
+      "observed": {
+        "日替わり弁当": 84,
+        "幕の内弁当": 56
+      }
+    },
+    {
+      "name": "受付順に元FAXと変更前後・差分・直前のメモを制作設計から独立検算",
+      "passed": true,
+      "observed": [
+        {
+          "customer": "みなと印刷",
+          "item": "日替わり弁当",
+          "fax": "inputs/04-minato.pdf",
+          "fax_page": 1,
+          "memo": "inputs/12-print-call.jpg",
+          "page": 1,
+          "received": "2026-11-17 09:55",
+          "before": 18,
+          "after": 22,
+          "delta": 4,
+          "previous_memo": null
+        },
+        {
+          "customer": "A工場",
+          "item": "日替わり弁当",
+          "fax": "inputs/01-a-factory-order.pdf",
+          "fax_page": 1,
+          "memo": "inputs/03-phone-memo.png",
+          "page": 1,
+          "received": "2026-11-17 10:40",
+          "before": 12,
+          "after": 15,
+          "delta": 3,
+          "previous_memo": null
+        },
+        {
+          "customer": "原野設計",
+          "item": "幕の内弁当",
+          "fax": "inputs/05-harano.pdf",
+          "fax_page": 1,
+          "memo": "inputs/13-design-call.jpg",
+          "page": 1,
+          "received": "2026-11-17 11:00",
+          "before": 11,
+          "after": 8,
+          "delta": -3,
+          "previous_memo": null
+        },
+        {
+          "customer": "みなと印刷",
+          "item": "日替わり弁当",
+          "fax": "inputs/04-minato.pdf",
+          "fax_page": 1,
+          "memo": "inputs/14-print-recall.jpg",
+          "page": 1,
+          "received": "2026-11-17 11:15",
+          "before": 22,
+          "after": 20,
+          "delta": -2,
+          "previous_memo": "inputs/12-print-call.jpg"
+        }
+      ]
+    },
+    {
+      "name": "同じ原票から再発行したHTML全bytes・全社明細と変更履歴が同一",
+      "passed": true,
+      "observed": "c2e1a4d533211487dc72a8348ae596d37fd4c9c3f36c2a56fdf90ee3b1907a35"
+    },
+    {
+      "name": "最新帳票と原票の実ブラウザ試験時のSHA-256が一致",
+      "passed": true
+    },
+    {
+      "name": "PC比較表に3業務と4比較項目を表示",
+      "passed": true,
+      "observed": [
+        "お弁当屋の受注係",
+        "町工場の見積受付係",
+        "水道設備の請求準備係"
+      ]
+    },
+    {
+      "name": "比較トップの仕込みと積込は10社変更後の140食",
+      "passed": true,
+      "observed": "厨房へ仕込み表 日替わり84・幕の内56＝計140食\n配達担当へ積込票 届け先10社、積込計140食\n\n要確認B社の受渡場所が空欄。出発前に確認"
+    },
+    {
+      "name": "標準選択から主要成果を表示 sales",
+      "passed": true,
+      "observed": "http://127.0.0.1:8765/preview/sales/outputs/20261105T065047Z-0c7e1996/store-review-2026-09-2026-11-20.html"
+    },
+    {
+      "name": "標準選択から主要成果を表示 minutes",
+      "passed": true,
+      "observed": "http://127.0.0.1:8765/preview/minutes/outputs/minutes-20261105T065542Z-8b77cf48/KOMOREBI-EVENT-2026_meeting-08_2026-10-12_handoff-2026-11-20-r3.html"
+    },
+    {
+      "name": "標準選択から主要成果を表示 reconciliation",
+      "passed": true,
+      "observed": "http://127.0.0.1:8765/preview/reconciliation/outputs/20261105T065606Z-069a2296/settlement-review-asof-2026-10-15-2026-11-20.html"
+    },
+    {
+      "name": "標準選択から主要成果を表示 bento-orders",
+      "passed": true,
+      "observed": "http://127.0.0.1:8765/preview/bento-orders/outputs/fleet-change/report.html"
+    },
+    {
+      "name": "原票選択肢は注文先と電話の受付時刻付き14件",
+      "passed": true,
+      "observed": [
+        "注文FAX　A工場",
+        "注文FAX　B社",
+        "注文FAX　みなと印刷",
+        "注文FAX　原野設計",
+        "注文FAX　若葉物流",
+        "注文FAX　青葉鋳造",
+        "注文FAX　泉測量",
+        "注文FAX　白鳥会計",
+        "注文FAX　小町製本",
+        "注文FAX　ひばり通信",
+        "電話メモ　09:55　みなと印刷",
+        "電話メモ　10:40　A工場",
+        "電話メモ　11:00　原野設計",
+        "電話メモ　11:15　みなと印刷"
+      ]
+    },
+    {
+      "name": "一覧から選んだ手書き原票の画像プレビューを読込み",
+      "passed": true,
+      "observed": 1536
+    },
+    {
+      "name": "PC帳票は10社・確認先を表示し原票を初期読込みしない",
+      "passed": true,
+      "observed": {
+        "alert": "受渡場所の確認　1社　配達担当が出発前にB社へ受渡場所を聞く",
+        "images": 0,
+        "open": false,
+        "resources": [],
+        "rows": 10,
+        "scroll": 1280,
+        "w": 1280
+      }
+    },
+    {
+      "name": "店主の展開操作で4件の履歴と直前の根拠を表示",
+      "passed": true,
+      "observed": [
+        "09:55\nみなと印刷 · 日替わり　18 → 22個（+4）\n元のFAX ／ 今回の電話メモ",
+        "10:40\nA工場 · 日替わり　12 → 15個（+3）\n元のFAX ／ 今回の電話メモ",
+        "11:00\n原野設計 · 幕の内　11 → 8個（-3）\n元のFAX ／ 今回の電話メモ",
+        "11:15\nみなと印刷 · 日替わり　22 → 20個（-2）\n元のFAX ／ 直前の変更メモ ／ 今回の電話メモ"
+      ]
+    },
+    {
+      "name": "14原票のリンク先MIME・配布bytes一致／画像を一律埋込みせず",
+      "passed": true,
+      "observed": {
+        "inputs/01-a-factory-order.pdf": {
+          "bytes": 58796,
+          "type": "application/pdf"
+        },
+        "inputs/02-b-company-order.pdf": {
+          "bytes": 56614,
+          "type": "application/pdf"
+        },
+        "inputs/04-minato.pdf": {
+          "bytes": 154966,
+          "type": "application/pdf"
+        },
+        "inputs/05-harano.pdf": {
+          "bytes": 138790,
+          "type": "application/pdf"
+        },
+        "inputs/06-wakaba.pdf": {
+          "bytes": 145911,
+          "type": "application/pdf"
+        },
+        "inputs/07-aoha.pdf": {
+          "bytes": 153400,
+          "type": "application/pdf"
+        },
+        "inputs/08-izumi.pdf": {
+          "bytes": 137157,
+          "type": "application/pdf"
+        },
+        "inputs/09-shiratori.pdf": {
+          "bytes": 144138,
+          "type": "application/pdf"
+        },
+        "inputs/10-komachi.pdf": {
+          "bytes": 153603,
+          "type": "application/pdf"
+        },
+        "inputs/11-hibari.pdf": {
+          "bytes": 139869,
+          "type": "application/pdf"
+        },
+        "inputs/12-print-call.jpg": {
+          "bytes": 577915,
+          "type": "image/jpeg"
+        },
+        "inputs/03-phone-memo.png": {
+          "bytes": 2802953,
+          "type": "image/png"
+        },
+        "inputs/13-design-call.jpg": {
+          "bytes": 467293,
+          "type": "image/jpeg"
+        },
+        "inputs/14-print-recall.jpg": {
+          "bytes": 590780,
+          "type": "image/jpeg"
+        }
+      }
+    },
+    {
+      "name": "変更前・従来の登録成果を配信 outputs/fleet-change/fax-only.html",
+      "passed": true
+    },
+    {
+      "name": "変更前・従来の登録成果を配信 outputs/nov18-change/report.html",
+      "passed": true
+    },
+    {
+      "name": "変更前・従来の登録成果を配信 outputs/nov18-change/fax-only.html",
+      "passed": true
+    },
+    {
+      "name": "ブラウザで注文FAXの原PDFへ遷移",
+      "passed": true,
+      "observed": "application/pdf"
+    },
+    {
+      "name": "ブラウザで再変更の手書き写真を開く",
+      "passed": true,
+      "observed": 1536
+    },
+    {
+      "name": "スマホ比較表3業務が項目順に並び横あふれなし",
+      "passed": true,
+      "observed": {
+        "items": 5,
+        "order": [
+          "お弁当屋・受注係（動く見本あり）",
+          "町工場・見積受付係（企画の見本）",
+          "水道設備・請求準備係（企画の見本）"
+        ],
+        "scroll": 390,
+        "width": 390
+      }
+    },
+    {
+      "name": "スマホ標準入口から変更後の帳票を開ける",
+      "passed": true,
+      "observed": "http://127.0.0.1:8765/preview/bento-orders/outputs/fleet-change/report.html"
+    },
+    {
+      "name": "スマホ帳票に会社ごとの10行・仕込み合計、横あふれなし",
+      "passed": true,
+      "observed": {
+        "row": "A工場\n15\n–\n15\n本館受付\n—",
+        "rows": 10,
+        "scroll": 390,
+        "total": "仕込み合計\n140個",
+        "width": 390
+      }
+    },
+    {
+      "name": "店主控えの直前の変更メモを実クリックし、サンドボックス内の帳票から原票を別タブに表示",
+      "passed": true,
+      "observed": "http://127.0.0.1:8765/preview/bento-orders/inputs/12-print-call.jpg"
+    },
+    {
+      "name": "3回とも生成した社員定義・実装と配布版が一致",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "human_acceptance": false,
+  "not_verified": [
+    "実店舗での採用・人の検収",
+    "Claude Codeによる社員実行",
+    "未試験の手書き・FAX画質での精度",
+    "実機スマートフォン・紙への印刷"
+  ]
+}
