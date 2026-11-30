@@ -1,0 +1,221 @@
+{
+  "run_id": "intake",
+  "human_acceptance": false,
+  "parameters": {
+    "sources": [
+      "inputs/request.txt",
+      "inputs/K-17-B.pdf",
+      "inputs/quotation.xlsx",
+      "inputs/order-traveler.pdf"
+    ]
+  },
+  "input_sha256": {
+    "inputs/request.txt": "9ebd2abca5b2ca6e37da97f738631abe90a6f64bc6d418af2d618f27ff78dc61",
+    "inputs/K-17-B.pdf": "2a50520c1296fad7450fb60d1e7a16240c2251ee8a8a4f35a851ddbe97cabbe8",
+    "inputs/quotation.xlsx": "15dc63ed87a19fc11f63ca8459f3147dd30f956c1832bf6ed6a9530103d16f47",
+    "inputs/order-traveler.pdf": "b8cca7f6ab0735bfb7097821332f01f98b4cce74d6453d1a8e3d4584a5389aab"
+  },
+  "definition_sha256": {
+    "AGENTS.md": "2793d60e7418e564ab19cfc1dad80d76980a48af83b091932774a40ae300123f",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "61db429fd2fe4b341fe5c2346e1ffef42bffbb7271a022f02dd8249f634f2295",
+    ".claude/skills/work-001/references/issue.md": "9a803091e7a50c2b4632e91a3c5a95bf7e5d35408e6b58e930970731df64d2be",
+    "scripts/issue.py": "d54c3f2855a30db9a27f0fb32e678730c5c8b2f43ecdde8d666801be846aab18"
+  },
+  "sources": [
+    "inputs/request.txt",
+    "inputs/K-17-B.pdf",
+    "inputs/quotation.xlsx",
+    "inputs/order-traveler.pdf"
+  ],
+  "source_labels": {
+    "inputs/request.txt": "依頼メール",
+    "inputs/K-17-B.pdf": "添付図B版",
+    "inputs/quotation.xlsx": "前回見積",
+    "inputs/order-traveler.pdf": "製作指示控え"
+  },
+  "subject": "取付金具 K-17｜再見積条件",
+  "next_action": "20個から50個へ（＋30個）。前回使用図はA版、今回の添付図はB版。受付は水野様に仕上げを、社内の製作担当・田辺にA版図面を照会する。社長は仕上げの回答と図面の照合結果を受けて見積条件を判断する。",
+  "rows": [
+    {
+      "item": "見積数量",
+      "previous": "20個",
+      "current": "50個",
+      "action": "＋30個。今回は50個で見積。",
+      "status": "差あり",
+      "evidence": [
+        [
+          "inputs/quotation.xlsx",
+          "御見積書 A9:D10（図番・数量）"
+        ],
+        [
+          "inputs/request.txt",
+          "本文11行目"
+        ]
+      ]
+    },
+    {
+      "item": "仕上げ",
+      "previous": "亜鉛めっき（前回見積）",
+      "current": "仕上げ欄は空欄",
+      "action": "受付から水野様へ、今回の表面処理の有無と内容を確認。",
+      "status": "要確認",
+      "evidence": [
+        [
+          "inputs/K-17-B.pdf",
+          "1頁 表題欄「仕上げ」"
+        ],
+        [
+          "inputs/quotation.xlsx",
+          "御見積書 C9:C10"
+        ],
+        [
+          "inputs/request.txt",
+          "本文10～12行目"
+        ]
+      ]
+    },
+    {
+      "item": "図番・版",
+      "previous": "K-17 A版で製作完了。受注 S-260721、控え番号 製図 26-071。",
+      "current": "K-17 B版（2026年11月27日発行）",
+      "action": "A版からB版へ。図面差分は未確認。受付が製作担当・田辺からA版の控えを取り寄せる。",
+      "status": "差あり",
+      "evidence": [
+        [
+          "inputs/order-traveler.pdf",
+          "1頁 受注番号・対応見積・使用図面・完了記入"
+        ],
+        [
+          "inputs/quotation.xlsx",
+          "御見積書 D4（M-260710）"
+        ],
+        [
+          "inputs/request.txt",
+          "添付名・本文11～12行目"
+        ],
+        [
+          "inputs/K-17-B.pdf",
+          "1頁 表題欄「図番」「改訂」「発行日」"
+        ]
+      ]
+    },
+    {
+      "item": "板厚",
+      "previous": "未確認（A版図面未入手）",
+      "current": "2.0 mm",
+      "action": "厚さの差は未確認。受付がA版入手後に照合。",
+      "status": "未確認",
+      "evidence": [
+        [
+          "inputs/K-17-B.pdf",
+          "1頁 表題欄「板厚 (mm)」・側面図"
+        ],
+        [
+          "inputs/order-traveler.pdf",
+          "1頁 使用図面・完了記入"
+        ]
+      ]
+    },
+    {
+      "item": "材質・外形・穴・加工注記",
+      "previous": "未確認（A版図面未入手）",
+      "current": "SPCC、外形80 × 40 mm。φ6.5 mmの貫通穴4か所。穴中心間は横60 × 縦20 mm、左端から左列・下端から下段の中心まで各10 mm。切断端面のバリを除去。",
+      "action": "各仕様の差は未確認。受付がA版入手後に照合。",
+      "status": "未確認",
+      "evidence": [
+        [
+          "inputs/K-17-B.pdf",
+          "1頁 表題欄「材質」「単位」・正面図・加工注記1、2"
+        ],
+        [
+          "inputs/order-traveler.pdf",
+          "1頁 使用図面・完了記入"
+        ]
+      ]
+    }
+  ],
+  "email": "件名：取付金具 K-17（B版・50個）再見積の仕上げについて\n\n凪野機械株式会社　調達課\n水野 葵 様\n\nいつもお世話になっております。汐路板金の小川です。\n取付金具 K-17の再見積をご依頼いただき、ありがとうございます。\n\n添付いただいたB版図面の仕上げ欄が空欄でした。前回のお見積りでは亜鉛めっきでした。\n今回の50個も亜鉛めっきをご希望か、別の処理をご指定か、または処理なしでよいか、お知らせいただけますでしょうか。\n\nよろしくお願いいたします。\n\n汐路板金　受付\n小川",
+  "procedure": {
+    "employee": "汐路板金の見積受付係",
+    "requester": "受付",
+    "reviewer": "社長",
+    "discovered_skill": "work-001（見積受付）",
+    "discovery_path": ".agents/skills/work-001",
+    "selected": ".claude/skills/work-001/SKILL.md",
+    "version": "1.1",
+    "reference": ".claude/skills/work-001/references/issue.md",
+    "publisher": "scripts/issue.py",
+    "policies": [
+      "AGENTS.md",
+      "records/definition.md"
+    ],
+    "discovery_check": "社員内の相対リンクから正本へ解決し、内容一致を確認。"
+  },
+  "source_review": [
+    {
+      "source": "inputs/request.txt",
+      "location": "1～5、7、9～15行目",
+      "finding": "11月30日受信。凪野機械株式会社 調達課 水野 葵様から汐路板金 受付 小川宛て。K-17を50個で再見積。添付指定はK-17-B.pdf（1ページ）。「前と同じK-17」は仕上げの指定として扱わない。"
+    },
+    {
+      "source": "inputs/quotation.xlsx",
+      "location": "御見積書 A1、A3:D5、A9:F10、A13:A14",
+      "method": "標準ランタイムのopenpyxlで実ブックを読取り専用で開き、全シートと行見出しを確認。",
+      "finding": "2026年7月10日発行、M-260710。A10=K-17、B10=取付金具、C10=亜鉛めっき、D10=20個。E10の840円/個・一括製作／一括納入・有効期間30日間は前回見積の条件。今回の値決め・商条件は社長判断。"
+    },
+    {
+      "source": "inputs/order-traveler.pdf",
+      "location": "1/1頁 受注番号・品名／図番・対応見積・製作に使用した図面・完了記入",
+      "method": "全ページを画像で目視し、番号・使用版・完了記入を拡大確認。",
+      "finding": "受注番号S-260721、対応見積M-260710。製作担当・田辺が7月24日にK-17 A版（控え番号 製図 26-071）による製作完了を記入。今回の原票一覧にこの図面はない。"
+    },
+    {
+      "source": "inputs/K-17-B.pdf",
+      "location": "1/1頁 表題欄、正面図、側面図、加工注記",
+      "method": "全ページを画像で目視し、表題欄を拡大確認。寸法は図面の記入値を使用。",
+      "finding": "取付金具、K-17、改訂B、2026.11.27発行、単位mm、SPCC、板厚2.0、仕上げ欄空欄。外形80×40、4-φ6.5貫通、穴ピッチ60×20、左・下の端距離各10。注記1は全穴貫通、注記2は切断端面のバリ除去。"
+    }
+  ],
+  "pending": [
+    {
+      "owner": "受付 → 凪野機械株式会社 調達課 水野 葵様",
+      "question": "B版50個の表面処理の有無・内容",
+      "reason": "B版の仕上げ欄は空欄。依頼本文に処理指定なし。",
+      "state": "メール案作成・未送信、回答未確認"
+    },
+    {
+      "owner": "受付 → 社内製作担当・田辺",
+      "question": "受注S-260721で使用したK-17 A版、製図 26-071の控えの所在",
+      "reason": "A版図面未入手のため前回の図面仕様と図面差分は未確認。",
+      "resume": "入手した図面の図番・版・控え番号を完了記録と突合し、板厚・材質・外形・穴・仕上げ・注記を比較して新しい実行名で発行。"
+    },
+    {
+      "owner": "社長",
+      "question": "比較表とメール案の検収。見積条件・値決めの判断。",
+      "state": "検収待ち"
+    }
+  ],
+  "self_check": [
+    {
+      "section": "照合範囲",
+      "result": "inputs/の全4点と照合対象が一致。原票のSHA-256は読取り開始時と発行前で一致。"
+    },
+    {
+      "section": "表の冒頭・見積数量",
+      "result": "前回見積の対象行と依頼本文を再読し、50個－20個＝＋30個を検算。"
+    },
+    {
+      "section": "図番・版、板厚、材質・外形・穴・加工注記",
+      "result": "両PDFの全頁画像と表題欄・各図・完了欄を照合。前回使用版と今回版を特定。A版図面の欠落により板厚等の差を保留し、今回の明記値を掲載。"
+    },
+    {
+      "section": "仕上げ・メール案",
+      "result": "先方への照会はB版の仕上げ欄が空欄であることに対応する1件。C10の亜鉛めっきは前回見積の値。宛名・図番・版・数量・署名を照合し、社内照会・値付け・受注の約束を含まないことを確認。"
+    },
+    {
+      "section": "引継ぎ",
+      "result": "A版入手を受付から社内製作担当へ、仕上げ確認を受付から得意先へ割り当て。人の検収・先方の回答はいずれも未確認。"
+    }
+  ]
+}

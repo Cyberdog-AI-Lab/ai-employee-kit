@@ -1,0 +1,14 @@
+{
+  "type": "発行器のローカル再読試験",
+  "same_run_refused": true,
+  "prior_outputs_unchanged": {
+    "report.json": "ed53aab2a522178217b7ca83be3936af098d63826bb40d155bfb564b3fa07486",
+    "transfer.xlsx": "b867206c1c9cbbb63993ce155acba3db504359647160535bef0969533702bd6b",
+    "foreman.txt": "df0061c90562c6df4fe270248c9398ad96d94c00bb2771be2d5d6259091155df"
+  },
+  "daily_rows_supplied": 8,
+  "daily_rows_after": 4,
+  "results_identical": true,
+  "total": 18000,
+  "report_sha256": "9e99b775d7c34b48c2500f0cc66f37a3507a69f2b4bee25ec12797b7f1a475cf"
+}

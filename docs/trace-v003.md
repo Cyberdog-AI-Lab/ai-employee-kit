@@ -1,6 +1,6 @@
 # 逐次ヒアリング版の記録契約
 
-この文書は表示・配布の機械的な対応を定義します。回答や業務条件を追加するものではありません。従来の`traceability.schema`を持たない版は従来の検査を継続します。今回版は`sequential-interview-v003`を明記し、不明なschemaは拒否します。
+この文書は旧形式 `sequential-interview-v003` の互換検査の仕様です。現行3社員の検査は[検証範囲](validation.md)に記載しています。回答や業務条件を追加するものではありません。従来の`traceability.schema`を持たない版は従来の検査を継続します。今回版は`sequential-interview-v003`を明記し、不明なschemaは拒否します。
 
 原対話は別のnativeセッションの聞き手AI・回答者AIが実際に往復した模擬記録です。`turns`、`entries`、直接hashを持つ引継ぎ記録は、それぞれ生成元のbytesを保持します。生成担当が作った表示用の`utterances`等を原対話に読み替えません。通常confirmedは0、人の検収はfalseです。
 

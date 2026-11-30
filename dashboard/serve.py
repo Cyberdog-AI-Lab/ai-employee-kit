@@ -12,7 +12,13 @@ import re
 import stat
 from urllib.parse import quote, unquote, urlsplit
 
-CASES = ('sales', 'minutes', 'reconciliation', 'bento-orders')
+if __package__:
+    from . import billing_preview
+else:
+    import billing_preview
+
+CASES = ('bento-orders', 'metal-quotes', 'plumbing-billing')
+XLSX_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
 PAPER_TYPES = {'.pdf': 'application/pdf', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'}
 ASSETS = Path(__file__).resolve().parent
 STATIC = {'/': 'index.html', '/index.html': 'index.html', '/app.js': 'app.js', '/source-pages.js': 'source-pages.js', '/styles.css': 'styles.css', '/markdown-view.js': 'markdown-view.js', '/vendor/markdown-it.min.js': 'vendor/markdown-it.min.js'}
@@ -134,8 +140,9 @@ def manifest(kit, case):
             raise ValueError('最新実行の外を参照しています。')
     if nested and (run.get('report_path') not in outputs or (PurePosixPath(run['report_path']).suffix!='.json' if regenerated else PurePosixPath(run['report_path']).name!='report.json')):
         raise ValueError('最新レポートが成果一覧にありません。')
-    if 'primary_output' in run and (run['primary_output'] not in outputs or PurePosixPath(run['primary_output']).suffix!='.html'):
-        raise ValueError('主要成果が登録済みHTMLではありません。')
+    primary_suffix = '.xlsx' if run.get('layout') == 'billing-workbook' else '.html'
+    if 'primary_output' in run and (run['primary_output'] not in outputs or PurePosixPath(run['primary_output']).suffix != primary_suffix):
+        raise ValueError('主要成果の登録と形式を確認してください。')
     intro = data.get('introductory_run')
     if intro is not None:
         old_id = intro['id']
@@ -276,20 +283,23 @@ def catalog(kit):
                         info = p.stat()
                         paper = (group == 'inputs' and name in data.get('input_sha256', {})
                                  and p.suffix.lower() in PAPER_TYPES)
-                        linked = (data['latest_run'].get('layout') == 'linked-order-slips'
+                        linked = (data['latest_run'].get('layout') in ('linked-order-slips', 'quote-comparison')
                                   and name in data['latest_run']['output_sha256'] and p.suffix == '.html')
-                        label = data.get('input_labels', {}).get(name)
+                        billing = (data['latest_run'].get('layout') == 'billing-workbook'
+                                   and ((group == 'inputs' and p.suffix == '.xlsx') or
+                                        (group == 'outputs' and p.suffix in {'.xlsx', '.txt'})))
+                        label = data.get('input_labels', {}).get(name) or data.get('output_labels', {}).get(name)
                         intro = data.get('introductory_run', {})
                         if name in intro.get('output_sha256', {}):
                             label = f"{intro['label']} ／ {p.name}"
                         files.append({'path': name, 'group': group, 'name': p.name,
                                       'label': label, 'paper_type': PAPER_TYPES[p.suffix.lower()] if paper else None,
-                                      'links_to_papers': linked,
+                                      'links_to_papers': linked or billing,
                                       'size': info.st_size, 'modified': info.st_mtime,
                                       'text': p.suffix.lower() in TEXT_TYPES,
                                       'source_url': endpoint('source', case, name),
                                       'download_url': endpoint('download', case, name),
-                                      'preview_url': endpoint('preview', case, name) if paper or (group == 'outputs' and p.suffix == '.html') else None})
+                                      'preview_url': endpoint('preview', case, name) if paper or billing or (group == 'outputs' and p.suffix == '.html') else None})
                     except (OSError, ValueError, RuntimeError) as exc:
                         problems.append(f'{name}: {public_error(exc)}')
             connections = []
@@ -372,11 +382,29 @@ class Handler(BaseHTTPRequestHandler):
                         if hashlib.sha256(body).hexdigest() != data['input_sha256'][name]:
                             raise ValueError('原票が登録時の内容と一致しません。')
                         self.send_bytes(200, body, PAPER_TYPES[p.suffix.lower()])
-                    elif (data['latest_run'].get('layout') == 'linked-order-slips' and p.suffix == '.html'
+                    elif (data['latest_run'].get('layout') == 'billing-workbook'
+                          and ((p.suffix == '.xlsx' and name in data['input_sha256'])
+                               or (p.suffix in {'.xlsx', '.txt'} and name in data['latest_run']['output_sha256']))):
+                        expected = {**data['input_sha256'], **data['latest_run']['output_sha256']}[name]
+                        if hashlib.sha256(body).hexdigest() != expected:
+                            raise ValueError('帳票が登録時の内容と一致しません。')
+                        label = {**data.get('input_labels', {}), **data.get('output_labels', {})}.get(name, p.name)
+                        self.send_bytes(200, billing_preview.preview(body, p.name, label, endpoint('download', case, name)),
+                                        'text/html; charset=utf-8', policy="sandbox allow-downloads; default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'")
+                    elif (data['latest_run'].get('layout') == 'quote-comparison' and name in data['input_sha256']
+                          and p.suffix in {'.txt', '.xlsx'}):
+                        if hashlib.sha256(body).hexdigest() != data['input_sha256'][name]:
+                            raise ValueError('原票が登録時の内容と一致しません。')
+                        if p.suffix == '.xlsx':
+                            self.send_bytes(200, body, XLSX_TYPE, filename=p.name)
+                        else:
+                            self.send_bytes(200, body, 'text/plain; charset=utf-8')
+                    elif (data['latest_run'].get('layout') in ('linked-order-slips', 'quote-comparison') and p.suffix == '.html'
                           and name in data['latest_run']['output_sha256']):
                         if hashlib.sha256(body).hexdigest() != data['latest_run']['output_sha256'][name]:
                             raise ValueError('帳票が登録時の内容と一致しません。')
-                        self.send_bytes(200, body, 'text/html; charset=utf-8', policy="sandbox allow-popups allow-popups-to-escape-sandbox; default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'")
+                        downloads = ' allow-downloads' if data['latest_run'].get('layout') == 'quote-comparison' else ''
+                        self.send_bytes(200, body, 'text/html; charset=utf-8', policy=f"sandbox allow-popups allow-popups-to-escape-sandbox{downloads}; default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'")
                     elif sequential and registered_text:
                         # Relative report links keep their original bytes and
                         # path, but input/text files never become executable HTML.
@@ -391,7 +419,7 @@ class Handler(BaseHTTPRequestHandler):
                     else:
                         raise ValueError('登録済みの成果HTML・資料テキストだけを表示できます。')
                 elif kind == 'download':
-                    self.send_bytes(200, body, 'application/octet-stream', filename=p.name)
+                    self.send_bytes(200, body, XLSX_TYPE if p.suffix == '.xlsx' else 'application/octet-stream', filename=p.name)
                 else:
                     if p.suffix.lower() not in TEXT_TYPES:
                         raise ValueError('この形式はダウンロードして確認してください。')

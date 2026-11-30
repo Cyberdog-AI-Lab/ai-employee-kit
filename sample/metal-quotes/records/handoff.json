@@ -1,0 +1,28 @@
+{
+  "version": "1.1",
+  "skill_key": "001",
+  "files": {
+    "answers.json": "afc2afc415552638e01d6e0f67a10fc79dd8dcd3ca42b04e5dfa54d1f7931035",
+    "dialogue.json": "a5333de86c78a23c444197c3697f06bab292adb2b1cd81a0805c89fa7223fb0f",
+    "interview.md": "8da0d5d392f3c82f0aada5840359955067a1ae598c5ae0d0fa9b25b606d9c7e0"
+  },
+  "open": [
+    "通常利用の確定回答なし。人の検収は未実施。"
+  ],
+  "scope": {
+    "scope": "オーナー依頼に基づく架空試験用の聞き取り・生成・配置・原資料での実行・欠落試験・配布。",
+    "human_acceptance": false,
+    "normal_production_confirmation": false
+  },
+  "drafts": {
+    "employee-agents.draft.md": "AGENTS.md",
+    "employee-skill.draft.md": ".claude/skills/work-001/SKILL.md",
+    "claude.draft.md": "CLAUDE.md",
+    "definition.draft.md": "records/definition.md"
+  },
+  "derivations": [
+    "仕事001からwork-001とSkill正本の位置を導出",
+    "EMP-004から各定義へ相対リンク",
+    "EMP-004とSKL-007から出力先と書式を導出"
+  ]
+}

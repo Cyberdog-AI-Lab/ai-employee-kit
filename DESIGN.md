@@ -115,7 +115,7 @@ components:
 
 # Design System: AI社員の仕事案内 v004
 
-以下は11月5日時点の画面の記録。11月20日改訂のダッシュボードは、3件の仕事選択と、概要から成果までを縦に読む本文で構成する。資料と会話の詳細は本文内で展開する。[現行の閲覧手順](dashboard/README.md)
+以下は11月5日時点の主画面のデザイン記録。現在は、お弁当・町工場・水道設備の3業務を比較表から選べます。[現行の閲覧手順](dashboard/README.md)
 
 ## Overview
 
@@ -132,9 +132,9 @@ components:
 - 平坦な色面、細い罫線、小さな操作部の角丸。
 - 狭い画面でも状態説明と原文への入口を保つ。
 
-この文書のfrontmatterと部品見本は、主案内画面の現行実装を正本とする。数値は `dashboard/styles.css` からの抽出名であり、未実装のCSS変数を追加する契約ではない。3つの成果画面は同じ世界観を継承するが、本文書体、罫線、状態色、操作色、余白、ブレークポイントをそれぞれのnative rendererに持つ。以下で適用範囲を分ける。
+この文書のfrontmatterと部品見本は、主案内画面の現行実装を正本とする。数値は `dashboard/styles.css` からの抽出名であり、未実装のCSS変数を追加する契約ではない。
 
-確認元は [主画面CSS](dashboard/styles.css)、[HTML](dashboard/index.html)、[動作](dashboard/app.js)、各社員の同梱成果CSS／HTML。業務の数値・出所・回答状態はこの文書化で変更していない。3件の `sample.json` の `human_acceptance` はfalseのまま。仕上げのship判定は記録された3指摘の解消範囲に限られ、包括的な人の承認ではない。
+確認元は [主画面CSS](dashboard/styles.css)、[HTML](dashboard/index.html)、[動作](dashboard/app.js)。業務の数値・出所・回答状態はこの文書化で変更していない。3件の `sample.json` の `human_acceptance` はfalseのまま。仕上げのship判定は記録された3指摘の解消範囲に限られ、包括的な人の承認ではない。
 
 ## Colors
 
@@ -159,7 +159,6 @@ components:
 
 **The 色と文の併記 Rule.** 保留や確認待ちは色だけで示さず、現在の状態を文として表示する。
 
-成果3件はインク、紙面、赤茶、補助面を共有する。罫線はsales `#c2ccc8`、minutes `#bdc9c7`、reconciliation `#c8cdca`、保留面はsales／reconciliation `#f5e9be`、minutes `#f7e8d6`。これらを主画面の `line` や `state-bg` と同じ値として記録しない。実装に色階調の尺度はないため、sidecarに合成したtonal rampは収録しない。
 
 ## Typography
 
@@ -181,9 +180,7 @@ components:
 
 **The 和文見出し Rule.** 表示見出しには同梱のNoto Sans JPを使い、意味の切れ目と読み順を保つ。原文表示の等幅書体は別用途として扱う。
 
-成果の表示書体は各rendererにdata URLで埋め込まれている。salesはh1–h3・ブランド・質問見出し・詳細見出し、minutesはh1–h6・ブランド、reconciliationはh1–h3へNoto Sans JPを適用する。本文は各成果でHiragino／Yu Gothic／Meiryo等のplatform stackを維持しており、主画面の全体適用と同一ではない。
 
-成果h1はsales／minutes（2.875rem）、reconciliation（46px）。小画面は概ね（32px相当）。line-heightはsales（1.4、最狭幅1.45）、minutes（1.5）、reconciliation（1.45）。reconciliationの見出しは意味単位のinline-blockで折り返す。残存差として同成果の案内帯 `strong` はplatform書体であり、将来の表示書体の規則には採用しない。この文書化では修正していない。
 
 ## Layout
 
@@ -193,7 +190,6 @@ components:
 
 記録を探す領域は資料一覧（260px）と本文の二列、1100px以下で一覧（220px）、760px以下で一列。幅のある表は領域内で横スクロールする。原文・Markdownは読み取り領域に高さ制限を持ち、文書全体の幅を押し広げない。余白はfrontmatterに収録した実測の複数段を使い、未実装の一定倍率スケールは設けない。
 
-成果の独自寸法: salesは最大幅（1220px）、左右合計（80px）を差し引くcontainerと（950px／640px）の切替。minutesはmain最大幅（1280px）、通常padding（40px 40px 64px）、切替（850px／560px）。reconciliationは最大幅（1400px）、通常padding（38px 60px 72px）、切替（1000px／700px）。表と操作の密度に合わせた差であり、主画面の切替値に統一しない。
 
 ## Elevation & Depth
 
@@ -205,7 +201,7 @@ components:
 
 ## Shapes
 
-主画面は直線を基本にする。仕事の選択、成果面、工程の区切りは四角い輪郭を保つ。主操作・表示モードの外枠は `rounded.action`、入力・補助操作・表示モードの選択部は `rounded.control`。成果側も操作部は小さな角丸を使うが、状態ラベルはreconciliation（2px）、minutes（3px）、salesは角丸指定なしである。状態ラベルを丸いピルへ置き換える規則はない。
+主画面は直線を基本にする。仕事の選択、成果面、工程の区切りは四角い輪郭を保つ。主操作・表示モードの外枠は `rounded.action`、入力・補助操作・表示モードの選択部は `rounded.control`。状態ラベルを丸いピルへ置き換える規則はない。
 
 ## Components
 
@@ -219,7 +215,6 @@ sidecarは主画面から抽出した10部品の自己完結HTML/CSS見本。CSS
 
 文字リンク型は下線と `button-text` の余白、hoverは赤茶。補助操作は `button-quiet` に細い枠（#8aa39e）を加え、選択時はインク色と白文字になる。無効なbuttonは既存のopacity（.48）を使う。明示的なhover／active指定がない部品へ新しい状態演出は足さない。
 
-native成果の主要操作はsalesが赤茶、minutesとreconciliationがインク色。hover色、padding、font-weightは個別rendererの値を維持する。この差を主画面のprimaryへ混ぜない。
 
 ### Navigation
 

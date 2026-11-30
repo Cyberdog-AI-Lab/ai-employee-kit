@@ -99,30 +99,6 @@
       {
         "name": "dashboard-small-max",
         "value": "420px"
-      },
-      {
-        "name": "sales-compact-max",
-        "value": "950px"
-      },
-      {
-        "name": "sales-stack-max",
-        "value": "640px"
-      },
-      {
-        "name": "minutes-stack-max",
-        "value": "850px"
-      },
-      {
-        "name": "minutes-small-max",
-        "value": "560px"
-      },
-      {
-        "name": "reconciliation-compact-max",
-        "value": "1000px"
-      },
-      {
-        "name": "reconciliation-stack-max",
-        "value": "700px"
       }
     ]
   },
@@ -156,7 +132,7 @@
       "kind": "nav",
       "refersTo": "job-choice",
       "description": "仕事名を選ぶ。赤茶の面が現在の仕事。",
-      "html": "<nav class=\"ds-jobs\" aria-label=\"仕事内容を選ぶ\"><button class=\"ds-job\" aria-current=\"true\">売上を整理する</button><button class=\"ds-job\" aria-current=\"false\">会議を引き継ぐ</button><button class=\"ds-job\" aria-current=\"false\">請求と入金を確認する</button></nav>",
+      "html": "<nav class=\"ds-jobs\" aria-label=\"仕事内容を選ぶ\"><button class=\"ds-job\" aria-current=\"true\">お弁当の受注</button><button class=\"ds-job\" aria-current=\"false\">町工場の見積受付</button><button class=\"ds-job\" aria-current=\"false\">水道設備の請求準備</button></nav>",
       "css": ".ds-jobs{display:flex;align-items:stretch;gap:0;max-width:100%}.ds-job{border:0;background:transparent;color:var(--ink,#153e4b);cursor:pointer;font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;background:var(--tint,#e7ece7);padding:18px 30px;font-size:1.12rem;font-weight:650;min-height:66px}.ds-job+.ds-job{border-left:1px solid #b8c9c4}.ds-job:hover{background:#dae4dd}.ds-job[aria-current=true]{background:var(--accent,#b84624);color:var(--white,#fff)}.ds-job:focus-visible{outline:3px solid var(--focus,#9b3d1f);outline-offset:5px;}.ds-job[aria-current=true]:focus-visible{outline-color:var(--ink,#153e4b)}@media(prefers-reduced-motion:no-preference){.ds-job{transition:background-color .22s cubic-bezier(.16,1,.3,1),color .22s cubic-bezier(.16,1,.3,1)}}@media(max-width:1100px){.ds-job{padding:16px 24px}}@media(max-width:760px){.ds-jobs{flex-wrap:wrap}.ds-job{padding:14px 18px;font-size:.98rem;min-height:58px}}@media(max-width:420px){.ds-job{padding:14px 15px}.ds-job:last-child{border-left:0}}"
     },
     {
@@ -164,7 +140,7 @@
       "kind": "input",
       "refersTo": "input-search",
       "description": "見えるラベルと検索欄。",
-      "html": "<label class=\"ds-search-label\" for=\"ds-file-search\">ファイル名で絞り込む</label><input class=\"ds-search\" id=\"ds-file-search\" type=\"search\" placeholder=\"例：会議 / 2026-09\" autocomplete=\"off\">",
+      "html": "<label class=\"ds-search-label\" for=\"ds-file-search\">ファイル名で絞り込む</label><input class=\"ds-search\" id=\"ds-file-search\" type=\"search\" placeholder=\"例：K-17 / 見積\" autocomplete=\"off\">",
       "css": ".ds-search-label{font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;color:var(--ink,#153e4b);font-size:.82rem;display:block;margin:0 0 8px}.ds-search{font-family:WorkGuide,\"Hiragino Kaku Gothic ProN\",sans-serif;line-height:1.8;border:1px solid #779796;border-radius:3px;padding:10px 12px;min-width:0;background:var(--white,#fff);color:var(--ink,#153e4b);caret-color:var(--accent,#b84624);width:100%;font-size:.85rem;margin-bottom:12px}.ds-search::placeholder{color:#5c727a}.ds-search:focus-visible{outline:3px solid var(--focus,#9b3d1f);outline-offset:5px;}"
     },
     {

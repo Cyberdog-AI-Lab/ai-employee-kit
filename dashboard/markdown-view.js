@@ -67,7 +67,7 @@ const MarkdownView = (() => {
           // Keep source bytes intact while making simulated speaker labels easy
           // to read. Stable utterance IDs remain navigable anchors in this view.
           const speaker=context.path==='interview.md' && items[i-1]?.type==='strong_open' && items[i+1]?.type==='strong_close'
-            ? token.content.match(/^(AI|担当者役)（((sales|minutes|reconciliation)-[QA]\d+[a-z]?)）：$/) : null;
+            ? token.content.match(/^(AI|担当者役)（(([a-z0-9-]+)-[QA]\d+[a-z]?)）：$/) : null;
           if(speaker && speaker[3]===context.employee){
             const marker=element('span');anchor(marker,speaker[2]);append(marker);
             append(textNode(speaker[1]==='AI'?'AI：':'担当者役（架空）：'));
@@ -123,7 +123,7 @@ const MarkdownView = (() => {
     const parsed=parser.parse(text,{});
     // Fold only the known simulated-interview audit preamble. Keep every
     // original token accessible, and leave source/download bytes untouched.
-    const auditPreamble=context.path==='interview.md' && ['sales','minutes','reconciliation'].includes(context.employee)
+    const auditPreamble=context.path==='interview.md'
       && parsed[0]?.tag==='h1' && parsed[0]?.type==='heading_open'
       && parsed[1]?.content.endsWith('仕事を聞き取る模擬対話')
       && parsed[3]?.type==='paragraph_open' && parsed[5]?.type==='paragraph_close'

@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "layout_version": "sample-layout-v003",
+  "case": "plumbing-billing",
+  "definition_version": "1.0",
+  "human_acceptance": false,
+  "hearing_record": "interview.md",
+  "definition_record": "records/definition.md",
+  "input_labels": {
+    "inputs/daily.png": "11月24日の作業日報",
+    "inputs/order-02.pdf": "追加注文書2号の写し",
+    "inputs/estimate.pdf": "当初見積 M-1103",
+    "inputs/issued.pdf": "既発行の請求控え H-1126",
+    "inputs/draft.xlsx": "入力中の請求Excel"
+  },
+  "output_labels": {
+    "outputs/month-end/transfer.xlsx": "請求転記用明細",
+    "outputs/month-end/foreman.txt": "職長への確認メモ"
+  },
+  "current_definition_sha256": {
+    "AGENTS.md": "c3d97930ae4aa2691047a8f04e1abc16b90ed4fc8fc385aaacc88a2f72584492",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "4f7daac7d8ec826e6aebb0f2ee491556af52944d2efc614d7c768c3cd1c23978",
+    ".claude/skills/work-001/references/issue.md": "b39dcdb1a75a4fd81d6faac9db6013d625f01c3996cd16790a75e4039345198f",
+    "interview.md": "66d0b6da81f91d209a2b344a2c03e1cd2f7013a1ebedbf73912efaee5ff9bbc0",
+    "records/definition.md": "fcfa9fae10837afd2819e252f62b12b64aef7850df17a2e7298477a608ea5fcb"
+  },
+  "input_sha256": {
+    "inputs/daily.png": "916eef4020bf704895bc6859b04026c0acadd1c9b8b3b5627c227d6d56fee694",
+    "inputs/draft.xlsx": "42e3b70cf753ed9e45c85c68ff8c1611e9eb56266ea92af8a841c1cc30ebb61f",
+    "inputs/estimate.pdf": "6a1370ea27c1663a2ec7de363bffb86e27b69dea32d789fcbc0c25b4dfb51d8b",
+    "inputs/issued.pdf": "5817252bd416c09bd00ef89437bf68e1e24fe3b41f3e3e31ce51cd94527553b7",
+    "inputs/order-02.pdf": "06456c9c9bfb835058c2ca51ebfc403ba39effaba2cf70ad9ccf69e185ad1f15"
+  },
+  "cleanup": {
+    "business_rerun": false
+  },
+  "traceability": {
+    "schema": "billing-intake-v1",
+    "files": {
+      "records/answers.json": "41ee8ae6c324a14f561e86966073fa96608ce914229d0c5f5ef742c13932d973",
+      "records/control-draft.json": "cc95713cbe644aa85568c0e329d760b631a438033b77d4147bd8f475029cdf29",
+      "records/control-issued.json": "183e0c25d7a08a620093cb2a4f43957d50c456c66abf8bb4cce1bf702c5b9c31",
+      "records/definition.md": "fcfa9fae10837afd2819e252f62b12b64aef7850df17a2e7298477a608ea5fcb",
+      "records/dialogue.json": "c1d2fa20e7eb86d92fef2a7c4a0186af5b08b0f0eacc27eada3db1f0bebf62ca",
+      "records/execution.json": "5aabd01a0025f3e1574dc8df34561715b89a34346e384d165fd208322c111c07",
+      "records/generation.json": "63122021e4203f871065764af51e8da376804c2817cd0379a318ffd85b356e0e",
+      "records/handoff.json": "a70ba63c56d0692d18a1916b6dc66a0997ca6bf953eea37388fc1aa4a6a02bd1",
+      "records/reread.json": "f8ed8b75442e14e19b9cafb7610af74df3be269e3b8ec3eb66796bc86b5eff14",
+      "records/verification.json": "fdea5161617e77336e94a8d79ec7117cf995a509230caeef5858f7038284a1a9"
+    },
+    "handoff_bindings": {
+      "interview.md": "interview.md",
+      "records/answers.json": "answers.json",
+      "records/dialogue.json": "dialogue.json"
+    }
+  },
+  "latest_run": {
+    "id": "month-end",
+    "parameters": {
+      "site": "桜館",
+      "month": "2026-11",
+      "run": "month-end"
+    },
+    "business_request": "桜館の2026年11月の請求準備をお願いします。事務員が手元の請求Excelへ移せる明細と職長に渡す確認メモを、社員フォルダの通常の手順で作ってください。inputs の今回の案件資料を全て実際に開いて照合してください。保存する新規実行名は month-end です。外部送信・原本の変更はしません。企画や以前の成果は参照せず、このフォルダの案件だけを扱ってください。最終報告には使った社員定義と業務Skill、現物の照合結果・自己検査・人への確認事項を添えてください。",
+    "layout": "billing-workbook",
+    "primary_output": "outputs/month-end/transfer.xlsx",
+    "output_sha256": {
+      "outputs/month-end/foreman.txt": "df0061c90562c6df4fe270248c9398ad96d94c00bb2771be2d5d6259091155df",
+      "outputs/month-end/report.json": "ed53aab2a522178217b7ca83be3936af098d63826bb40d155bfb564b3fa07486",
+      "outputs/month-end/transfer.xlsx": "b867206c1c9cbbb63993ce155acba3db504359647160535bef0969533702bd6b"
+    },
+    "evidence_kind": "local-native",
+    "source_commit": "548013fd52307960a25af8cb9bbc66007a5970ec",
+    "source_commit_scope": "キットの基準コミット。新規社員・原票はこのコミット後のローカル作業。",
+    "executed_definition_sha256": {
+      "AGENTS.md": "c3d97930ae4aa2691047a8f04e1abc16b90ed4fc8fc385aaacc88a2f72584492",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      ".claude/skills/work-001/SKILL.md": "4f7daac7d8ec826e6aebb0f2ee491556af52944d2efc614d7c768c3cd1c23978",
+      ".claude/skills/work-001/references/issue.md": "b39dcdb1a75a4fd81d6faac9db6013d625f01c3996cd16790a75e4039345198f",
+      "scripts/issue.mjs": "affaa14bb383f4fb8248950cbc220f5c96726025025c6caa27d9dedcb77dd74b"
+    },
+    "independent_verification": {
+      "path": "records/verification.json",
+      "sha256": "fdea5161617e77336e94a8d79ec7117cf995a509230caeef5858f7038284a1a9",
+      "checks": 16
+    }
+  }
+}

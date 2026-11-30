@@ -95,7 +95,7 @@ def check_current_trace(root, case, data, report, snap, check):
         execution = read(root / 'records/execution.json')
         verification = read(root / 'records/verification.json')
         sequential.check_record_bindings(root, execution, verification, check, local)
-    elif schema in (None, 'paper-intake-v1'):
+    elif schema in (None, 'paper-intake-v1', 'quote-intake-v1', 'billing-intake-v1'):
         generation = read(root / 'records/generation.json')
         dialogue = read(root / 'records/dialogue.json')
         answers = read(root / 'records/answers.json')
@@ -129,7 +129,7 @@ def check_current_trace(root, case, data, report, snap, check):
             # Source references also include documents and governing rules. Only the
             # sample dialogue namespaces name utterances; another case is not a source
             # in this employee's dialogue, even if its ID appears in that other case.
-            prefixes = tuple(name + '-' for name in CASES)
+            prefixes = tuple(name + '-' for name in (*CASES, *sequential.CASE_IDS, case))
             return all(not ref.startswith(prefixes)
                        or (ref.startswith(case + '-') and ref in utterance_ids)
                        for ref in refs)
@@ -185,6 +185,54 @@ def check_current_trace(root, case, data, report, snap, check):
               and {**generation['definition_sha256'], **generation['runtime_sha256']} == run['executed_definition_sha256'])
         identity_verified = (execution['driver'] == 'codex exec' and execution['session_id'] == changed['session_id']
                              and all(s.get('session_id') and s.get('observations') for s in stages))
+    elif schema == 'billing-intake-v1':
+        controls = execution['duplicate_trials']
+        sessions = {execution['session_id']}
+        expected_states = {'inputs/issued.pdf': '発行済み', 'inputs/draft.xlsx': '下書き入力済み'}
+        check('billing_control_coverage', set(controls) == set(expected_states))
+        for path, state in expected_states.items():
+            trial = controls[path]
+            control_report = read(local(root, root, trial['report_path']))
+            baseline = data['input_sha256']
+            inputs = trial['input_before']
+            rows = [r for r in control_report['results'] if (r['room'], r['item']) == ('201', '混合栓交換')]
+            check('billing_duplicate_control.' + path, set(inputs) == set(baseline)
+                  and [p for p in inputs if inputs[p] != baseline[p]] == [path]
+                  and inputs == trial['input_after'] == control_report['input_sha256']
+                  and trial['business_request'] == execution['business_request']
+                  and control_report['parameters'] == report['parameters']
+                  and control_report['definition_sha256'] == run['executed_definition_sha256']
+                  and trial['output_sha256']['outputs/' + run['id'] + '/report.json'] == sha(root / trial['report_path'])
+                  and len(rows) == 1 and rows[0]['state'] == state and rows[0]['amount'] is None
+                  and control_report['total'] == 0)
+            sessions.add(trial['observations']['session_id'])
+        check('billing_runtime_bound', {**generation['definition_sha256'], **generation['runtime_sha256']}
+              == run['executed_definition_sha256'] and all(sha(local(root, root, n)) == h
+              for n,h in run['executed_definition_sha256'].items()))
+        check('billing_kit_sources', bool(generation['kit_sources']) and all(
+              sha(local(root.parent.parent, root.parent.parent, n)) == h for n,h in generation['kit_sources'].items()))
+        identity_verified = execution['driver'] == 'codex exec' and len(sessions) == 3 and all(sessions)
+    elif schema == 'quote-intake-v1':
+        control = execution['missing_drawing_trial']
+        withheld = control['withheld_input']
+        partial = read(local(root, root, 'records/missing-drawing.json'))
+        expected_inputs = {name: digest for name, digest in data['input_sha256'].items() if name != withheld}
+        check('missing_drawing_test_bound_to_inputs', withheld in data['input_sha256']
+              and control['input_before'] == expected_inputs == control['input_after'] == partial['input_sha256']
+              and control['report_sha256'] == sha(root / 'records/missing-drawing.json')
+              and partial['definition_sha256'] == run['executed_definition_sha256']
+              and partial['parameters'] == {'sources': list(partial['sources'])}
+              and set(partial['sources']) == set(expected_inputs))
+        check('quote_runtime_bound', {**generation['definition_sha256'], **generation['runtime_sha256']}
+              == run['executed_definition_sha256'] and all(sha(local(root, root, name)) == digest
+              for name, digest in run['executed_definition_sha256'].items()))
+        check('quote_kit_sources', bool(generation['kit_sources']) and all(
+              sha(local(root.parent.parent, root.parent.parent, name)) == digest
+              for name, digest in generation['kit_sources'].items()))
+        identity_verified = (execution['driver'] == 'codex exec' and bool(execution['session_id'])
+                             and bool(control['session_id']) and execution['session_id'] != control['session_id']
+                             and execution['business_request'] == control['business_request']
+                             and bool(control['observations']))
     else:
         identity_verified = (execution['model'] == 'gpt-6-astra' and execution['effort'] == 'xhigh'
                              and all(isinstance(execution[k], str) and execution[k] for k in ('session_id', 'task_id', 'dispatch_id')))
@@ -301,7 +349,8 @@ def check_case(root, case):
             report_path=check_nested_outputs(root,run,check)
         else:
             check('output_location', all(p.parent == run_dir for p in output_paths))
-            check('output_coverage', set(output_paths) == set(run_dir.iterdir()) and {p.name for p in output_paths} >= {'report.html', 'report.json'})
+            required_outputs = {'transfer.xlsx', 'foreman.txt', 'report.json'} if data.get('traceability', {}).get('schema') == 'billing-intake-v1' else {'report.html', 'report.json'}
+            check('output_coverage', set(output_paths) == set(run_dir.iterdir()) and {p.name for p in output_paths} >= required_outputs)
             report_path=run_dir/'report.json'
         expected_configs = {'AGENTS.md', 'CLAUDE.md', 'interview.md', 'records/definition.md'}
         expected_configs.update(p for p in snap['files'] if p.startswith('.claude/skills/'))

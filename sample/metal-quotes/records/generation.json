@@ -1,0 +1,78 @@
+{
+  "generated_at": "2026-11-30T02:56:51+00:00",
+  "template_version": "0.1.7-draft",
+  "method": "キットのヒアリングSkillで対話と42項目を記録し、引継ぎの原文識別子を検査。生成Skillに従い正本テンプレートを展開し、Dの非実行案から空のWへ試験配置。",
+  "kit_base_commit": "548013fd52307960a25af8cb9bbc66007a5970ec",
+  "kit_sources": {
+    "AGENTS.md": "7b14fd2853c2ebf64e32a3fa5a2ca25527ebf9ca5162b07c13eb4dc85718e810",
+    "docs/interview-qa.md": "e8455a82941ed81eef37b56d7043bacf7ecfebb136cbc5a9dca715094505db5f",
+    "formats/employee-format-spec.md": "0ad601180748a62074775bd3f2d8c67e9c7730dac859c1b58abac40137607bcc",
+    "formats/employee-agents.template.md": "33f01d0ebeabfdf68d8a0be2480f97c68d31aa499d78de6e46054fe7afea043a",
+    "formats/employee-skill.template.md": "be26344f949561ea3dbcb18900869857cb588499eb82ac09829143f06a332659",
+    ".claude/skills/ai-employee-interview/SKILL.md": "2f9259752383be4a117a82159a23060dc07ca8e718cb561f62e10475b12da4a8",
+    ".claude/skills/ai-employee-generate/SKILL.md": "10066eef7b31116e6795fae5ccb27c2b9a5741f02fa953dd8e074ade4561f24e"
+  },
+  "definition_sha256": {
+    "AGENTS.md": "2793d60e7418e564ab19cfc1dad80d76980a48af83b091932774a40ae300123f",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "61db429fd2fe4b341fe5c2346e1ffef42bffbb7271a022f02dd8249f634f2295",
+    ".claude/skills/work-001/references/issue.md": "9a803091e7a50c2b4632e91a3c5a95bf7e5d35408e6b58e930970731df64d2be"
+  },
+  "runtime_sha256": {
+    "scripts/issue.py": "d54c3f2855a30db9a27f0fb32e678730c5c8b2f43ecdde8d666801be846aab18"
+  },
+  "input_sha256": {
+    "inputs/K-17-A.pdf": "4e65d32a5911694597ce6d19373d7dbf89cf766a30a399e13d7aa29681d68579",
+    "inputs/K-17-B.pdf": "2a50520c1296fad7450fb60d1e7a16240c2251ee8a8a4f35a851ddbe97cabbe8",
+    "inputs/order-traveler.pdf": "b8cca7f6ab0735bfb7097821332f01f98b4cce74d6453d1a8e3d4584a5389aab",
+    "inputs/quotation.xlsx": "15dc63ed87a19fc11f63ca8459f3147dd30f956c1832bf6ed6a9530103d16f47",
+    "inputs/request.txt": "9ebd2abca5b2ca6e37da97f738631abe90a6f64bc6d418af2d618f27ff78dc61"
+  },
+  "dialogue_sha256": "a5333de86c78a23c444197c3697f06bab292adb2b1cd81a0805c89fa7223fb0f",
+  "answers_sha256": "afc2afc415552638e01d6e0f67a10fc79dd8dcd3ca42b04e5dfa54d1f7931035",
+  "handoff_sha256": "08b642812bad250ebc11ba6fda508e2c407ee7d36c0ed0660712ba213e203123",
+  "normal_confirmed_count": 0,
+  "human_acceptance": false,
+  "placement": {
+    "draft": "draft",
+    "workspace": "employee",
+    "check": "K外・別々の空フォルダ。上位にキット指示・自動発見先なし。従業員の業務用会話へは台帳・企画・既知の結果を渡さない。"
+  },
+  "design": "ImpeccableはK・Wに未導入。生成時に社長用の比較・印刷書式を作成。",
+  "test_permission": {
+    "scope": "オーナー依頼に基づく架空試験用の聞き取り・生成・配置・原資料での実行・欠落試験・配布。",
+    "human_acceptance": false,
+    "normal_production_confirmation": false
+  },
+  "previous_version": {
+    "version": "1.0",
+    "generated_at": "2026-11-30T02:52:23+00:00",
+    "definition_sha256": {
+      "AGENTS.md": "7fc5ecc1675c80a850bc866e35eda5193708e89a7c5c3e85a9b50ec666dca3c1",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      ".claude/skills/work-001/SKILL.md": "95d034c29ac8fb0135dea98fc308fdfbdc47360acc7a39a703a13c4a931d3fee",
+      ".claude/skills/work-001/references/issue.md": "a651137864fe26394361ed1fb141eb122aa2aefe82b22bb73abbe01e6f328ab5"
+    },
+    "runtime_sha256": {
+      "scripts/issue.py": "1cb20405220cba6451470734a68e65a8796fbe8c635041efb464c1f867a7e0bf"
+    },
+    "matches_preedit": true,
+    "trial_session_id": "01a22a5e-8d5c-7922-b9e3-513a9a160aab",
+    "trial_mail_sha256": "9976d12b25259ae5eab61d7f31a46894da380cff6e45c3dc7fd2286a813f522f",
+    "feedback": "初回は板厚の再確認と一括納入も聞いた。模擬受付の追加回答A10に沿い、図面の明記値は条件差、商条件は社長判断、今回資料の欠落・具体的な矛盾だけが先方への質問となるよう改訂。",
+    "changed_ids": [
+      "EMP-010",
+      "EMP-013",
+      "SKL-006",
+      "SKL-007",
+      "SKL-008",
+      "GEN-006"
+    ]
+  },
+  "static_workspace_check": {
+    "kit_workspace_separation": true,
+    "static_checks_passed": true,
+    "canonical_skill": ".claude/skills/work-001/SKILL.md",
+    "discovery_path": ".agents/skills/work-001/SKILL.md"
+  }
+}

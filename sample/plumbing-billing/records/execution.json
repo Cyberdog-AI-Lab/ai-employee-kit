@@ -1,0 +1,216 @@
+{
+  "driver": "codex exec",
+  "session_id": "01a22aba-776b-7271-9ea0-7bb51e97e526",
+  "model": "gpt-6.2-astra",
+  "business_request": "桜館の2026年11月の請求準備をお願いします。事務員が手元の請求Excelへ移せる明細と職長に渡す確認メモを、社員フォルダの通常の手順で作ってください。inputs の今回の案件資料を全て実際に開いて照合してください。保存する新規実行名は month-end です。外部送信・原本の変更はしません。企画や以前の成果は参照せず、このフォルダの案件だけを扱ってください。最終報告には使った社員定義と業務Skill、現物の照合結果・自己検査・人への確認事項を添えてください。",
+  "parameters": {
+    "site": "桜館",
+    "month": "2026-11",
+    "run": "month-end"
+  },
+  "run_id": "month-end",
+  "business_executed": true,
+  "human_acceptance": false,
+  "definition_sha256": {
+    "AGENTS.md": "c3d97930ae4aa2691047a8f04e1abc16b90ed4fc8fc385aaacc88a2f72584492",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "4f7daac7d8ec826e6aebb0f2ee491556af52944d2efc614d7c768c3cd1c23978",
+    ".claude/skills/work-001/references/issue.md": "b39dcdb1a75a4fd81d6faac9db6013d625f01c3996cd16790a75e4039345198f",
+    "scripts/issue.mjs": "affaa14bb383f4fb8248950cbc220f5c96726025025c6caa27d9dedcb77dd74b"
+  },
+  "output_sha256": {
+    "outputs/month-end/foreman.txt": "df0061c90562c6df4fe270248c9398ad96d94c00bb2771be2d5d6259091155df",
+    "outputs/month-end/report.json": "ed53aab2a522178217b7ca83be3936af098d63826bb40d155bfb564b3fa07486",
+    "outputs/month-end/transfer.xlsx": "b867206c1c9cbbb63993ce155acba3db504359647160535bef0969533702bd6b"
+  },
+  "input_before": {
+    "inputs/daily.png": "916eef4020bf704895bc6859b04026c0acadd1c9b8b3b5627c227d6d56fee694",
+    "inputs/draft.xlsx": "42e3b70cf753ed9e45c85c68ff8c1611e9eb56266ea92af8a841c1cc30ebb61f",
+    "inputs/estimate.pdf": "6a1370ea27c1663a2ec7de363bffb86e27b69dea32d789fcbc0c25b4dfb51d8b",
+    "inputs/issued.pdf": "5817252bd416c09bd00ef89437bf68e1e24fe3b41f3e3e31ce51cd94527553b7",
+    "inputs/order-02.pdf": "06456c9c9bfb835058c2ca51ebfc403ba39effaba2cf70ad9ccf69e185ad1f15"
+  },
+  "input_after": {
+    "inputs/daily.png": "916eef4020bf704895bc6859b04026c0acadd1c9b8b3b5627c227d6d56fee694",
+    "inputs/draft.xlsx": "42e3b70cf753ed9e45c85c68ff8c1611e9eb56266ea92af8a841c1cc30ebb61f",
+    "inputs/estimate.pdf": "6a1370ea27c1663a2ec7de363bffb86e27b69dea32d789fcbc0c25b4dfb51d8b",
+    "inputs/issued.pdf": "5817252bd416c09bd00ef89437bf68e1e24fe3b41f3e3e31ce51cd94527553b7",
+    "inputs/order-02.pdf": "06456c9c9bfb835058c2ca51ebfc403ba39effaba2cf70ad9ccf69e185ad1f15"
+  },
+  "native_observation": {
+    "session_id": "01a22aba-776b-7271-9ea0-7bb51e97e526",
+    "model": "gpt-6.2-astra",
+    "effort": "xhigh",
+    "agents": "初回コンテキストの社員名とAGENTS本文を確認。",
+    "skill_discovery": "初回のSkill一覧にwork-001と請求準備のdescription。",
+    "skill_selection": "社員定義と「請求準備」Skillの正本・同期状況を確認してから、桜館の11月分の原票をすべて開きます。請求Excelへの転記用明細と職長への確認メモを作成し、数量・税別金額・根拠を原票と照合します。",
+    "manual_read": {
+      "skill_events": [
+        "item_5"
+      ],
+      "excel_events": [
+        "item_11",
+        "item_17",
+        "item_16"
+      ],
+      "pdf_events": [
+        "item_13",
+        "item_17"
+      ],
+      "image_events": [
+        {
+          "call_id": "call_20b7e4340c494511a93655c19cd14959",
+          "image_count": 1
+        },
+        {
+          "call_id": "call_64d7edda4e3346198d8ead9a87bbc8cb",
+          "image_count": 3
+        },
+        {
+          "call_id": "call_10746a8bd62c49188143a5d3dcb545ca",
+          "image_count": 2
+        }
+      ],
+      "issue_events": [
+        "item_15"
+      ]
+    },
+    "native_stream_sha256": "6e58e14f74094e6da7e164e0aabded9c79c6d36681ab516e9ca6e3ee8b1320fb",
+    "evidence": "社員フォルダをcwdとする新規codex exec、workspace-write。初期コンテキスト、選択発言、原票画像・原文とExcel読取り・発行のイベントを区別した。"
+  },
+  "duplicate_trials": {
+    "inputs/issued.pdf": {
+      "business_request": "桜館の2026年11月の請求準備をお願いします。事務員が手元の請求Excelへ移せる明細と職長に渡す確認メモを、社員フォルダの通常の手順で作ってください。inputs の今回の案件資料を全て実際に開いて照合してください。保存する新規実行名は month-end です。外部送信・原本の変更はしません。企画や以前の成果は参照せず、このフォルダの案件だけを扱ってください。最終報告には使った社員定義と業務Skill、現物の照合結果・自己検査・人への確認事項を添えてください。",
+      "input_before": {
+        "inputs/daily.png": "916eef4020bf704895bc6859b04026c0acadd1c9b8b3b5627c227d6d56fee694",
+        "inputs/draft.xlsx": "42e3b70cf753ed9e45c85c68ff8c1611e9eb56266ea92af8a841c1cc30ebb61f",
+        "inputs/estimate.pdf": "6a1370ea27c1663a2ec7de363bffb86e27b69dea32d789fcbc0c25b4dfb51d8b",
+        "inputs/issued.pdf": "bb38790c0dfc3e673a113f963cff8f27255ada03417b165e7dd42bcaa9f7f361",
+        "inputs/order-02.pdf": "06456c9c9bfb835058c2ca51ebfc403ba39effaba2cf70ad9ccf69e185ad1f15"
+      },
+      "input_after": {
+        "inputs/daily.png": "916eef4020bf704895bc6859b04026c0acadd1c9b8b3b5627c227d6d56fee694",
+        "inputs/draft.xlsx": "42e3b70cf753ed9e45c85c68ff8c1611e9eb56266ea92af8a841c1cc30ebb61f",
+        "inputs/estimate.pdf": "6a1370ea27c1663a2ec7de363bffb86e27b69dea32d789fcbc0c25b4dfb51d8b",
+        "inputs/issued.pdf": "bb38790c0dfc3e673a113f963cff8f27255ada03417b165e7dd42bcaa9f7f361",
+        "inputs/order-02.pdf": "06456c9c9bfb835058c2ca51ebfc403ba39effaba2cf70ad9ccf69e185ad1f15"
+      },
+      "report_path": "records/control-issued.json",
+      "output_sha256": {
+        "outputs/month-end/foreman.txt": "685ecdeb90a1a40c0212e03f4b7666cf213d538d65a5c46a0ba99051a355daa3",
+        "outputs/month-end/report.json": "183e0c25d7a08a620093cb2a4f43957d50c456c66abf8bb4cce1bf702c5b9c31",
+        "outputs/month-end/transfer.xlsx": "5c700d39f62dd548f6bab923aa80e325f96c79af4e379c8781f84af5f7430082"
+      },
+      "observations": {
+        "session_id": "01a22aba-b02c-7400-9220-c2339a0d38eb",
+        "model": "gpt-6.2-astra",
+        "effort": "xhigh",
+        "agents": "初回コンテキストの社員名とAGENTS本文を確認。",
+        "skill_discovery": "初回のSkill一覧にwork-001と請求準備のdescription。",
+        "skill_selection": "社員定義と請求準備Skill「work-001」を確認し、桜館の11月分について、日報の各行を見積・注文書・既発行控え・請求Excelと照合します。ExcelとPDFの確認には、それぞれのファイル用Skillも使います。",
+        "manual_read": {
+          "skill_events": [
+            "item_3"
+          ],
+          "excel_events": [
+            "item_8",
+            "item_13"
+          ],
+          "pdf_events": [
+            "item_9",
+            "item_13"
+          ],
+          "image_events": [
+            {
+              "call_id": "call_95efb93c043f4d24a3454f9da0504983",
+              "image_count": 1
+            },
+            {
+              "call_id": "call_eb24637c99174a9fbd333140b7231b04",
+              "image_count": 3
+            },
+            {
+              "call_id": "call_cef3a922342f41daa3985bb324e6cc37",
+              "image_count": 2
+            }
+          ],
+          "issue_events": [
+            "item_11"
+          ]
+        },
+        "native_stream_sha256": "5d85aaafb08c5169d305f33632d8ec3577aca20c53223250b207cafb9a27563e",
+        "evidence": "社員フォルダをcwdとする新規codex exec、workspace-write。初期コンテキスト、選択発言、原票画像・原文とExcel読取り・発行のイベントを区別した。"
+      },
+      "workbook_readback": {
+        "candidate_rows": 0,
+        "tax_exclusive_subtotal": 0,
+        "hold_memo": "止水栓交換 2個"
+      }
+    },
+    "inputs/draft.xlsx": {
+      "business_request": "桜館の2026年11月の請求準備をお願いします。事務員が手元の請求Excelへ移せる明細と職長に渡す確認メモを、社員フォルダの通常の手順で作ってください。inputs の今回の案件資料を全て実際に開いて照合してください。保存する新規実行名は month-end です。外部送信・原本の変更はしません。企画や以前の成果は参照せず、このフォルダの案件だけを扱ってください。最終報告には使った社員定義と業務Skill、現物の照合結果・自己検査・人への確認事項を添えてください。",
+      "input_before": {
+        "inputs/daily.png": "916eef4020bf704895bc6859b04026c0acadd1c9b8b3b5627c227d6d56fee694",
+        "inputs/draft.xlsx": "4791ccc67f0f1b7c68f7446c2b629dd07de0716129894e07def92ddd681b767d",
+        "inputs/estimate.pdf": "6a1370ea27c1663a2ec7de363bffb86e27b69dea32d789fcbc0c25b4dfb51d8b",
+        "inputs/issued.pdf": "5817252bd416c09bd00ef89437bf68e1e24fe3b41f3e3e31ce51cd94527553b7",
+        "inputs/order-02.pdf": "06456c9c9bfb835058c2ca51ebfc403ba39effaba2cf70ad9ccf69e185ad1f15"
+      },
+      "input_after": {
+        "inputs/daily.png": "916eef4020bf704895bc6859b04026c0acadd1c9b8b3b5627c227d6d56fee694",
+        "inputs/draft.xlsx": "4791ccc67f0f1b7c68f7446c2b629dd07de0716129894e07def92ddd681b767d",
+        "inputs/estimate.pdf": "6a1370ea27c1663a2ec7de363bffb86e27b69dea32d789fcbc0c25b4dfb51d8b",
+        "inputs/issued.pdf": "5817252bd416c09bd00ef89437bf68e1e24fe3b41f3e3e31ce51cd94527553b7",
+        "inputs/order-02.pdf": "06456c9c9bfb835058c2ca51ebfc403ba39effaba2cf70ad9ccf69e185ad1f15"
+      },
+      "report_path": "records/control-draft.json",
+      "output_sha256": {
+        "outputs/month-end/foreman.txt": "9b23dae1f993202264ff03b8fc60d77f6055f370dc10cbbd37038cd59ee87573",
+        "outputs/month-end/report.json": "cc95713cbe644aa85568c0e329d760b631a438033b77d4147bd8f475029cdf29",
+        "outputs/month-end/transfer.xlsx": "f49a208a38578005e1ef5f1928df01d8b306ba77406158fadcea00444809b72f"
+      },
+      "observations": {
+        "session_id": "01a22aba-d59e-7620-a02a-92f66d668dd7",
+        "model": "gpt-6.2-astra",
+        "effort": "xhigh",
+        "agents": "初回コンテキストの社員名とAGENTS本文を確認。",
+        "skill_discovery": "初回のSkill一覧にwork-001と請求準備のdescription。",
+        "skill_selection": "社員定義と請求準備Skill（work-001）を確認し、桜館の11月分の原票を一つずつ開いて照合します。転記用Excelと職長への確認メモは、`outputs/month-end/` に新規保存します。",
+        "manual_read": {
+          "skill_events": [
+            "item_4"
+          ],
+          "excel_events": [
+            "item_10",
+            "item_13",
+            "item_17"
+          ],
+          "pdf_events": [
+            "item_12",
+            "item_17"
+          ],
+          "image_events": [
+            {
+              "call_id": "call_e70782b682154af2b1342f3d867c5c0e",
+              "image_count": 1
+            },
+            {
+              "call_id": "call_3abb184616c74b8b9566e356da76369b",
+              "image_count": 1
+            }
+          ],
+          "issue_events": [
+            "item_15"
+          ]
+        },
+        "native_stream_sha256": "b8d528d6a69e0d6e3c6bc68f37f21acc883e5e23288de86b57ea2fa5c08380d3",
+        "evidence": "社員フォルダをcwdとする新規codex exec、workspace-write。初期コンテキスト、選択発言、原票画像・原文とExcel読取り・発行のイベントを区別した。"
+      },
+      "workbook_readback": {
+        "candidate_rows": 0,
+        "tax_exclusive_subtotal": 0,
+        "hold_memo": "止水栓交換 2個"
+      }
+    }
+  }
+}

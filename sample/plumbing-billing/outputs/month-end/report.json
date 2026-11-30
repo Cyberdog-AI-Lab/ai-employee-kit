@@ -1,0 +1,254 @@
+{
+  "run_id": "month-end",
+  "human_acceptance": false,
+  "parameters": {
+    "site": "桜館",
+    "month": "2026-11",
+    "run": "month-end"
+  },
+  "input_sha256": {
+    "inputs/daily.png": "916eef4020bf704895bc6859b04026c0acadd1c9b8b3b5627c227d6d56fee694",
+    "inputs/draft.xlsx": "42e3b70cf753ed9e45c85c68ff8c1611e9eb56266ea92af8a841c1cc30ebb61f",
+    "inputs/estimate.pdf": "6a1370ea27c1663a2ec7de363bffb86e27b69dea32d789fcbc0c25b4dfb51d8b",
+    "inputs/issued.pdf": "5817252bd416c09bd00ef89437bf68e1e24fe3b41f3e3e31ce51cd94527553b7",
+    "inputs/order-02.pdf": "06456c9c9bfb835058c2ca51ebfc403ba39effaba2cf70ad9ccf69e185ad1f15"
+  },
+  "definition_sha256": {
+    "AGENTS.md": "c3d97930ae4aa2691047a8f04e1abc16b90ed4fc8fc385aaacc88a2f72584492",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "4f7daac7d8ec826e6aebb0f2ee491556af52944d2efc614d7c768c3cd1c23978",
+    ".claude/skills/work-001/references/issue.md": "b39dcdb1a75a4fd81d6faac9db6013d625f01c3996cd16790a75e4039345198f",
+    "scripts/issue.mjs": "affaa14bb383f4fb8248950cbc220f5c96726025025c6caa27d9dedcb77dd74b"
+  },
+  "docs": {
+    "daily": {
+      "path": "inputs/daily.png",
+      "scope": "2026/11/24 日報 明細1～4行",
+      "issuer": "東町設備",
+      "note": "全4行の結果は「完了」。備考「通水して漏れなし。」"
+    },
+    "estimate": {
+      "path": "inputs/estimate.pdf",
+      "scope": "11/3 見積M-1103 全1行",
+      "issuer": "東町設備",
+      "note": "101号室台所の材料・交換施工一式。税別小計16,500円。"
+    },
+    "order": {
+      "path": "inputs/order-02.pdf",
+      "scope": "11/17 SK-02 全3行（201号室は1行の混合栓交換のみ）",
+      "issuer": "桜館管理事務所 修繕担当",
+      "note": "当初見積M-1103に追加して別途代金で注文。税別小計42,800円。"
+    },
+    "issued": {
+      "path": "inputs/issued.pdf",
+      "scope": "11/26 発行控H-1126 全1行",
+      "issuer": "東町設備",
+      "note": "桜館11月分の既発行控えは本票1通。月末分は別締め。注文番号SK-02、税別小計18,000円。"
+    },
+    "draft": {
+      "path": "inputs/draft.xlsx",
+      "scope": "11月請求!A7:H15（明細8～14行）",
+      "note": "桜館・2026年11月月末締め。使用範囲A1:H15。金額式G8:G14、税別小計G15は6,800円。"
+    }
+  },
+  "readings": {
+    "daily": [
+      {
+        "room": "101",
+        "item": "混合栓交換",
+        "qty": 1,
+        "unit": "台",
+        "ref": "11/24 日報 明細1行・結果「完了」",
+        "date": "2026/11/24",
+        "done": true
+      },
+      {
+        "room": "201",
+        "item": "混合栓交換",
+        "qty": 1,
+        "unit": "台",
+        "ref": "11/24 日報 明細2行・結果「完了」",
+        "date": "2026/11/24",
+        "done": true
+      },
+      {
+        "room": "201",
+        "item": "止水栓交換",
+        "qty": 2,
+        "unit": "個",
+        "ref": "11/24 日報 明細3行・結果「完了」",
+        "date": "2026/11/24",
+        "done": true
+      },
+      {
+        "room": "203",
+        "item": "排水トラップ交換",
+        "qty": 1,
+        "unit": "組",
+        "ref": "11/24 日報 明細4行・結果「完了」",
+        "date": "2026/11/24",
+        "done": true
+      }
+    ],
+    "estimate": [
+      {
+        "room": "101",
+        "item": "混合栓交換",
+        "qty": 1,
+        "unit": "台",
+        "ref": "M-1103 1行・施工範囲（101号室台所）",
+        "price": 16500
+      }
+    ],
+    "order": [
+      {
+        "room": "201",
+        "item": "混合栓交換",
+        "qty": 1,
+        "unit": "台",
+        "ref": "SK-02 1行（税別18,000円/台）",
+        "order": "SK-02",
+        "price": 18000
+      },
+      {
+        "room": "202",
+        "item": "混合栓交換",
+        "qty": 1,
+        "unit": "台",
+        "ref": "SK-02 2行（税別18,000円/台）",
+        "order": "SK-02",
+        "price": 18000
+      },
+      {
+        "room": "203",
+        "item": "排水トラップ交換",
+        "qty": 1,
+        "unit": "組",
+        "ref": "SK-02 3行（税別6,800円/組）",
+        "order": "SK-02",
+        "price": 6800
+      }
+    ],
+    "issued": [
+      {
+        "room": "202",
+        "item": "混合栓交換",
+        "qty": 1,
+        "unit": "台",
+        "ref": "H-1126 1行（SK-02・税別18,000円）",
+        "order": "SK-02",
+        "price": 18000
+      }
+    ],
+    "draft": [
+      {
+        "room": "203",
+        "item": "排水トラップ交換",
+        "qty": 1,
+        "unit": "組",
+        "price": 6800,
+        "order": "SK-02",
+        "date": "2026/11/24",
+        "ref": "11月請求!A8:H8"
+      }
+    ]
+  },
+  "results": [
+    {
+      "room": "101",
+      "item": "混合栓交換",
+      "qty": 1,
+      "unit": "台",
+      "state": "当初工事内",
+      "reason": "当初見積の工事範囲に含まれる。",
+      "date": "2026/11/24",
+      "order": null,
+      "price": null,
+      "amount": null,
+      "refs": [
+        "daily.png　11/24 日報 明細1行・結果「完了」",
+        "order-02.pdf　11/17 SK-02 全3行（201号室は1行の混合栓交換のみ） に該当行なし",
+        "estimate.pdf　M-1103 1行・施工範囲（101号室台所）",
+        "issued.pdf　11/26 発行控H-1126 全1行 に該当行なし",
+        "draft.xlsx　11月請求!A7:H15（明細8～14行） に該当行なし"
+      ]
+    },
+    {
+      "room": "201",
+      "item": "混合栓交換",
+      "qty": 1,
+      "unit": "台",
+      "state": "転記候補",
+      "reason": "対象月に完了し、別途の注文行と一致。見積・発行控え・下書きを照合した。",
+      "date": "2026/11/24",
+      "order": "SK-02",
+      "price": 18000,
+      "amount": 18000,
+      "refs": [
+        "daily.png　11/24 日報 明細2行・結果「完了」",
+        "order-02.pdf　SK-02 1行（税別18,000円/台）",
+        "estimate.pdf　11/3 見積M-1103 全1行 に該当行なし",
+        "issued.pdf　11/26 発行控H-1126 全1行 に該当行なし",
+        "draft.xlsx　11月請求!A7:H15（明細8～14行） に該当行なし"
+      ]
+    },
+    {
+      "room": "201",
+      "item": "止水栓交換",
+      "qty": 2,
+      "unit": "個",
+      "state": "職長確認",
+      "reason": "完了記載はあるが、別途の注文行・合意単価が見当たらない。",
+      "date": "2026/11/24",
+      "order": null,
+      "price": null,
+      "amount": null,
+      "refs": [
+        "daily.png　11/24 日報 明細3行・結果「完了」",
+        "order-02.pdf　11/17 SK-02 全3行（201号室は1行の混合栓交換のみ） に該当行なし",
+        "estimate.pdf　11/3 見積M-1103 全1行 に該当行なし",
+        "issued.pdf　11/26 発行控H-1126 全1行 に該当行なし",
+        "draft.xlsx　11月請求!A7:H15（明細8～14行） に該当行なし"
+      ]
+    },
+    {
+      "room": "203",
+      "item": "排水トラップ交換",
+      "qty": 1,
+      "unit": "組",
+      "state": "下書き入力済み",
+      "reason": "編集中の請求Excelに同じ部屋と工事の計上あり。",
+      "date": "2026/11/24",
+      "order": "SK-02",
+      "price": null,
+      "amount": null,
+      "refs": [
+        "daily.png　11/24 日報 明細4行・結果「完了」",
+        "order-02.pdf　SK-02 3行（税別6,800円/組）",
+        "estimate.pdf　11/3 見積M-1103 全1行 に該当行なし",
+        "issued.pdf　11/26 発行控H-1126 全1行 に該当行なし",
+        "draft.xlsx　11月請求!A8:H8"
+      ]
+    },
+    {
+      "room": "202",
+      "item": "混合栓交換",
+      "qty": 1,
+      "unit": "台",
+      "state": "発行済み",
+      "reason": "発行控えに同じ部屋と工事の計上あり。",
+      "date": null,
+      "order": "SK-02",
+      "price": null,
+      "amount": null,
+      "refs": [
+        "daily.png　2026/11/24 日報 明細1～4行 に該当行なし",
+        "order-02.pdf　SK-02 2行（税別18,000円/台）",
+        "estimate.pdf　11/3 見積M-1103 全1行 に該当行なし",
+        "issued.pdf　H-1126 1行（SK-02・税別18,000円）",
+        "draft.xlsx　11月請求!A7:H15（明細8～14行） に該当行なし"
+      ]
+    }
+  ],
+  "total": 18000
+}

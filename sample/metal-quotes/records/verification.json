@@ -1,0 +1,75 @@
+{
+  "run_id": "intake",
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "数量はExcelの対象行と今回メールで確認",
+      "passed": true
+    },
+    {
+      "name": "受注控えの見積番号・控え番号・使用版・完了記入を照合",
+      "passed": true
+    },
+    {
+      "name": "図番と改訂を両図の表題欄から特定",
+      "passed": true
+    },
+    {
+      "name": "板厚と増分を単位付きで再計算",
+      "passed": true
+    },
+    {
+      "name": "材質・外形・穴の指示が原本と比較表で一致",
+      "passed": true
+    },
+    {
+      "name": "今回の仕上げ欄・注記・メールは未指定",
+      "passed": true
+    },
+    {
+      "name": "社長表に全項目・両側の値・根拠位置を掲載",
+      "passed": true
+    },
+    {
+      "name": "得意先への質問は実行の原稿と一致",
+      "passed": true
+    },
+    {
+      "name": "別試行には前回製作図の読取り・引用がない",
+      "passed": true
+    },
+    {
+      "name": "欠落時は図面差分を保留して社内照会",
+      "passed": true
+    },
+    {
+      "name": "欠落時も今回の板厚と比較可能な数量を保持",
+      "passed": true
+    },
+    {
+      "name": "欠落時の得意先宛てに社内の図面探索を混ぜない",
+      "passed": true
+    }
+  ],
+  "input_sha256": {
+    "inputs/K-17-A.pdf": "4e65d32a5911694597ce6d19373d7dbf89cf766a30a399e13d7aa29681d68579",
+    "inputs/K-17-B.pdf": "2a50520c1296fad7450fb60d1e7a16240c2251ee8a8a4f35a851ddbe97cabbe8",
+    "inputs/order-traveler.pdf": "b8cca7f6ab0735bfb7097821332f01f98b4cce74d6453d1a8e3d4584a5389aab",
+    "inputs/quotation.xlsx": "15dc63ed87a19fc11f63ca8459f3147dd30f956c1832bf6ed6a9530103d16f47",
+    "inputs/request.txt": "9ebd2abca5b2ca6e37da97f738631abe90a6f64bc6d418af2d618f27ff78dc61"
+  },
+  "output_sha256": {
+    "outputs/intake/question.txt": "dbe6dbef3bd9edad10b820cbff259975a4edfa00f05238892007c8e1b6adcfd7",
+    "outputs/intake/report.html": "c7b0c576897d86884838612a673455679cfbc7d90193999a52676a8b0e55c40f",
+    "outputs/intake/report.json": "9ea6932d921947cdd4ea91d93bbf781eadfc5c90a4accaedf79630fecd23c97c"
+  },
+  "definition_sha256": {
+    "AGENTS.md": "2793d60e7418e564ab19cfc1dad80d76980a48af83b091932774a40ae300123f",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "61db429fd2fe4b341fe5c2346e1ffef42bffbb7271a022f02dd8249f634f2295",
+    ".claude/skills/work-001/references/issue.md": "9a803091e7a50c2b4632e91a3c5a95bf7e5d35408e6b58e930970731df64d2be",
+    "scripts/issue.py": "d54c3f2855a30db9a27f0fb32e678730c5c8b2f43ecdde8d666801be846aab18"
+  },
+  "human_acceptance": false,
+  "method": "実行会話の外でPDFの全ページ画像と表題欄、xlsxの対象セル、メールを確認。独立した検算は scripts/test_metal_quotes.py で再実行できる。"
+}

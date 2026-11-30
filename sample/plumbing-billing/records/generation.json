@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-11-30T04:32:50+00:00",
+  "template_version": "0.1.7-draft",
+  "method": "ai-employee-interviewで10往復の模擬発言と42IDの台帳を引継ぎ。ai-employee-generateで実テンプレートに台帳を展開し、非実行草稿から空Wに試験配置。",
+  "kit_base_commit": "548013fd52307960a25af8cb9bbc66007a5970ec",
+  "kit_sources": {
+    "AGENTS.md": "7b14fd2853c2ebf64e32a3fa5a2ca25527ebf9ca5162b07c13eb4dc85718e810",
+    "docs/interview-qa.md": "e8455a82941ed81eef37b56d7043bacf7ecfebb136cbc5a9dca715094505db5f",
+    "formats/employee-format-spec.md": "0ad601180748a62074775bd3f2d8c67e9c7730dac859c1b58abac40137607bcc",
+    "formats/employee-agents.template.md": "33f01d0ebeabfdf68d8a0be2480f97c68d31aa499d78de6e46054fe7afea043a",
+    "formats/employee-skill.template.md": "be26344f949561ea3dbcb18900869857cb588499eb82ac09829143f06a332659",
+    ".claude/skills/ai-employee-interview/SKILL.md": "2f9259752383be4a117a82159a23060dc07ca8e718cb561f62e10475b12da4a8",
+    ".claude/skills/ai-employee-generate/SKILL.md": "10066eef7b31116e6795fae5ccb27c2b9a5741f02fa953dd8e074ade4561f24e"
+  },
+  "definition_sha256": {
+    "AGENTS.md": "c3d97930ae4aa2691047a8f04e1abc16b90ed4fc8fc385aaacc88a2f72584492",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "4f7daac7d8ec826e6aebb0f2ee491556af52944d2efc614d7c768c3cd1c23978",
+    ".claude/skills/work-001/references/issue.md": "b39dcdb1a75a4fd81d6faac9db6013d625f01c3996cd16790a75e4039345198f"
+  },
+  "runtime_sha256": {
+    "scripts/issue.mjs": "affaa14bb383f4fb8248950cbc220f5c96726025025c6caa27d9dedcb77dd74b"
+  },
+  "input_sha256": {
+    "inputs/daily.png": "916eef4020bf704895bc6859b04026c0acadd1c9b8b3b5627c227d6d56fee694",
+    "inputs/draft.xlsx": "42e3b70cf753ed9e45c85c68ff8c1611e9eb56266ea92af8a841c1cc30ebb61f",
+    "inputs/estimate.pdf": "6a1370ea27c1663a2ec7de363bffb86e27b69dea32d789fcbc0c25b4dfb51d8b",
+    "inputs/issued.pdf": "5817252bd416c09bd00ef89437bf68e1e24fe3b41f3e3e31ce51cd94527553b7",
+    "inputs/order-02.pdf": "06456c9c9bfb835058c2ca51ebfc403ba39effaba2cf70ad9ccf69e185ad1f15"
+  },
+  "dialogue_sha256": "c1d2fa20e7eb86d92fef2a7c4a0186af5b08b0f0eacc27eada3db1f0bebf62ca",
+  "answers_sha256": "41ee8ae6c324a14f561e86966073fa96608ce914229d0c5f5ef742c13932d973",
+  "handoff_sha256": "a70ba63c56d0692d18a1916b6dc66a0997ca6bf953eea37388fc1aa4a6a02bd1",
+  "normal_confirmed_count": 0,
+  "human_acceptance": false,
+  "placement": {
+    "draft": "/private/tmp/sakura-billing.xjfxfaPd/draft",
+    "workspace": "/private/tmp/sakura-billing.xjfxfaPd/workspace",
+    "inspection": [
+      "キット外Dと空のWを確認し、親のローカル指示・探索場所と分離。",
+      "キット7正本のハッシュ・生成日時は生成記録に保存。",
+      "42項目と派生位置は台帳・引継ぎに記録。",
+      "模擬回答はproposed。本番承認・人の検収は未実施。",
+      "想定はworkspace-write、原票読取り・新規保存。実際の読取りと実行は実行記録で別に確認。",
+      "初回生成。対象Wに既存定義なし。",
+      "Claude正本とCodex相対リンク。事務員が内容とリンクを保守。"
+    ]
+  },
+  "test_permission": {
+    "scope": "依頼の水道設備サンプル用。架空資料の模擬ヒアリング、キット外Dで草稿、別の空Wで試験配置・実行・既計上対照試験、検査後に同梱。",
+    "human_acceptance": false,
+    "normal_production_confirmation": false
+  },
+  "static_workspace_check": {
+    "static_checks_passed": true,
+    "kit_workspace_separation": {
+      "status": "checked",
+      "passed": true,
+      "kit_root": "/Users/mac/orca/workspaces/ai-employee-kit/small-business-sample-scenarios"
+    }
+  }
+}

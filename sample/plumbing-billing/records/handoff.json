@@ -1,0 +1,28 @@
+{
+  "version": "1.0",
+  "skill_key": "001",
+  "files": {
+    "answers.json": "41ee8ae6c324a14f561e86966073fa96608ce914229d0c5f5ef742c13932d973",
+    "dialogue.json": "c1d2fa20e7eb86d92fef2a7c4a0186af5b08b0f0eacc27eada3db1f0bebf62ca",
+    "interview.md": "66d0b6da81f91d209a2b344a2c03e1cd2f7013a1ebedbf73912efaee5ff9bbc0"
+  },
+  "open": [
+    "通常の配置条件は未充足。事務員・代表の本番承認と人の検収は未実施。"
+  ],
+  "scope": {
+    "scope": "依頼の水道設備サンプル用。架空資料の模擬ヒアリング、キット外Dで草稿、別の空Wで試験配置・実行・既計上対照試験、検査後に同梱。",
+    "human_acceptance": false,
+    "normal_production_confirmation": false
+  },
+  "drafts": {
+    "employee-agents.draft.md": "AGENTS.md",
+    "employee-skill.draft.md": ".claude/skills/work-001/SKILL.md",
+    "claude.draft.md": "CLAUDE.md",
+    "definition.draft.md": "records/definition.md"
+  },
+  "derivations": [
+    "仕事001→work-001→正本と相対リンク",
+    "EMP-004→社員とSkillから定義記録への相対参照",
+    "EMP-004＋SKL-007→実行ごとの新規保存先。変更時は3派生と対象版を再評価する。"
+  ]
+}

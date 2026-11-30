@@ -44,7 +44,7 @@ def manifest(src):
 
 def fixture(root):
     kit = root / 'kit'
-    src = kit / 'sample/sales'
+    src = kit / 'sample/bento-orders'
     write(src / 'AGENTS.md', '# Employee\nKeep source inputs unchanged.\n')
     write(src / 'CLAUDE.md', '@AGENTS.md\n')
     write(src / '.claude/skills/work-001/SKILL.md',
@@ -85,7 +85,7 @@ def reject(call, reason, destination=None):
 
 
 def success(kit, src, dst):
-    receipt = copy.prepare('sales', dst, kit)
+    receipt = copy.prepare('bento-orders', dst, kit)
     require(receipt['copy_content_matches'] and receipt['structure']['all_passed'], 'copy/static check failed')
     link = dst / '.agents/skills/work-001'
     require(link.is_symlink() and os.readlink(link) == '../../.claude/skills/work-001', 'relative connection changed')
@@ -126,47 +126,55 @@ def main():
             lambda b, k, s: {'copy_content_matches': success(k, s, b / 'copied')['copy_content_matches']})
 
         # The setup is performed before the source-preservation snapshot.
+        def retired(b, k, s):
+            for case in ('sales', 'minutes', 'reconciliation'):
+                shutil.copytree(s, k / 'sample' / case, symlinks=True)
+                dst = b / case
+                reject(lambda: copy.prepare(case, dst, k), 'Unknown sample', dst)
+
+        run('retired_employees_are_not_distributed', retired)
+
         def legacy_setup(b, k, s):
-            old = k / 'sample/workspaces/sales'
+            old = k / 'sample/workspaces/bento-orders'
             old.parent.mkdir()
             shutil.move(s, old)
 
         run('no_fallback_to_legacy_workspaces',
-            lambda b, k, s: reject(lambda: copy.prepare('sales', b / 'copied', k), 'No such file', b / 'copied'),
+            lambda b, k, s: reject(lambda: copy.prepare('bento-orders', b / 'copied', k), 'No such file', b / 'copied'),
             legacy_setup)
 
         def existing(b, k, s):
             dst = b / 'existing'
             write(dst / 'keep.txt', 'retain')
-            result = reject(lambda: copy.prepare('sales', dst, k), 'already exists')
+            result = reject(lambda: copy.prepare('bento-orders', dst, k), 'already exists')
             require((dst / 'keep.txt').read_text() == 'retain', 'existing destination modified')
             return result
         run('existing_destination', existing)
         run('nested_in_kit', lambda b, k, s: reject(
-            lambda: copy.prepare('sales', k / 'new', k), 'must not contain', k / 'new'))
+            lambda: copy.prepare('bento-orders', k / 'new', k), 'must not contain', k / 'new'))
         run('destination_is_kit', lambda b, k, s: reject(
-            lambda: copy.prepare('sales', k, k), 'must not contain'))
+            lambda: copy.prepare('bento-orders', k, k), 'must not contain'))
         run('destination_ancestor_of_kit', lambda b, k, s: reject(
-            lambda: copy.prepare('sales', b, k), 'must not contain'))
+            lambda: copy.prepare('bento-orders', b, k), 'must not contain'))
 
         def alias(b, k, s):
             parent = b / 'alias-parent'
             parent.symlink_to(k, target_is_directory=True)
-            return reject(lambda: copy.prepare('sales', parent / 'new', k), 'must not contain', k / 'new')
+            return reject(lambda: copy.prepare('bento-orders', parent / 'new', k), 'must not contain', k / 'new')
         run('symlinked_parent_resolves_into_kit', alias)
         run('aliased_destination_is_kit', lambda b, k, s: reject(
-            lambda: copy.prepare('sales', b / 'alias', k), 'must not contain'),
+            lambda: copy.prepare('bento-orders', b / 'alias', k), 'must not contain'),
             lambda b, k, s: (b / 'alias').symlink_to(k))
 
         def dangling(b, k, s):
             link = b / 'destination-link'
             link.symlink_to(b / 'not-created')
-            result = reject(lambda: copy.prepare('sales', link, k), 'already exists')
+            result = reject(lambda: copy.prepare('bento-orders', link, k), 'already exists')
             require(link.is_symlink() and not (b / 'not-created').exists(), 'dangling destination replaced')
             return result
         run('dangling_destination_link', dangling)
         run('tampered_bundle', lambda b, k, s: reject(
-            lambda: copy.prepare('sales', b / 'tampered', k), 'hash/entry mismatch', b / 'tampered'),
+            lambda: copy.prepare('bento-orders', b / 'tampered', k), 'hash/entry mismatch', b / 'tampered'),
             lambda b, k, s: write(s / 'inputs/data.csv', 'changed'))
 
         def absolute_skill(b, k, s):
@@ -174,7 +182,7 @@ def main():
             link.unlink()
             link.symlink_to(s / '.claude/skills/work-001')
         run('absolute_skill_link', lambda b, k, s: reject(
-            lambda: copy.prepare('sales', b / 'absolute', k), 'Nonportable', b / 'absolute'), absolute_skill)
+            lambda: copy.prepare('bento-orders', b / 'absolute', k), 'Nonportable', b / 'absolute'), absolute_skill)
 
         def housekeeping(b, k, s):
             paths = ['.DS_Store', 'inputs/.DS_Store', '.agents/skills/.DS_Store',
@@ -205,13 +213,13 @@ def main():
                                      ('broken', 'absent', 'Nonportable'),
                                      ('unmanifested', 'inputs/data.csv', 'hash/entry mismatch')]:
             run('DS_Store_symlink_' + kind,
-                lambda b, k, s, reason=reason: reject(lambda: copy.prepare('sales', b / 'rejected', k), reason, b / 'rejected'),
+                lambda b, k, s, reason=reason: reject(lambda: copy.prepare('bento-orders', b / 'rejected', k), reason, b / 'rejected'),
                 lambda b, k, s, kind=kind, target=target: (s / '.DS_Store').symlink_to(s / target if kind == 'absolute' else target))
         run('DS_Store_directory_content_is_not_ignored', lambda b, k, s: reject(
-            lambda: copy.prepare('sales', b / 'rejected', k), 'hash/entry mismatch', b / 'rejected'),
+            lambda: copy.prepare('bento-orders', b / 'rejected', k), 'hash/entry mismatch', b / 'rejected'),
             lambda b, k, s: write(s / '.DS_Store/actual-data.txt', 'actual resource'))
         run('other_hidden_file_is_not_ignored', lambda b, k, s: reject(
-            lambda: copy.prepare('sales', b / 'rejected', k), 'hash/entry mismatch', b / 'rejected'),
+            lambda: copy.prepare('bento-orders', b / 'rejected', k), 'hash/entry mismatch', b / 'rejected'),
             lambda b, k, s: write(s / '.hidden', 'actual resource'))
 
         def container_setup(b, k, s):
@@ -220,10 +228,10 @@ def main():
             path.symlink_to('moved-skills', target_is_directory=True)
             manifest(s)
         run('relative_container_symlink_rejected_before_copy', lambda b, k, s: reject(
-            lambda: copy.prepare('sales', b / 'rejected', k), 'container must be an actual directory', b / 'rejected'),
+            lambda: copy.prepare('bento-orders', b / 'rejected', k), 'container must be an actual directory', b / 'rejected'),
             container_setup)
         run('whole_bundle_absolute_unreferenced_link', lambda b, k, s: reject(
-            lambda: copy.prepare('sales', b / 'rejected', k), 'absolute target', b / 'rejected'),
+            lambda: copy.prepare('bento-orders', b / 'rejected', k), 'absolute target', b / 'rejected'),
             lambda b, k, s: (s / 'unused').symlink_to(s / 'inputs/data.csv'))
 
         def external_setup(b, k, s):
@@ -236,15 +244,15 @@ def main():
                 require(path.resolve() != b / 'external.txt', 'external manifest was read')
                 return read_text(path, *args, **kwargs)
             with patch.object(Path, 'read_text', guarded):
-                return reject(lambda: copy.prepare('sales', b / 'rejected', k), 'outside workspace', b / 'rejected')
+                return reject(lambda: copy.prepare('bento-orders', b / 'rejected', k), 'outside workspace', b / 'rejected')
         run('external_manifest_symlink_not_read', external_manifest, external_setup)
 
         def loop_setup(b, k, s):
             (b / 'loop').symlink_to('loop')
         run('destination_symlink_loop_is_clean_error', lambda b, k, s: reject(
-            lambda: copy.prepare('sales', b / 'loop/new', k), 'Cannot resolve destination'), loop_setup)
+            lambda: copy.prepare('bento-orders', b / 'loop/new', k), 'Cannot resolve destination'), loop_setup)
         def loop_cli(b, k, s):
-            command = [sys.executable, '-I', '-B', str(k / 'scripts/prepare_sample_workspace.py'), 'sales', str(b / 'loop/new')]
+            command = [sys.executable, '-I', '-B', str(k / 'scripts/prepare_sample_workspace.py'), 'bento-orders', str(b / 'loop/new')]
             completed = subprocess.run(command, text=True, capture_output=True, check=False)
             require(completed.returncode == 1, 'CLI loop exit was not 1')
             require('Traceback' not in completed.stderr, 'CLI loop raised traceback')
@@ -254,7 +262,7 @@ def main():
                     'stderr': completed.stderr.strip(), 'exit_code': completed.returncode, 'traceback': False}
         run('destination_symlink_loop_CLI_no_traceback', loop_cli, loop_setup)
         run('bundle_symlink_loop_is_clean_error', lambda b, k, s: reject(
-            lambda: copy.prepare('sales', b / 'rejected', k), 'cycle or excessive chain', b / 'rejected'),
+            lambda: copy.prepare('bento-orders', b / 'rejected', k), 'cycle or excessive chain', b / 'rejected'),
             lambda b, k, s: (s / 'loop').symlink_to('loop'))
 
     report = {

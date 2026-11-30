@@ -2,9 +2,37 @@
 from pathlib import Path
 import tempfile,shutil,json,importlib.util,argparse
 s=importlib.util.spec_from_file_location('samples',Path(__file__).with_name('verify_samples.py'));v=importlib.util.module_from_spec(s);s.loader.exec_module(v)
+def output_layout_tests():
+    results = []
+    with tempfile.TemporaryDirectory(prefix='registered-output-') as temp:
+        root = Path(temp)
+        base = root / 'outputs/run/nested'
+        base.mkdir(parents=True)
+        html, report = 'outputs/run/nested/index.html', 'outputs/run/nested/result.json'
+        (root / html).write_text('<p>Fixture</p>')
+        (root / report).write_text('{}')
+        run = {'id': 'run', 'output_sha256': {html: v.sha(root / html), report: v.sha(root / report)},
+               'primary_output': html, 'report_path': report}
+        for name, changes, expected in [
+            ('registered_tree', {}, set()),
+            ('missing_primary', {'primary_output': 'index.html'}, {'v004_explicit_entrypoints'}),
+            ('wrong_result_type', {'report_path': html}, {'v004_explicit_entrypoints'}),
+            ('unregistered_file', {'output_sha256': {report: run['output_sha256'][report]}},
+             {'output_coverage', 'v004_explicit_entrypoints'}),
+        ]:
+            failed = set()
+            def check(key, passed):
+                if not passed:
+                    failed.add(key)
+            v.regenerated.check_outputs(root, dict(run, **changes), check, v.local)
+            results.append({'test': name, 'passed': failed == expected, 'failed_checks': sorted(failed)})
+    return results
+
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path);args=ap.parse_args();source=Path(__file__).resolve().parents[1];results=[]
- for case in v.regenerated.PUBLISHED_STAGE_SHA256:
+ ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path);ap.add_argument('--legacy-root',type=Path,help='Archived v004 KIT for producer-specific regressions');args=ap.parse_args()
+ source=args.legacy_root
+ results=output_layout_tests()
+ for case in v.regenerated.PUBLISHED_STAGE_SHA256 if source else ():
   raw=v.read(source/'sample'/case/'records/trace-v003.json')['raw']
   tests=[('valid',None,None,None),
    ('altered_generation_source', 'records/regeneration-v004.json',lambda d:d['source_sha256'].update({'docs/interview-qa.md':'0'*64}),'v004_template_sources'),

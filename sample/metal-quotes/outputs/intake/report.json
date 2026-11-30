@@ -1,0 +1,176 @@
+{
+  "run_id": "intake",
+  "human_acceptance": false,
+  "parameters": {
+    "sources": [
+      "inputs/request.txt",
+      "inputs/quotation.xlsx",
+      "inputs/order-traveler.pdf",
+      "inputs/K-17-A.pdf",
+      "inputs/K-17-B.pdf"
+    ]
+  },
+  "input_sha256": {
+    "inputs/request.txt": "9ebd2abca5b2ca6e37da97f738631abe90a6f64bc6d418af2d618f27ff78dc61",
+    "inputs/quotation.xlsx": "15dc63ed87a19fc11f63ca8459f3147dd30f956c1832bf6ed6a9530103d16f47",
+    "inputs/order-traveler.pdf": "b8cca7f6ab0735bfb7097821332f01f98b4cce74d6453d1a8e3d4584a5389aab",
+    "inputs/K-17-A.pdf": "4e65d32a5911694597ce6d19373d7dbf89cf766a30a399e13d7aa29681d68579",
+    "inputs/K-17-B.pdf": "2a50520c1296fad7450fb60d1e7a16240c2251ee8a8a4f35a851ddbe97cabbe8"
+  },
+  "definition_sha256": {
+    "AGENTS.md": "2793d60e7418e564ab19cfc1dad80d76980a48af83b091932774a40ae300123f",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "61db429fd2fe4b341fe5c2346e1ffef42bffbb7271a022f02dd8249f634f2295",
+    ".claude/skills/work-001/references/issue.md": "9a803091e7a50c2b4632e91a3c5a95bf7e5d35408e6b58e930970731df64d2be",
+    "scripts/issue.py": "d54c3f2855a30db9a27f0fb32e678730c5c8b2f43ecdde8d666801be846aab18"
+  },
+  "sources": [
+    "inputs/request.txt",
+    "inputs/quotation.xlsx",
+    "inputs/order-traveler.pdf",
+    "inputs/K-17-A.pdf",
+    "inputs/K-17-B.pdf"
+  ],
+  "source_labels": {
+    "inputs/request.txt": "依頼メール",
+    "inputs/quotation.xlsx": "前回見積",
+    "inputs/order-traveler.pdf": "製作指示控え",
+    "inputs/K-17-A.pdf": "A版図面",
+    "inputs/K-17-B.pdf": "B版図面"
+  },
+  "subject": "凪野機械株式会社　取付金具 K-17 の再見積",
+  "next_action": "今回は50個（+30個）、板厚2.0 mm（+0.4 mm）。受付はB版で空欄の仕上げを凪野機械に確認する。社長は回答を受けて見積条件を確定する。",
+  "rows": [
+    {
+      "item": "数量",
+      "previous": "20個",
+      "current": "50個",
+      "status": "差あり",
+      "action": "+30個",
+      "evidence": [
+        [
+          "inputs/quotation.xlsx",
+          "御見積書!A9:D10（K-17の数量）"
+        ],
+        [
+          "inputs/request.txt",
+          "本文「今度は50個」"
+        ]
+      ]
+    },
+    {
+      "item": "板厚",
+      "previous": "1.6 mm",
+      "current": "2.0 mm",
+      "status": "差あり",
+      "action": "+0.4 mm",
+      "evidence": [
+        [
+          "inputs/K-17-A.pdf",
+          "p.1 側面図・表題欄「板厚」"
+        ],
+        [
+          "inputs/K-17-B.pdf",
+          "p.1 側面図・表題欄「板厚」"
+        ]
+      ]
+    },
+    {
+      "item": "仕上げ",
+      "previous": "亜鉛めっき",
+      "current": "空欄（処理未指定）",
+      "status": "要確認",
+      "action": "受付から凪野機械へ、亜鉛めっきの継続・変更・処理なしのいずれかを確認。",
+      "evidence": [
+        [
+          "inputs/K-17-A.pdf",
+          "p.1 表題欄「仕上げ」"
+        ],
+        [
+          "inputs/quotation.xlsx",
+          "御見積書!C9:C10（表面処理）"
+        ],
+        [
+          "inputs/K-17-B.pdf",
+          "p.1 表題欄「仕上げ」"
+        ]
+      ]
+    },
+    {
+      "item": "適用図面",
+      "previous": "K-17 A版（2026年7月15日発行）",
+      "current": "K-17 B版（2026年11月27日発行）",
+      "status": "差あり",
+      "action": "前回は受注S-260721の控え「製図 26-071」で7月24日製作完了。今回は依頼メール添付のB版で見積。",
+      "evidence": [
+        [
+          "inputs/order-traveler.pdf",
+          "p.1 受注番号・対応見積・使用図面・完了記入"
+        ],
+        [
+          "inputs/quotation.xlsx",
+          "御見積書!D4（M-260710）"
+        ],
+        [
+          "inputs/K-17-A.pdf",
+          "p.1 上端の受注控え・控え番号、表題欄"
+        ],
+        [
+          "inputs/request.txt",
+          "添付名 K-17-B.pdf"
+        ],
+        [
+          "inputs/K-17-B.pdf",
+          "p.1 表題欄「図番」「改訂」「発行日」"
+        ]
+      ]
+    },
+    {
+      "item": "材質・外形・穴・加工注記",
+      "previous": "SPCC、80 × 40 mm。4-φ6.5 mm 貫通。切断端面のバリを除去。",
+      "current": "SPCC、80 × 40 mm。4-φ6.5 mm 貫通。切断端面のバリを除去。",
+      "status": "一致",
+      "action": "穴中心間は横60 mm・縦20 mm。左端から左列、下端から下段の穴中心までは各10 mm。両版で一致。",
+      "evidence": [
+        [
+          "inputs/K-17-A.pdf",
+          "p.1 表題欄「材質」・正面図・加工注記1、2"
+        ],
+        [
+          "inputs/K-17-B.pdf",
+          "p.1 表題欄「材質」・正面図・加工注記1、2"
+        ]
+      ]
+    }
+  ],
+  "email": "件名：取付金具 K-17（B版・50個）再見積の仕上げについて\n\n凪野機械株式会社\n調達課　水野 葵 様\n\nいつもお世話になっております。汐路板金の小川です。\n取付金具 K-17、50個の再見積をご依頼いただき、ありがとうございます。\n\n添付いただいたB版の図面では、仕上げ欄が空欄でした。\n今回も前回と同じ亜鉛めっきでよろしいでしょうか。\n別の処理をご希望の場合はその処理名を、処理が不要の場合は「処理なし」とお知らせください。\n\nよろしくお願いいたします。\n\n汐路板金　受付\n小川",
+  "execution_context": {
+    "社員名（依頼時の社員定義）": "汐路板金の見積受付係",
+    "発見された社員業務Skill": "work-001（見積受付）",
+    "発見先": ".agents/skills/work-001/SKILL.md",
+    "読んだ正本": ".claude/skills/work-001/SKILL.md",
+    "手順版": "1.1",
+    "読んだ参照先": [
+      "AGENTS.md",
+      "records/definition.md",
+      ".claude/skills/work-001/references/issue.md",
+      "scripts/issue.py"
+    ],
+    "発行方法": "社員フォルダで scripts/issue.py に照合データと実行名 intake を渡す。",
+    "環境確認": "発見先と正本は同一ファイル。原票5点は inputs/ 内の実ファイル。保存先は社員フォルダ内の未使用名。標準ランタイムのPythonで実読。"
+  },
+  "verification": [
+    "request.txtの差出人・宛名・本文・添付名を確認。依頼数量50個と添付K-17-B.pdfを特定。",
+    "openpyxlの読取り専用モードで実ブック唯一のシート「御見積書」を開いた。D4の見積番号、9行目の項目と単位、10行目の図番・表面処理・数量を確認。",
+    "PDF3点（各1ページ）をpypdfium2で全ページ画像化し目視。A・B両版の表題欄は拡大画像でも再照合。寸法は図示数値を転記。",
+    "前回見積M-260710（御見積書!D4）と製作指示控えp.1「対応見積」が一致。受注S-260721、K-17 A版、製図 26-071、7月24日の完了記入を確認。A版図面p.1の受注控え・控え番号、表題欄の図番・改訂が一致。",
+    "B版図面p.1で図番K-17・改訂B・板厚2.0 mm・仕上げ欄空白を確認。同じK-17という依頼文は品番の一致。B版の板厚を今回条件とした。",
+    "比較表の数量・板厚は今回から前回を差し引いた値。表題欄の板厚は両版とも側面図と一致。両図の材質、外形寸法、穴径・数・位置、加工注記を突合。",
+    "得意先への質問はB版の仕上げ欄の欠落に対応する1件。前回の亜鉛めっきは参照値。前回見積の単価・一括製作・一括納入条件を今回の条件に転記せず、価格・納入条件の判断は社長に残した。"
+  ],
+  "pending": [
+    "見積条件：受付が凪野機械株式会社 調達課にK-17 B版の仕上げを照会し、回答を得る。",
+    "検収：社長が比較表・メール案・照合控えを確認する。"
+  ],
+  "mail_status": "受付用の未送信案"
+}

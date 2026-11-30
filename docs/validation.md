@@ -1,55 +1,47 @@
-# 検証範囲と配布物
+# 同梱3社員の検証範囲
 
-現行版は、普通の仕事の言葉で行った別AIセッション間の模擬ヒアリングから社員定義を作り、3つのnative Codex会話で架空資料を処理した例です。生成・社員構造・Skillの読込み・業務実行・検算・人の検収を区別しています。人の検収は全例falseです。
+比較表で開く原資料と成果は、それぞれの社員フォルダに保存した架空案件の実ファイルです。各社員の `records/generation.json` に生成時の定義、`records/execution.json` に試験実行で使った版と入出力、`records/verification.json` に照合結果があります。今回の配布検査はこれらの保存物を使います。
 
-[2026年11月5〜6日の生成・実行と画面確認](validation-v004.md)に、各run、原資料からの検算205項目、実ブラウザでの確認範囲と限界を記載しています。2026年11月8日の配布整理では業務を再実行せず、確認済みプレビューの入力・定義・成果を同じbytesでsampleへ移しました。
+| 社員 | 原資料と照合した結果 | 対照試験・記録 |
+| --- | --- | --- |
+| こよみ弁当 | 10社のFAXで138食。電話4件の反映後は日替わり84食・幕の内56食で、厨房と積込がともに140食。B社の受渡場所を配達前に確認。 | [変更前の票・変更後の票・重複読取りの検算](validation/bento-orders/README.md) |
+| 汐路板金 | K-17の数量は20個から50個、板厚は1.6 mmから2.0 mm。今回図面の仕上げ欄は空欄で、受付が得意先に確認。 | [確定図の欠落時に板厚差を保留する試験](validation/metal-quotes/README.md) |
+| 東町設備 | 201号室の混合栓1台・税別18,000円を転記。止水栓2個は金額を空欄にして職長へ照会。 | [発行済み控え・入力済み下書きを個別に差し替える試験](validation/plumbing-billing/README.md) |
 
-## 再現できる静的・回帰検査
+## 配布と回帰試験
 
-Python 3.10以降と既存のPyYAML、JavaScriptの検査にはNode.jsを使います。必要なPython依存はscripts/requirements-validation.txtに記載しています。
+Python 3.10以上を使用します。配布・配置検査にはPyYAML、町工場と水道設備の原票検査にはopenpyxlとpypdfが必要です。閲覧用サーバーはPython標準ライブラリで動きます。
 
 ```sh
+python3 -m pip install -r scripts/requirements-validation.txt
 python3 -B scripts/verify_samples.py
 python3 -B scripts/test_samples.py
+python3 -B scripts/test_employee_workspace.py
+python3 -B scripts/test_prepare_sample_workspace.py
 python3 -B scripts/test_current_trace.py
 python3 -B scripts/test_trace_v003.py
 python3 -B scripts/test_regeneration_v004.py
-python3 -B scripts/test_employee_workspace.py
-python3 -B scripts/test_prepare_sample_workspace.py
+python3 -B scripts/test_bento_orders.py
+python3 -B scripts/test_metal_quotes.py
+python3 -B scripts/test_plumbing_billing.py
 python3 -B -m unittest discover -s dashboard -p test_dashboard.py
-node dashboard/test_markdown_view.cjs
-node dashboard/test_source_pages.cjs
+node --test dashboard/test_markdown_view.cjs dashboard/test_source_pages.cjs
 ```
 
-| 検査 | 今回の合格数 | 意味 |
-| --- | --- | --- |
-| verify_samples | 717 | 配布ファイル、原対話・台帳、定義、現在run、入力・成果hashの対応 |
-| test_samples | 25 | 現行社員の配布構造・参照・出所の拒否動作 |
-| test_current_trace | 30 | 従来の追跡契約を小さな人工fixtureで検査 |
-| test_trace_v003 | 63 | 逐次ヒアリング・表示変換・子要素参照・旧形式の互換性 |
-| test_regeneration_v004 | 72 | 再生成・新run・表示修正の対応、原文やhash改変の拒否 |
-| test_employee_workspace | 126 | 社員構造・リンク境界の人工fixture |
-| test_prepare_sample_workspace | 24 | コピー補助の人工fixture |
-| dashboard HTTP | 32 | 許可されたファイルの表示と配信境界 |
-| Markdown | 17 | 原文・構造の表示と安全なリンク処理 |
-| 原文ページング・検索 | 11 | 分割・検索位置・Unicode・空状態 |
+配布検査は3社員の構造、相対リンク、原資料・定義・実行・成果のハッシュを照合します。コピー補助は社員フォルダをキット外の新しい場所へコピーし、元とコピーの内容を比較します。各社員のREADMEに実行例があります。[社員一覧](../sample/README.md)
 
-人工fixtureの合格を業務実行や人の承認に数えていません。旧v002配布の回帰32件と旧v003配布559項目は、配布外に保全した版でも確認しました。従来の検査分岐は残し、現行のデフォルト検査は旧プレビューを必要としません。
+11月30日の配布検査は212項目、配布構造の回帰は32件、社員構造126件、コピー補助25件が合格しました。業務別の検算・回帰は弁当8件、町工場12件、水道設備16件です。ダッシュボードのHTTP試験36件には、廃止した社員名で原文・プレビュー・原本を要求したときの拒否も含みます。
 
-## 配布に含めるもの
+ダッシュボードを起動し、PlaywrightとChromiumを用意した環境で次のコマンドを実行します。インストール済みChromeの実行ファイルは `CHROME_PATH`、別ポートを使う場合は `DASHBOARD_PORT` で指定できます。
 
-- キットの正本、仕様、Q&A、テンプレート、interview/generate Skill。
-- 3社員の現行AGENTS・Skill、架空入力、ヒアリング、最新runの実際の成果。
-- 原対話・各往復の出所、回答台帳、表示変換、生成・実行・検算の小さな確認記録。
-- 再生成と表示修正の前後を既存の厳密な検査で照合するための、hashで固定した非実行の原物。records/prior-definitionとrecords/prior-uiはこの検査の依存資料で、最新成果には表示しません。
-- ダッシュボード、そのローカル資材・ライセンス、デザイン記録、検査スクリプト。
+```sh
+node --test dashboard/test_bento_orders_browser.cjs dashboard/test_metal_quotes_browser.cjs dashboard/test_plumbing_billing_browser.cjs
+```
 
-作業用previews、private、草稿、バックアップ、画面キャプチャ、全nativeログ、プロフィール、キャッシュ、準備・配布状態の中間manifestはGitに含めません。外部Impeccable本体はプロジェクト内に別途インストールし、Git管理外とします。
+比較表からヒアリング・定義・業務手順、原票、比較用の票、実際の成果を開き、画面幅1280px・390pxで照合します。原本の取得は登録済みファイルとバイト単位で比較します。[PC表示](validation/dashboard-compare/pc-1280-full.png) ／ [スマホ幅表示](validation/dashboard-compare/mobile-390-full.png)
 
-## 記録の時点と限界
+旧形式の追跡・再生成検査は小さな人工データで再現できます。旧形式固有の変換記録を検査するときだけ、該当する版のキットを `test_trace_v003.py` または `test_regeneration_v004.py` の `--legacy-root` に指定します。
 
-source_commitは実在するキット基準46a32645334997330a395cf1ea5be827892037bfです。生成・実行記録内の「未コミット」等は、その記録を作成した時点を表します。後から架空の公開URLやcommitへ書き換えません。生成時の「業務未実行」と、後続の実行・表示修正は別記録です。
+## 記録の読み方
 
-自動Skill発見の独立証明と人の検収は未実施です。売上の金額集計保留、会議の担当・期限不明、請求照合の要確認を維持しています。日本語フォントの同梱で成果HTML/CSSが約13MBとなるものがあり、初回表示の重さが残ります。
-
-生成済み定義・原対話・成果・外部ライセンスのbytesは実行証拠と照合するため保持します。これらにはMarkdownの改行用末尾空白や末尾の空行等が含まれ、git diff --checkの診断が残る場合があります。配布整理で原物を整形し直したり、hashを更新して検査を通したりしていません。
+架空の担当者役の回答は試験用の提案です。キットからの生成・配置、業務用の会話で観察したAGENTSやSkillの読込み、架空業務の実行、原票との照合を各実演記録に分けて記載しています。今回の配布整理に伴う新しい社員業務の実行、人による業務検収、実機スマートフォンとClaude Codeでの動作確認は行っていません。

@@ -2,6 +2,20 @@
 
 const $ = id => document.getElementById(id);
 const guides = {
+  'plumbing-billing': {
+    name: '水道設備の請求準備', purpose: '桜館の月末締め。東町設備の事務員が部屋ごとの工事を見直し、未請求の追加工事を今月の請求下書きに移します。',
+    role: '事務員・職長', task: '完了した作業を注文・見積・既発行控え・下書きと突き合わせ、転記できる行を揃える。', decision: '事務員が転記を決め、現場の範囲は職長に確認。代表が金額と発行を決裁する。',
+    materials: '11月24日の日報写真、追加注文書2号、当初見積、既発行の請求控え、作業中の請求Excel。',
+    steps: ['日報で各部屋の作業と完了を確認する。','見積と注文書で別料金の範囲を読み、発行控え・今月の下書きの両方を照合する。','転記候補だけを別のExcelにまとめ、工事代に含むか判断できない分を職長に聞く。'],
+    result: '桜館 11月の請求転記用明細', outcome: '201号室の混合栓交換1台・税別18,000円を転記候補とし、止水栓2個は職長の回答を待ちます。'
+  },
+  'metal-quotes': {
+    name: '町工場の見積受付', purpose: '凪野機械から届いた取付金具の再見積依頼を、汐路板金の受付が社長へ引き継ぎます。',
+    role: '汐路板金の受付', task: '製作に使った図面を特定し、前回と今回の条件・根拠・確認先を並べる。', decision: '受付が先方に仕上げを確認し、社長が加工可否と見積価格を決める。',
+    materials: '依頼メールと添付図面、前回の見積Excel、製作に使った図面の控え、受注時の製作指示控え。',
+    steps: ['メールの添付名と、受注控えに記録された図番・版・控え番号を照合する。', '数量は見積とメール、仕様は前回の製作図と今回の図面から読み、欄・セルを根拠に残す。', '比較できた差と未確認の条件を社長に渡し、取引先への質問を下書きする。'],
+    result: '取付金具 K-17 の見積条件比較表', outcome: '前回20個から今回は50個。B版では板厚が2.0 mmに変わり、仕上げは受付から取引先に確認します。'
+  },
   'bento-orders': {
     name: 'お弁当の受注', purpose: 'こよみ弁当の受付で、前日のFAXと電話メモから、翌日いくつ作り、どの会社に何を届けるかをまとめます。',
     role: 'こよみ弁当', task: '指定された原票を読み、注文変更を一度だけ反映して厨房票と積込票を作る。', decision: '数量の変更は店主が照合し、受渡場所の空欄は配達担当が出発前に先方へ聞く。',
@@ -9,27 +23,6 @@ const guides = {
     steps: ['FAXの納品日・会社・品名・注文数・受渡場所を読む。','受付時刻順に元のFAXと直前の数量を照らし、該当する品だけを変更する。','厨房と積込の合計を突き合わせ、未確認の場所には確認先を添える。'],
     result: '11月18日の厨房票・積込票', outcome: 'FAX時点の138食から4件の変更で140食に。厨房と10社の積込みが一致し、配達前の確認はB社の受渡場所1件です。',
     earlier: {name: 'fax-only.html', label: '変更前の票を見る（10社のFAXのみ）'}
-  },
-  sales: {
-    name: '店舗売上の整理', purpose: '月の売上をまとめる前に、各店舗の資料を並べ、数字を確定するために何を聞くべきか整理します。',
-    role: '営業事務', task: '資料の揃い方を確かめ、確認が必要な行を拾う。', decision: '店舗へ問い合わせ、数量・価格や返品の扱いを決める。',
-    materials: '各店舗の売上明細、返品記録、商品・価格の対応表、店舗からのメモ。対象は2026年9月、比較用は8月です。',
-    steps: ['対象月と比較月の明細を集め、対象外の行を分ける。','数量の空欄、名前や価格の違い、返品の対応先を元の行と照らす。','店舗や経理に聞くことを、該当する明細と一緒にまとめる。'],
-    result: '店舗・経理への確認一覧', outcome: '対象月・比較月の確認事項は21件、対象外は5件です。売上金額の集計は保留しています。'
-  },
-  minutes: {
-    name: '会議の引継ぎ', purpose: '販売会の打合せに出られなかった人に、今も有効な決定と、自分が次にする仕事を渡します。',
-    role: '販売会の事務担当', task: '複数の会議をたどり、現在の決定と人別の作業を整理する。', decision: '担当や期限の食い違いを企画責任者に確かめ、欠席者へ渡す。',
-    materials: '販売会の会議メモ8回分。10月12日の第8回までを対象に、10月15日時点の作業を整理します。',
-    steps: ['同じ議題を会議の日付順に追い、決定・提案・変更を読み分ける。','人別の作業と期限をまとめ、完了・取消を分ける。','担当や期限が食い違う作業に、元の記述と責任者への問いを添える。'],
-    result: '欠席者に渡す、人別の作業と決定事項', outcome: '宿題24件のうち未完了は16件。担当や期限を確認する仕事は、その場で会議の原文を見比べられます。'
-  },
-  reconciliation: {
-    name: '請求と入金の照合', purpose: '請求と銀行の入金を突き合わせ、どの請求への支払いか、経理がどこを確認する必要があるかを整理します。',
-    role: '経理担当', task: '入金の対応候補と残額を整理し、判断を保留した理由を残す。', decision: '曖昧な組み合わせや差額を確かめ、帳簿への反映を決める。',
-    materials: '請求明細、銀行の入金明細、取引先一覧、照合条件。2026年10月15日を基準に照らし合わせます。',
-    steps: ['請求・入金の明細を取り込み、取引先と照合条件を確かめる。','請求と入金の対応候補を調べ、金額や残額を突き合わせる。','候補が複数ある入金や条件外の差額に、保留理由と確認先を添える。'],
-    result: '請求ごとの照合結果と保留理由', outcome: '請求100件のうち、照合済み74件、保留19件、未入金7件。経理が確認する案件を根拠と一緒に読めます。'
   }
 };
 
@@ -106,7 +99,7 @@ async function preview(target, file, signal, title) {
     if (signal.aborted) return;
     const frame = node('iframe');
     frame.title = title;
-    frame.setAttribute('sandbox', file.links_to_papers ? 'allow-popups allow-popups-to-escape-sandbox' : 'allow-scripts');
+    frame.setAttribute('sandbox', file.links_to_papers ? 'allow-popups allow-popups-to-escape-sandbox allow-downloads' : 'allow-scripts');
     frame.referrerPolicy = 'no-referrer';
     frame.loading = 'lazy';
     frame.src = file.preview_url;
@@ -335,7 +328,8 @@ function readRoute() {
   if (path === 'main') { if (!document.body.dataset.view) showCompare(); $('main').focus(); return; }
   if (!employees.length) return;
   const [id, section] = path.split('/');
-  const person = employees.find(item => item.id === id) || employees[0];
+  const person = employees.find(item => item.id === id);
+  if (!person) { showCompare(); return; }
   if (person !== current) showSample(person);
   if (section !== 'reference') $('linked-record').hidden = true;
   if (!section && id === person.id) window.scrollTo({top:0});

@@ -1,0 +1,87 @@
+{
+  "schema_version": 2,
+  "layout_version": "sample-layout-v003",
+  "case": "metal-quotes",
+  "definition_version": "1.1",
+  "human_acceptance": false,
+  "hearing_record": "interview.md",
+  "definition_record": "records/definition.md",
+  "input_labels": {
+    "inputs/request.txt": "今回の依頼メール",
+    "inputs/K-17-B.pdf": "今回の添付図面 B版",
+    "inputs/order-traveler.pdf": "前回の製作指示控え",
+    "inputs/K-17-A.pdf": "前回の製作確定図 A版",
+    "inputs/quotation.xlsx": "前回の見積書（Excel）"
+  },
+  "current_definition_sha256": {
+    "AGENTS.md": "2793d60e7418e564ab19cfc1dad80d76980a48af83b091932774a40ae300123f",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "61db429fd2fe4b341fe5c2346e1ffef42bffbb7271a022f02dd8249f634f2295",
+    ".claude/skills/work-001/references/issue.md": "9a803091e7a50c2b4632e91a3c5a95bf7e5d35408e6b58e930970731df64d2be",
+    "interview.md": "8da0d5d392f3c82f0aada5840359955067a1ae598c5ae0d0fa9b25b606d9c7e0",
+    "records/definition.md": "608ed3d22247d525266af2157ba8e4731add10f26238d7fe253aabccb5baf203"
+  },
+  "input_sha256": {
+    "inputs/K-17-A.pdf": "4e65d32a5911694597ce6d19373d7dbf89cf766a30a399e13d7aa29681d68579",
+    "inputs/K-17-B.pdf": "2a50520c1296fad7450fb60d1e7a16240c2251ee8a8a4f35a851ddbe97cabbe8",
+    "inputs/order-traveler.pdf": "b8cca7f6ab0735bfb7097821332f01f98b4cce74d6453d1a8e3d4584a5389aab",
+    "inputs/quotation.xlsx": "15dc63ed87a19fc11f63ca8459f3147dd30f956c1832bf6ed6a9530103d16f47",
+    "inputs/request.txt": "9ebd2abca5b2ca6e37da97f738631abe90a6f64bc6d418af2d618f27ff78dc61"
+  },
+  "cleanup": {
+    "business_rerun": false
+  },
+  "traceability": {
+    "schema": "quote-intake-v1",
+    "files": {
+      "records/answers.json": "afc2afc415552638e01d6e0f67a10fc79dd8dcd3ca42b04e5dfa54d1f7931035",
+      "records/definition.md": "608ed3d22247d525266af2157ba8e4731add10f26238d7fe253aabccb5baf203",
+      "records/dialogue.json": "a5333de86c78a23c444197c3697f06bab292adb2b1cd81a0805c89fa7223fb0f",
+      "records/execution.json": "fa364bf1027cb659e4a29b341fb98a65a2f58eeddeb5c628acb3ca9fbe522cce",
+      "records/generation.json": "47f88352fce39862753f6d139a7fa5063f36f8f5c6856f629a6bbcc0d1163230",
+      "records/handoff.json": "08b642812bad250ebc11ba6fda508e2c407ee7d36c0ed0660712ba213e203123",
+      "records/missing-drawing.json": "25a844c24b7677cfbb7903193b1711f77dc3b617c35633978e45f672bf08608f",
+      "records/verification.json": "55fffdc98792494c8894c7f6429e94232960b9fbe1796347f256998252f709d8"
+    },
+    "handoff_bindings": {
+      "records/dialogue.json": "dialogue.json",
+      "records/answers.json": "answers.json",
+      "interview.md": "interview.md"
+    }
+  },
+  "latest_run": {
+    "id": "intake",
+    "layout": "quote-comparison",
+    "business_request": "受付からの依頼です。inputs/ にある今回の一件の原資料をすべて照合し、社長用の見積条件比較表と、得意先への質問メール案を発行してください。出力する新規実行名は intake です。外部送信はしません。社員フォルダの通常手順を使い、元資料を保持してください。社員フォルダ外の案件資料や既存成果は参照しません。PDFは表題欄も画像で確認し、Excelは実ファイルを読んでください。このMacにはCodexの標準ランタイムにPDF表示とExcel読取用のPythonがあります。最終報告には最初から与えられていた社員名・発見された業務Skill、実際に選んで読んだ手順と資料、確認待ちを記録してください。",
+    "parameters": {
+      "sources": [
+        "inputs/request.txt",
+        "inputs/quotation.xlsx",
+        "inputs/order-traveler.pdf",
+        "inputs/K-17-A.pdf",
+        "inputs/K-17-B.pdf"
+      ]
+    },
+    "primary_output": "outputs/intake/report.html",
+    "output_sha256": {
+      "outputs/intake/question.txt": "dbe6dbef3bd9edad10b820cbff259975a4edfa00f05238892007c8e1b6adcfd7",
+      "outputs/intake/report.html": "c7b0c576897d86884838612a673455679cfbc7d90193999a52676a8b0e55c40f",
+      "outputs/intake/report.json": "9ea6932d921947cdd4ea91d93bbf781eadfc5c90a4accaedf79630fecd23c97c"
+    },
+    "evidence_kind": "local-native",
+    "source_commit": "548013fd52307960a25af8cb9bbc66007a5970ec",
+    "source_commit_scope": "生成キットの基準版。新規サンプルはこのコミットの後に作成。",
+    "executed_definition_sha256": {
+      "AGENTS.md": "2793d60e7418e564ab19cfc1dad80d76980a48af83b091932774a40ae300123f",
+      "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+      ".claude/skills/work-001/SKILL.md": "61db429fd2fe4b341fe5c2346e1ffef42bffbb7271a022f02dd8249f634f2295",
+      ".claude/skills/work-001/references/issue.md": "9a803091e7a50c2b4632e91a3c5a95bf7e5d35408e6b58e930970731df64d2be",
+      "scripts/issue.py": "d54c3f2855a30db9a27f0fb32e678730c5c8b2f43ecdde8d666801be846aab18"
+    },
+    "independent_verification": {
+      "path": "records/verification.json",
+      "sha256": "55fffdc98792494c8894c7f6429e94232960b9fbe1796347f256998252f709d8",
+      "checks": 12
+    }
+  }
+}

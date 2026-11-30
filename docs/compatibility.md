@@ -77,4 +77,4 @@ python3 -I -B scripts/test_samples.py
 
 ## 収録サンプル
 
-`sample/sales/`・`sample/minutes/`・`sample/reconciliation/` が、それぞれ社員workspaceそのものです。[社員一覧](../sample/README.md)からヒアリング、設定、入力、成果物、記録を確認できます。社員フォルダ全体をK外へコピーして使います。`.agents` / `.claude` の隠しディレクトリと相対リンクも含めてください。生成時の確認と、コピー先での認識・実行は別に記録します。
+`sample/bento-orders/`・`sample/metal-quotes/`・`sample/plumbing-billing/` が、それぞれ社員workspaceそのものです。[社員一覧](../sample/README.md)からヒアリング、設定、入力、成果物、記録を確認できます。社員フォルダ全体をK外へコピーして使います。`.agents` / `.claude` の隠しディレクトリと相対リンクも含めてください。生成時の確認と、コピー先での認識・実行は別に記録します。

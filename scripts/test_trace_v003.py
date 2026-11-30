@@ -142,8 +142,73 @@ def related_receipt_fixture(root):
     put(root/'records/verification.json',verification)
 
 
+def archived_producer_checks(args):
+    results=[]
+    producer=args.legacy_root/'sample/minutes'
+    for name,mutation,expected in [
+        ('producer_valid',None,None),
+        ('producer_raw_changed',('records/dialogue.json',lambda d:d['turns'][0].update(answer_text='改稿')),'v003_producer_original_recovery'),
+        ('producer_text_changed',('records/dialogue.json',lambda d:d['utterances'][0].update(text='改稿')),'v003_producer_utterance_projection'),
+        ('producer_map_changed',('records/conversion.json',lambda d:d['turns_to_utterances'][0].update(source_turn_pointer='/turns/1')),'v003_producer_conversion_map'),
+        ('producer_row_source_changed',('records/answers.json',lambda d:d['rows'][0].update(source_refs=['case01:answer:001'])),'v003_producer_ledger_recovery')]:
+        with tempfile.TemporaryDirectory(prefix='producer-artificial-',dir=args.temp_root) as temp:
+            root=Path(temp)
+            try:
+                contract=samples.read(producer/'records/trace-v003.json')
+                original=samples.read(producer/'records/conversion.json')['source_originals']
+                names=set(original.values())|{contract['raw'][n]['path'] for n in ['dialogue','answers']}|{'records/dialogue.json','records/answers.json','records/conversion.json'}
+                for n in names:
+                    target=root/n;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(producer/n,target)
+                if mutation:change(root,*mutation)
+                checks=[]
+                v.check_producer_conversion(root,samples.read(root/contract['raw']['dialogue']['path']),samples.read(root/contract['raw']['answers']['path']),lambda n,p:checks.append((n,bool(p))),samples.local)
+                failed=[n for n,p in checks if not p]
+                assert failed==[] if expected is None else expected in failed,(expected,failed)
+                results.append({'name':name,'passed':True,'detected':failed})
+            except Exception:results.append({'name':name,'passed':False,'error':traceback.format_exc()})
+    for name,mutation,expected in [
+        ('sales_supplement_valid',None,None),
+        ('sales_raw_changed',('records/dialogue.json',lambda d:d['turns'][0].update(answer_text='改稿')),'v003_supplement_original_recovery'),
+        ('sales_text_changed',('records/dialogue.json',lambda d:d['utterances'][0].update(text='改稿')),'v003_supplement_utterances'),
+        ('sales_map_changed',('records/conversion.json',lambda d:d['dialogue']['mapping'][0].update(source_pointer='/turns/1/question/text')),'v003_supplement_conversion_map'),
+        ('sales_row_value_changed',('records/answers.json',lambda d:d['rows'][0].update(value='変更')),'v003_supplement_ledger_map'),
+        ('sales_source_invented',('records/output-correspondence.json',lambda d:d['entries'][0].update(source_refs=['case01:answer:999'])),'v003_supplement_correspondence_source'),
+        ('sales_source_other_case',('records/output-correspondence.json',lambda d:d['entries'][0].update(source_refs=['case02:answer:001'])),'v003_supplement_correspondence_source'),
+        ('sales_child_invented',('records/output-correspondence.json',lambda d:d['parameter_children'][0].update(source_ref=['case01:answer:999'])),'v003_supplement_parameter_children'),
+        ('sales_child_other_case',('records/output-correspondence.json',lambda d:d['parameter_children'][0].update(source_ref=['case03:answer:001'])),'v003_supplement_parameter_children'),
+        ('sales_child_wrong_key',('records/output-correspondence.json',lambda d:d['parameter_children'][0].update(key='other')),'v003_supplement_parameter_children'),
+        ('sales_target_hash_changed',('records/output-correspondence.json',lambda d:d['entries'][0].update(target_file_sha256='0'*64)),'v003_supplement_correspondence_targets'),
+        ('sales_generated_value_changed',('records/output-correspondence.json',lambda d:d['entries'][0].update(generated_value='記録にない意味')),'answer_to_generated_body'),
+        ('sales_scope_summary_changed',('records/output-correspondence.json',lambda d:d['entries'][1].update(generated_value='金額を集計する')),'v003_supplement_scope_summary')]:
+        with tempfile.TemporaryDirectory(prefix='sales-producer-artificial-',dir=args.temp_root) as temp:
+            root=Path(temp)/'case'
+            try:
+                producer=args.legacy_root/'sample/sales';root.mkdir()
+                for directory in ['records','.claude']:shutil.copytree(producer/directory,root/directory,symlinks=True)
+                for name in ['AGENTS.md','CLAUDE.md','interview.md']:shutil.copyfile(producer/name,root/name)
+                # Restore the hash-bound v003 snapshot only inside this fixture.
+                prior=root/'records/prior-definition/index.json'
+                if prior.exists():
+                    for name,binding in samples.read(prior)['definitions'].items():
+                        target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
+                        shutil.copyfile(root/binding['path'],target)
+                contract=samples.read(root/'records/trace-v003.json')
+                if mutation:change(root,*mutation)
+                # Reseal the artificial artifact envelope so a semantic/map
+                # negative cannot pass merely by detecting an unrelated hash.
+                contract['producer_artifacts']={n:samples.sha(root/n) for n in contract['producer_artifacts']}
+                checks=[]
+                v.check_supplement_conversion(root,samples.read(root/contract['raw']['dialogue']['path']),samples.read(root/contract['raw']['answers']['path']),samples.read(root/'records/generation.json'),contract,lambda n,p:checks.append((n,bool(p))),samples.local)
+                failed=[n for n,p in checks if not p]
+                assert failed==[] if expected is None else expected in failed,(expected,failed)
+                assert 'v003_supplement_artifact_hashes' not in failed
+                results.append({'name':name,'passed':True,'detected':failed})
+            except Exception:results.append({'name':name,'passed':False,'error':traceback.format_exc()})
+    return results
+
+
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path);parser.add_argument('--temp-root',type=Path);parser.add_argument('--legacy-root',type=Path,default=HERE.parent,help='Explicit unchanged v003 sample root for legacy producer fixtures');args=parser.parse_args()
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path);parser.add_argument('--temp-root',type=Path);parser.add_argument('--legacy-root',type=Path,help='Optional archived KIT root for legacy producer fixtures');args=parser.parse_args()
     tests=[('valid',None,None,None)]
     def entry(d):return d['entries'][0]
     def param(d):return d['runtime_parameters'][0]
@@ -208,66 +273,8 @@ def main():
             except Exception:results.append({'name':name,'passed':False,'error':traceback.format_exc()})
     # Copies of the current producer presentation test only the mechanical map.
     # They are temporary artificial validator fixtures, never native executions.
-    producer=args.legacy_root/'sample/minutes'
-    for name,mutation,expected in [
-        ('producer_valid',None,None),
-        ('producer_raw_changed',('records/dialogue.json',lambda d:d['turns'][0].update(answer_text='改稿')),'v003_producer_original_recovery'),
-        ('producer_text_changed',('records/dialogue.json',lambda d:d['utterances'][0].update(text='改稿')),'v003_producer_utterance_projection'),
-        ('producer_map_changed',('records/conversion.json',lambda d:d['turns_to_utterances'][0].update(source_turn_pointer='/turns/1')),'v003_producer_conversion_map'),
-        ('producer_row_source_changed',('records/answers.json',lambda d:d['rows'][0].update(source_refs=['case01:answer:001'])),'v003_producer_ledger_recovery')]:
-        with tempfile.TemporaryDirectory(prefix='producer-artificial-',dir=args.temp_root) as temp:
-            root=Path(temp)
-            try:
-                contract=samples.read(producer/'records/trace-v003.json')
-                original=samples.read(producer/'records/conversion.json')['source_originals']
-                names=set(original.values())|{contract['raw'][n]['path'] for n in ['dialogue','answers']}|{'records/dialogue.json','records/answers.json','records/conversion.json'}
-                for n in names:
-                    target=root/n;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(producer/n,target)
-                if mutation:change(root,*mutation)
-                checks=[]
-                v.check_producer_conversion(root,samples.read(root/contract['raw']['dialogue']['path']),samples.read(root/contract['raw']['answers']['path']),lambda n,p:checks.append((n,bool(p))),samples.local)
-                failed=[n for n,p in checks if not p]
-                assert failed==[] if expected is None else expected in failed,(expected,failed)
-                results.append({'name':name,'passed':True,'detected':failed})
-            except Exception:results.append({'name':name,'passed':False,'error':traceback.format_exc()})
-    for name,mutation,expected in [
-        ('sales_supplement_valid',None,None),
-        ('sales_raw_changed',('records/dialogue.json',lambda d:d['turns'][0].update(answer_text='改稿')),'v003_supplement_original_recovery'),
-        ('sales_text_changed',('records/dialogue.json',lambda d:d['utterances'][0].update(text='改稿')),'v003_supplement_utterances'),
-        ('sales_map_changed',('records/conversion.json',lambda d:d['dialogue']['mapping'][0].update(source_pointer='/turns/1/question/text')),'v003_supplement_conversion_map'),
-        ('sales_row_value_changed',('records/answers.json',lambda d:d['rows'][0].update(value='変更')),'v003_supplement_ledger_map'),
-        ('sales_source_invented',('records/output-correspondence.json',lambda d:d['entries'][0].update(source_refs=['case01:answer:999'])),'v003_supplement_correspondence_source'),
-        ('sales_source_other_case',('records/output-correspondence.json',lambda d:d['entries'][0].update(source_refs=['case02:answer:001'])),'v003_supplement_correspondence_source'),
-        ('sales_child_invented',('records/output-correspondence.json',lambda d:d['parameter_children'][0].update(source_ref=['case01:answer:999'])),'v003_supplement_parameter_children'),
-        ('sales_child_other_case',('records/output-correspondence.json',lambda d:d['parameter_children'][0].update(source_ref=['case03:answer:001'])),'v003_supplement_parameter_children'),
-        ('sales_child_wrong_key',('records/output-correspondence.json',lambda d:d['parameter_children'][0].update(key='other')),'v003_supplement_parameter_children'),
-        ('sales_target_hash_changed',('records/output-correspondence.json',lambda d:d['entries'][0].update(target_file_sha256='0'*64)),'v003_supplement_correspondence_targets'),
-        ('sales_generated_value_changed',('records/output-correspondence.json',lambda d:d['entries'][0].update(generated_value='記録にない意味')),'answer_to_generated_body'),
-        ('sales_scope_summary_changed',('records/output-correspondence.json',lambda d:d['entries'][1].update(generated_value='金額を集計する')),'v003_supplement_scope_summary')]:
-        with tempfile.TemporaryDirectory(prefix='sales-producer-artificial-',dir=args.temp_root) as temp:
-            root=Path(temp)/'case'
-            try:
-                producer=args.legacy_root/'sample/sales';root.mkdir()
-                for directory in ['records','.claude']:shutil.copytree(producer/directory,root/directory,symlinks=True)
-                for name in ['AGENTS.md','CLAUDE.md','interview.md']:shutil.copyfile(producer/name,root/name)
-                # Restore the hash-bound v003 snapshot only inside this fixture.
-                prior=root/'records/prior-definition/index.json'
-                if prior.exists():
-                    for name,binding in samples.read(prior)['definitions'].items():
-                        target=root/name;target.parent.mkdir(parents=True,exist_ok=True)
-                        shutil.copyfile(root/binding['path'],target)
-                contract=samples.read(root/'records/trace-v003.json')
-                if mutation:change(root,*mutation)
-                # Reseal the artificial artifact envelope so a semantic/map
-                # negative cannot pass merely by detecting an unrelated hash.
-                contract['producer_artifacts']={n:samples.sha(root/n) for n in contract['producer_artifacts']}
-                checks=[]
-                v.check_supplement_conversion(root,samples.read(root/contract['raw']['dialogue']['path']),samples.read(root/contract['raw']['answers']['path']),samples.read(root/'records/generation.json'),contract,lambda n,p:checks.append((n,bool(p))),samples.local)
-                failed=[n for n,p in checks if not p]
-                assert failed==[] if expected is None else expected in failed,(expected,failed)
-                assert 'v003_supplement_artifact_hashes' not in failed
-                results.append({'name':name,'passed':True,'detected':failed})
-            except Exception:results.append({'name':name,'passed':False,'error':traceback.format_exc()})
+    if args.legacy_root:
+        results.extend(archived_producer_checks(args))
     for name,mutation,target in [
         ('nested_output_valid',None,None),
         ('nested_output_sibling',lambda r,d:d['output_sha256'].update({'outputs/other/report.html':'hash'}),'output_location'),

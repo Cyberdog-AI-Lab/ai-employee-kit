@@ -13,7 +13,7 @@ import os
 import shutil
 import stat
 
-CASES = ('sales', 'minutes', 'reconciliation', 'bento-orders')
+CASES = ('bento-orders', 'metal-quotes', 'plumbing-billing')
 
 
 def snapshot(root):

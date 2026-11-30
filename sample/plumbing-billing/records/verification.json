@@ -1,0 +1,91 @@
+{
+  "run_id": "month-end",
+  "all_passed": true,
+  "human_acceptance": false,
+  "checks": [
+    {
+      "name": "日報写真を目視した4行の部屋・作業・数量・単位、11/24完了と一致",
+      "passed": true
+    },
+    {
+      "name": "見積M-1103は101号室の材料・交換施工に限る",
+      "passed": true
+    },
+    {
+      "name": "追加注文書2号の別途合意・部屋別3行・税別小計を再読",
+      "passed": true
+    },
+    {
+      "name": "発行控H-1126は1通・202号室の1行",
+      "passed": true
+    },
+    {
+      "name": "下書きは203号室のみ、G8と小計G15とも6,800円",
+      "passed": true
+    },
+    {
+      "name": "転記列8つが入力中のExcelと同じ順序",
+      "passed": true
+    },
+    {
+      "name": "転記明細は201号室1行、数量×単価と計算済み小計が一致",
+      "passed": true
+    },
+    {
+      "name": "転記金額と小計がExcelの数式を保持",
+      "passed": true
+    },
+    {
+      "name": "照合控えの5項目に各判定と全ての原票の照合位置",
+      "passed": true
+    },
+    {
+      "name": "職長の問いは完了記載と追加注文の欠落を示し、内包か別途の合意記録かを尋ねる",
+      "passed": true
+    },
+    {
+      "name": "止水栓の単価・金額は空欄、42,800円の追加注文が候補・既発行・入力済みに分解",
+      "passed": true
+    },
+    {
+      "name": "対照原票を再読・ハッシュを実行控えと照合　発行済み",
+      "passed": true
+    },
+    {
+      "name": "201号室の対象行だけ既計上へ、止水栓の金額は空欄、候補は0円　発行済み",
+      "passed": true
+    },
+    {
+      "name": "対照原票を再読・ハッシュを実行控えと照合　下書き入力済み",
+      "passed": true
+    },
+    {
+      "name": "201号室の対象行だけ既計上へ、止水栓の金額は空欄、候補は0円　下書き入力済み",
+      "passed": true
+    },
+    {
+      "name": "日報4行を2度読んでも1行18,000円、同名再実行は成果を維持",
+      "passed": true
+    }
+  ],
+  "input_sha256": {
+    "inputs/daily.png": "916eef4020bf704895bc6859b04026c0acadd1c9b8b3b5627c227d6d56fee694",
+    "inputs/draft.xlsx": "42e3b70cf753ed9e45c85c68ff8c1611e9eb56266ea92af8a841c1cc30ebb61f",
+    "inputs/estimate.pdf": "6a1370ea27c1663a2ec7de363bffb86e27b69dea32d789fcbc0c25b4dfb51d8b",
+    "inputs/issued.pdf": "5817252bd416c09bd00ef89437bf68e1e24fe3b41f3e3e31ce51cd94527553b7",
+    "inputs/order-02.pdf": "06456c9c9bfb835058c2ca51ebfc403ba39effaba2cf70ad9ccf69e185ad1f15"
+  },
+  "output_sha256": {
+    "outputs/month-end/foreman.txt": "df0061c90562c6df4fe270248c9398ad96d94c00bb2771be2d5d6259091155df",
+    "outputs/month-end/report.json": "ed53aab2a522178217b7ca83be3936af098d63826bb40d155bfb564b3fa07486",
+    "outputs/month-end/transfer.xlsx": "b867206c1c9cbbb63993ce155acba3db504359647160535bef0969533702bd6b"
+  },
+  "definition_sha256": {
+    "AGENTS.md": "c3d97930ae4aa2691047a8f04e1abc16b90ed4fc8fc385aaacc88a2f72584492",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    ".claude/skills/work-001/SKILL.md": "4f7daac7d8ec826e6aebb0f2ee491556af52944d2efc614d7c768c3cd1c23978",
+    ".claude/skills/work-001/references/issue.md": "b39dcdb1a75a4fd81d6faac9db6013d625f01c3996cd16790a75e4039345198f",
+    "scripts/issue.mjs": "affaa14bb383f4fb8248950cbc220f5c96726025025c6caa27d9dedcb77dd74b"
+  },
+  "method": "実行会話の外で日報4行を目視し、PDF原文・Excelの式と値・対照試行のExcelとテキストを再読。scripts/test_plumbing_billing.pyで数値と原票を再検算できる。"
+}
