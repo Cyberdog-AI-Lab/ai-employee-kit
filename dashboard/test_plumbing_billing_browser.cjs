@@ -8,7 +8,7 @@ const { chromium } = require('playwright');
 const meta = require('../sample/plumbing-billing/sample.json');
 
 test('水道設備の比較表から全原票と実行した成果へ移動できる', async () => {
-  const base = 'http://127.0.0.1:' + (process.env.DASHBOARD_PORT || 8765);
+  const base = process.env.DASHBOARD_URL || 'http://127.0.0.1:' + (process.env.DASHBOARD_PORT || 8765);
   const browser = await chromium.launch({executablePath: process.env.CHROME_PATH});
   const files = {...meta.input_sha256,...meta.latest_run.output_sha256};
   const fits = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
