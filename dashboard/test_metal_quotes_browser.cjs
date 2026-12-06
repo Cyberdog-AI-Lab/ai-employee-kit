@@ -9,7 +9,7 @@ const meta = require('../sample/metal-quotes/sample.json');
 
 test('町工場の比較表から原票・定義・成果を開く', async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
-  const base = 'http://127.0.0.1:' + (process.env.DASHBOARD_PORT || 8765);
+  const base = process.env.DASHBOARD_URL || 'http://127.0.0.1:' + (process.env.DASHBOARD_PORT || 8765);
   try {
     for (const width of [1280, 390]) {
       const page = await browser.newPage({ viewport: { width, height: 850 } });

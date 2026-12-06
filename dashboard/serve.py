@@ -362,7 +362,7 @@ class Handler(BaseHTTPRequestHandler):
             if route == '/favicon.ico':
                 self.send_bytes(204, b'', 'image/x-icon')
             elif route in STATIC:
-                p = ASSETS / STATIC[route]
+                p = self.server.assets / STATIC[route]
                 mime = {'.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.ttf':'font/ttf', '.txt':'text/plain; charset=utf-8', '.md':'text/plain; charset=utf-8'}[p.suffix]
                 self.send_bytes(200, p.read_bytes(), mime)
             elif route == '/api/catalog':
@@ -436,9 +436,10 @@ class Handler(BaseHTTPRequestHandler):
             self.json_response({'error': public_error(exc)}, 500)
 
 
-def make_server(kit, port=8765):
+def make_server(kit, port=8765, *, assets=ASSETS):
     server = ThreadingHTTPServer(('127.0.0.1', port), Handler)
     server.kit = Path(kit).resolve()
+    server.assets = Path(assets)
     return server
 
 

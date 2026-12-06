@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 const meta = require('../sample/bento-orders/sample.json');
 
 test('弁当の比較列から14枚の原票と変更前後の票を開く', async () => {
-  const base = 'http://127.0.0.1:' + (process.env.DASHBOARD_PORT || 8765);
+  const base = process.env.DASHBOARD_URL || 'http://127.0.0.1:' + (process.env.DASHBOARD_PORT || 8765);
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
   try {
     for (const width of [1280, 390]) {

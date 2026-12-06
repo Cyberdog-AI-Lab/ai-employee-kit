@@ -12,6 +12,31 @@ python3 -B dashboard/serve.py
 
 閲覧URLは http://127.0.0.1:8765 です。127.0.0.1だけに接続します。HTMLのダブルクリックでは資料の読込みができません。既存のポートを使っている場合は、`--port 8768` のように空いている別ポートを指定してください。
 
+## Vercel に閲覧版を公開する
+
+公開するコミットを選び、空いている新しいディレクトリ名を指定します。エクスポートには Git と Python 3.12 以降（または tarfile の抽出フィルターを備えた 3.10 / 3.11）が必要です。
+
+```sh
+git fetch origin main
+python3 -B dashboard/export_vercel.py --ref origin/main previews/ai-employee-kit-demo
+```
+
+このコマンドは指定コミットの画面と配布物を読み、原本の SHA-256 を照合します。比較表から開く原票、手順、模擬ヒアリング、成果、リンク先の定義資料とライセンスを `.vercel/output` に書き出します。公開版の `/api/catalog` は静的な JSON です。公開後の閲覧は Vercel の静的配信だけで完結します。
+
+対象の Vercel プロジェクトと所属チームを確認したうえで、書き出し先からデプロイします。`TEAM` と `PROJECT` は対象のスラッグに置き換えます。
+
+```sh
+cd previews/ai-employee-kit-demo
+vercel link --scope TEAM --project PROJECT
+vercel deploy --prebuilt --prod
+```
+
+公開後は Production の固定ドメインで `/#bento-orders/outputs`、`/#metal-quotes/outputs`、`/#plumbing-billing/outputs` を直接開けます。キット root から、Playwright と Chromium のある環境で次の回帰試験を実行できます。`DASHBOARD_URL` には末尾のスラッシュを除いた本番 URL を指定します。新規ブラウザで幅 390px と 1280px の比較表を開き、原票・定義・成果のリンクと取得した原本を確認します。
+
+```sh
+DASHBOARD_URL=https://YOUR-PRODUCTION-DOMAIN node --test dashboard/test_*_browser.cjs
+```
+
 ## 見る順番
 
 標準の入口（ハッシュなし、または `#compare`）は、お弁当屋の受注係・板金の町工場の見積受付係・水道設備会社の請求準備係を「現在の業務」「AIに任せたい仕事」「インプット」「アウトプット」の4項目で並べた比較表です。縦に1業務の流れ、横に同じ項目の違いを読めます。3業務とも実行済みの見本です。各列で、現在の業務からヒアリング全文、AIに任せたい仕事から社員定義と業務手順を開けます。お弁当の入力は10社のFAXと4枚の電話メモ、出力は厨房票・積込票と変更前の票です。町工場の入力は依頼メール、添付図面、前回の製作指示控え・確定図と見積Excel。Excelは実際の .xlsx を取得できます。出力行から社長向け比較表と質問メール案を直接開けます。水道設備の入力は日報写真・見積・注文書・発行控え・入力中の請求Excel。出力行から転記用Excelと職長への確認メモを直接表示し、いずれも原本を取得できます。PDF・テキスト・HTMLはブラウザの「戻る」で比較に戻れます。
